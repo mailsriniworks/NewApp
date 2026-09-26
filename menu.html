@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Madras Brewery — Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arvo:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FFF6EC;
+    --card: #FFFFFF;
+    --ink: #3A2418;
+    --muted: #8A6E58;
+    --line: #F1E1CC;
+    --coral: #D6432F;
+    --coral-bg: #FDE7E2;
+    --gold: #B9812A;
+  }
+  body {
+    margin: 0;
+    padding: 40px 20px;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    display: flex;
+    justify-content: center;
+  }
+  .menu {
+    width: 100%;
+    max-width: 620px;
+    background: var(--card);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(214,67,47,0.14);
+  }
+  .hero {
+    background: var(--coral);
+    padding: 34px 30px 26px;
+    text-align: center;
+  }
+  .hero svg { stroke: #fff; margin-bottom: 6px; }
+  h1 {
+    font-family: 'Arvo', Georgia, serif;
+    font-size: 34px;
+    margin: 4px 0 6px;
+    letter-spacing: 0.5px;
+    color: #fff;
+  }
+  .tagline {
+    font-size: 14px;
+    color: #FFE1D8;
+    margin: 0;
+    font-style: italic;
+    letter-spacing: 0.3px;
+  }
+  .body-pad { padding: 8px 32px 30px; }
+  h2 {
+    font-family: 'Arvo', Georgia, serif;
+    font-size: 17px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--coral);
+    background: var(--coral-bg);
+    padding: 8px 14px;
+    margin: 30px 0 10px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 svg { flex-shrink: 0; stroke: var(--coral); }
+  table { width: 100%; border-collapse: collapse; }
+  td {
+    font-size: 17px;
+    padding: 11px 4px;
+    border-bottom: 1px solid var(--line);
+  }
+  td.price {
+    text-align: right;
+    white-space: nowrap;
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--gold);
+  }
+  footer {
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+<div class="menu">
+  <div class="hero">
+    <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke-width="1.4">
+      <path d="M4 8h13a3 3 0 0 1 0 6h-1"/>
+      <path d="M4 8v8a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V8"/>
+      <path d="M8 3c0 1-1 1-1 2s1 1 1 2" stroke-linecap="round"/>
+      <path d="M12 2.5c0 1-1 1-1 2s1 1 1 2" stroke-linecap="round"/>
+    </svg>
+    <h1>Madras Brewery</h1>
+    <p class="tagline">Traditional South Indian filter coffee &amp; snacks</p>
+  </div>
+
+  <div class="body-pad">
+    <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 8h13a3 3 0 0 1 0 6h-1"/><path d="M4 8v8a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V8"/></svg>Beverages</h2>
+    <table>
+      <tr><td>Traditional Filter Coffee</td><td class="price">$2.99</td></tr>
+      <tr><td>Traditional Chai</td><td class="price">$2.99</td></tr>
+      <tr><td>Cardamom Chai</td><td class="price">$2.99</td></tr>
+      <tr><td>Ginger Chai</td><td class="price">$2.99</td></tr>
+      <tr><td>Nannari Sarbath</td><td class="price">$4.25</td></tr>
+      <tr><td>Traditional Buttermilk</td><td class="price">$2.99</td></tr>
+    </table>
+
+    <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="14" r="4"/><path d="M12 4v2M4.5 8.5l1.4 1.4M19.5 8.5L18.1 9.9M2.5 16h2.5M19 16h2.5" stroke-linecap="round"/></svg>Breakfast</h2>
+    <table>
+      <tr><td>Ghee Pongal</td><td class="price">$5.99</td></tr>
+      <tr><td>Poori Masala</td><td class="price">$5.99</td></tr>
+      <tr><td>Sambar Vada</td><td class="price">$5.99</td></tr>
+    </table>
+
+    <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M3 11c0-1.2.9-2 2-2"/><path d="M19 9c1.1 0 2 .8 2 2"/></svg>Snacks &amp; Sweets</h2>
+    <table>
+      <tr><td>Channa Sundal</td><td class="price">$3.99</td></tr>
+      <tr><td>Kuzhi Paniyaram (4 pcs)</td><td class="price">$5.99</td></tr>
+      <tr><td>Milk Kova</td><td class="price">$4.50</td></tr>
+      <tr><td>Ghee Kesari</td><td class="price">$4.25</td></tr>
+    </table>
+
+    <footer>Prices subject to change &middot; Ask about daily specials</footer>
+  </div>
+</div>
+</body>
+</html>
