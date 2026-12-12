@@ -66,7 +66,8 @@ nav a:hover{opacity:1}
 .hero{position:relative;padding:30px 0 0;min-height:88vh}
 .hero-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:20px;align-items:center;position:relative;z-index:2}
 /* giant lily bleeding off left */
-.lily{position:absolute;left:-70px;top:-40px;width:min(46vw,620px);z-index:1;filter:drop-shadow(30px 40px 50px rgba(90,40,50,.35))}
+.lily{position:absolute;left:-70px;top:-40px;width:min(46vw,620px);aspect-ratio:.74;z-index:1;border-radius:999px 999px 22px 22px;overflow:hidden;box-shadow:30px 40px 60px rgba(90,40,50,.35)}
+.lily img{width:100%;height:100%;object-fit:cover}
 .hero-copy{grid-column:2;padding-left:6vw;position:relative;z-index:3}
 .hero-copy h1{font-family:var(--serif);font-weight:500;font-size:clamp(64px,8.6vw,148px);line-height:.92;letter-spacing:-.02em;color:var(--plum);margin:26px 0 30px}
 .hero-copy h1 em{font-style:italic;font-weight:400}
@@ -81,6 +82,7 @@ nav a:hover{opacity:1}
 .op-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);cursor:pointer;transition:padding-left .3s}
 .op-row:hover{padding-left:6px}
 .op-row .thumb{width:46px;height:46px;border-radius:8px;overflow:hidden;flex-shrink:0;background:var(--canvas-deep)}
+.op-row .thumb img{width:100%;height:100%;object-fit:cover}
 .op-row .nm{flex:1;font-size:12.5px;font-weight:400;color:var(--plum-ink)}
 .op-row svg.chev{width:10px;height:10px;stroke:var(--plum);opacity:.6}
 .op-btn{display:block;width:100%;margin-top:16px;background:var(--plum);color:var(--cream);border:none;border-radius:999px;padding:14px 0;font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;cursor:pointer;transition:background .3s}
@@ -91,6 +93,7 @@ nav a:hover{opacity:1}
 @keyframes spin{to{transform:rotate(360deg)}}
 .polaroid{position:absolute;background:#fff;padding:9px 9px 30px;box-shadow:0 18px 44px rgba(90,40,50,.28);z-index:4}
 .polaroid .ph{width:150px;height:170px;background:var(--canvas-deep);overflow:hidden}
+.polaroid .ph img{width:100%;height:100%;object-fit:cover}
 .pol-a{right:26%;bottom:-30px;transform:rotate(-5deg)}
 .pol-b{right:6%;bottom:6%;transform:rotate(4deg)}
 .pol-b .ph{width:130px;height:150px}
@@ -102,7 +105,7 @@ nav a:hover{opacity:1}
 .tagline .ruleline{width:60px;height:1px;background:var(--faint)}
 .yearstack{position:absolute;left:46px;bottom:26px;z-index:5;font-family:var(--serif);font-size:20px;color:var(--plum);line-height:1.1;text-align:center}
 .yearstack::before{content:"";display:block;width:1px;height:44px;background:var(--plum);margin:0 auto 10px;opacity:.5}
-.daffodils{position:absolute;left:-30px;bottom:-40px;width:300px;z-index:6;filter:drop-shadow(10px 14px 20px rgba(90,60,20,.3))}
+.daffodils{position:absolute;left:-30px;bottom:-40px;width:320px;z-index:6;mix-blend-mode:multiply;opacity:.96}
 /* checks band */
 .checks{position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(90deg,rgba(236,214,205,.9),rgba(236,214,205,.35));display:flex;align-items:center;justify-content:center;gap:64px;z-index:3}
 .checks .ck{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:21px;color:var(--plum-ink);font-style:italic}
@@ -154,13 +157,14 @@ section{padding:120px 0;position:relative;z-index:2}
 .silk blockquote{font-family:var(--serif);font-weight:400;font-style:italic;font-size:clamp(40px,6vw,96px);line-height:1.06;letter-spacing:-.015em;max-width:1000px;margin:34px auto 0}
 .silk blockquote span{color:#e8b7c6}
 .silk .inset{display:inline-block;vertical-align:middle;width:120px;height:150px;margin:0 10px -30px;background:#2a0a14;border:1px solid rgba(232,183,198,.25);overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.silk .inset img{width:100%;height:100%;object-fit:cover}
 .silk .cta{display:inline-flex;align-items:center;gap:12px;margin-top:56px;background:var(--magenta);color:#fff;border-radius:4px;padding:18px 34px;font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;transition:background .3s,transform .3s}
 .silk .cta:hover{background:#d0195d;transform:translateY(-3px)}
 
 /* ============ OCCASIONS ============ */
 .occ-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px;align-items:center}
 .occ-visual{position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:linear-gradient(165deg,var(--canvas-deep),#dfc2b6);box-shadow:0 30px 70px rgba(90,40,50,.22)}
-.occ-visual svg{position:absolute;inset:0;margin:auto;width:70%;color:var(--plum);opacity:.55}
+.occ-visual img.obg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .occ-visual .floatcard{position:absolute;left:22px;bottom:22px;right:22px;background:rgba(251,246,241,.85);backdrop-filter:blur(10px);border-radius:10px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
 .occ-visual .floatcard .caps{color:var(--plum)}
 .occ-visual .floatcard strong{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--plum)}
@@ -336,7 +340,7 @@ footer{background:#1b0d13;color:#8d6b78;border-top:1px solid #46242f;padding:40p
 
 <!-- ============ HERO ============ -->
 <section class="hero">
-  <svg class="lily rv" aria-hidden="true"><use href="#calla"/></svg>
+  <div class="lily rv" aria-hidden="true"><img src="assets/hero-lily.jpg" alt="Calla lily, the studio signature stem"></div>
   <div class="tag rv d1"><span>Pre-orders open<br>Spring ’27</span></div>
 
   <div class="wrap hero-grid">
@@ -360,19 +364,19 @@ footer{background:#1b0d13;color:#8d6b78;border-top:1px solid #46242f;padding:40p
     <use href="#bloom" x="42" y="42" width="36" height="36"/>
   </svg>
 
-  <div class="polaroid pol-a rv d2"><div class="ph"><svg viewBox="0 0 120 140" style="width:100%;height:100%"><use href="#bqc"/></svg></div></div>
-  <div class="polaroid pol-b rv d3"><div class="ph"><svg viewBox="0 0 120 140" style="width:100%;height:100%"><use href="#bqr"/></svg></div></div>
+  <div class="polaroid pol-a rv d2"><div class="ph"><img src="assets/pol-a.jpg" alt="Blush wrapped bouquet"></div></div>
+  <div class="polaroid pol-b rv d3"><div class="ph"><img src="assets/pol-b.jpg" alt="Marigold and rose ritual bouquet"></div></div>
 
   <aside class="order-panel rv d2">
     <h3>Order<br>flowers</h3>
-    <div class="op-row"><span class="thumb"><svg viewBox="0 0 120 140" style="width:100%;height:100%"><use href="#bqc"/></svg></span><span class="nm">The Atelier — everyday</span><svg class="chev" viewBox="0 0 10 10" fill="none" stroke-width="1.4"><path d="M2 3l3 3 3-3"/></svg></div>
-    <div class="op-row"><span class="thumb"><svg viewBox="0 0 120 140" style="width:100%;height:100%"><use href="#bqr"/></svg></span><span class="nm">Ritual &amp; ceremony</span><svg class="chev" viewBox="0 0 10 10" fill="none" stroke-width="1.4"><path d="M2 3l3 3 3-3"/></svg></div>
-    <div class="op-row"><span class="thumb"><svg viewBox="0 0 120 140" style="width:100%;height:100%"><use href="#bqm"/></svg></span><span class="nm">Celebration &amp; gifting</span><svg class="chev" viewBox="0 0 10 10" fill="none" stroke-width="1.4"><path d="M2 3l3 3 3-3"/></svg></div>
-    <a href="#contact"><button class="op-btn" type="button">Add to enquiry</button></a>
+    <div class="op-row"><span class="thumb"><img src="assets/thumb-classic.jpg" alt=""></span><span class="nm">The Atelier — everyday</span><svg class="chev" viewBox="0 0 10 10" fill="none" stroke-width="1.4"><path d="M2 3l3 3 3-3"/></svg></div>
+    <div class="op-row"><span class="thumb"><img src="assets/thumb-ritual.jpg" alt=""></span><span class="nm">Ritual &amp; ceremony</span><svg class="chev" viewBox="0 0 10 10" fill="none" stroke-width="1.4"><path d="M2 3l3 3 3-3"/></svg></div>
+    <div class="op-row"><span class="thumb"><img src="assets/thumb-celebration.jpg" alt=""></span><span class="nm">Celebration &amp; gifting</span><svg class="chev" viewBox="0 0 10 10" fill="none" stroke-width="1.4"><path d="M2 3l3 3 3-3"/></svg></div>
+    <a class="op-btn" href="#contact">Add to enquiry</a>
     <div class="op-foot"><span>Delivery across Loudoun</span><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="var(--muted)" stroke-width="1.2"><path d="M0 9h11V2H0zM11 5h4l3 3v1h-7z"/><circle cx="4" cy="10.5" r="1.5"/><circle cx="14" cy="10.5" r="1.5"/></svg></div>
   </aside>
 
-  <svg class="daffodils rv d2" aria-hidden="true"><use href="#daff"/></svg>
+  <img class="daffodils rv d2" src="assets/daff.jpg" alt="">
   <div class="yearstack rv d3">20<br>27</div>
   <div class="tagline rv d3"><svg width="22" height="30" viewBox="0 0 22 30" fill="none" stroke="var(--plum)" stroke-width="1.1"><path d="M11 30V14M11 14c-5 0-8-4-8-8 4 0 8 3 8 8zm0 0c5 0 8-4 8-8-4 0-8 3-8 8z"/><circle cx="11" cy="7" r="4"/></svg><span class="ruleline"></span><span class="caps">Flowers hold every story</span></div>
 
@@ -400,8 +404,8 @@ footer{background:#1b0d13;color:#8d6b78;border-top:1px solid #46242f;padding:40p
       <p>Nine houses of work under one roof — ritual, bouquet, vessel, basket and table. Sourced fresh, composed by hand.</p>
     </div>
     <div class="coll-grid">
-      <div class="tile feat w3 rv"><div class="no">No. 01</div><h3>The Bouquet Atelier</h3><p>Signature and seasonal bouquets in the Western idiom — garden roses, ranunculus, eucalyptus. Composed each morning, delivered by evening.</p><div class="price">From $65</div><svg class="bloom" viewBox="0 0 200 200"><use href="#bloom"/></svg></div>
-      <div class="tile w3 rv d1"><div class="no">No. 02</div><h3>Ritual &amp; Puja Flowers</h3><p>Marigold, jasmine, roses, lotus, tulsi and loose flowers for daily and temple puja.</p><div class="price">From $25</div><svg class="bloom" viewBox="0 0 200 200"><use href="#bloom"/></svg></div>
+      <div class="tile feat w3 rv"><div class="no">No. 01</div><h3>The Bouquet Atelier</h3><p>Signature and seasonal bouquets in the Western idiom — garden roses, ranunculus, eucalyptus. Composed each morning, delivered by evening.</p><div class="price">From $65</div></div>
+      <div class="tile w3 rv d1"><div class="no">No. 02</div><h3>Ritual &amp; Puja Flowers</h3><p>Marigold, jasmine, roses, lotus, tulsi and loose flowers for daily and temple puja.</p><div class="price">From $25</div></div>
       <div class="tile w2 rv"><div class="no">No. 03</div><h3>Garlands &amp; Varmala</h3><p>Hand-strung to order, never pre-made.</p><div class="price">From $45</div></div>
       <div class="tile w2 rv d1"><div class="no">No. 04</div><h3>African-Diaspora</h3><p>Kwanzaa, church &amp; wedding florals, graduation crowns.</p><div class="price">From $150</div></div>
       <div class="tile w2 rv d2"><div class="no">No. 05</div><h3>Middle Eastern &amp; Persian</h3><p>Eid &amp; Nowruz tables, majlis and henna arrangements.</p><div class="price">From $175</div></div>
@@ -418,7 +422,7 @@ footer{background:#1b0d13;color:#8d6b78;border-top:1px solid #46242f;padding:40p
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
   <div class="wrap silk-inner">
     <p class="caps rv">Occasions, composed</p>
-    <blockquote class="rv d1">Every culture keeps its flowers.<span class="inset"><svg viewBox="0 0 200 200" style="width:100%;height:100%"><use href="#bloom"/></svg></span><br><span>We keep them all — beautifully.</span></blockquote>
+    <blockquote class="rv d1">Every culture keeps its flowers.<span class="inset"><img src="assets/silk-inset.jpg" alt="Deep red rose"></span><br><span>We keep them all — beautifully.</span></blockquote>
     <a class="cta rv d2" href="#contact">Compose a bouquet <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"><path d="M2 10L10 2M4 2h6v6"/></svg></a>
   </div>
 </section>
@@ -427,12 +431,7 @@ footer{background:#1b0d13;color:#8d6b78;border-top:1px solid #46242f;padding:40p
 <section id="occasions">
   <div class="wrap occ-grid">
     <div class="occ-visual rv">
-      <svg viewBox="0 0 200 240" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
-        <path d="M30 230 L30 70 Q30 40 60 34 L100 26 L140 34 Q170 40 170 70 L170 230"/>
-        <path d="M30 70 L170 70"/><path d="M56 70 L56 230 M84 70 L84 230 M116 70 L116 230 M144 70 L144 230" opacity=".45"/>
-        <path d="M100 26 L100 10"/><circle cx="100" cy="6" r="3.4"/>
-        <path d="M44 116 C58 104 74 104 88 116 C74 128 58 128 44 116"/><path d="M112 116 C126 104 142 104 156 116 C142 128 126 128 112 116"/><path d="M78 168 C92 156 108 156 122 168 C108 180 92 180 78 168"/>
-      </svg>
+      <img class="obg" src="assets/occ.jpg" alt="Wedding florals composed in studio">
       <div class="floatcard"><span class="caps">Wedding season</span><strong>Feb &amp; May — book early</strong></div>
     </div>
     <div>
@@ -460,9 +459,9 @@ footer{background:#1b0d13;color:#8d6b78;border-top:1px solid #46242f;padding:40p
       <p>A studio is a place you return to, not just order from. Three ways to spend an hour among the stems.</p>
     </div>
     <div class="exp-grid">
-      <div class="exp rv"><svg class="bloom" viewBox="0 0 200 200"><use href="#bloom"/></svg><div class="no">Experience I</div><h3>Bouquet Studio</h3><p>Monthly workshop evenings — seasonal stems, technique, tea. You arrange, we guide, you take it home.</p><div class="price">$75 · per seat</div></div>
-      <div class="exp rv d1"><svg class="bloom" viewBox="0 0 200 200"><use href="#bloom"/></svg><div class="no">Experience II</div><h3>Consultations</h3><p>An unhurried sit-down for weddings and ceremonies. Bring photographs and family customs; leave with a plan and a palette.</p><div class="price">Complimentary</div></div>
-      <div class="exp rv d2"><svg class="bloom" viewBox="0 0 200 200"><use href="#bloom"/></svg><div class="no">Experience III</div><h3>Subscriptions</h3><p>Weekly flowers for home or office, paused whenever life asks. A table that is never bare.</p><div class="price">From $120 · month</div></div>
+      <div class="exp rv"><div class="no">Experience I</div><h3>Bouquet Studio</h3><p>Monthly workshop evenings — seasonal stems, technique, tea. You arrange, we guide, you take it home.</p><div class="price">$75 · per seat</div></div>
+      <div class="exp rv d1"><div class="no">Experience II</div><h3>Consultations</h3><p>An unhurried sit-down for weddings and ceremonies. Bring photographs and family customs; leave with a plan and a palette.</p><div class="price">Complimentary</div></div>
+      <div class="exp rv d2"><div class="no">Experience III</div><h3>Subscriptions</h3><p>Weekly flowers for home or office, paused whenever life asks. A table that is never bare.</p><div class="price">From $120 · month</div></div>
     </div>
   </div>
 </section>
