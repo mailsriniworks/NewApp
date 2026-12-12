@@ -66,6 +66,55 @@ select.cell{padding:4px 6px;border:1px solid var(--yb);background:var(--yellow);
 .pill{display:inline-block;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;background:rgba(110,106,98,.12);color:var(--leaf);padding:3px 10px;border-radius:999px;margin-left:8px}
 svg text{font-family:'Inter',sans-serif}
 @media(max-width:800px){.wb{grid-template-columns:1fr}}
+
+/* ---- EDITORIAL LUXE OVERRIDE (Salt+Less layout language) ---- */
+:root{--radius:2px}
+header{background:rgba(250,248,244,.95);box-shadow:none}
+.head-row{height:auto;padding:30px 0 16px;flex-direction:column;align-items:flex-start;gap:16px}
+.brand{font-size:2rem;font-weight:500;letter-spacing:.01em}
+.toolbar{gap:10px}
+.btn{border-radius:999px;padding:10px 24px;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:500}
+.btn:not(.ghost){background:var(--ink,#1c1b19);color:var(--cream,#faf8f4)}
+.btn.ghost{background:transparent;border:1px solid var(--line,#e4dfd6);color:var(--ink,#1c1b19)}
+.btn.ghost:hover,.btn.ghost.on{background:var(--ink,#1c1b19);color:var(--cream,#faf8f4);border-color:var(--ink,#1c1b19)}
+.tabs{gap:30px;border-bottom:1px solid var(--line,#e4dfd6);padding-bottom:0}
+.tab{background:transparent!important;color:var(--muted,#6e6a62);border-radius:0;padding:13px 2px 12px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;border-bottom:2px solid transparent;transition:color .3s,border-color .3s}
+.tab:hover{color:var(--ink,#1c1b19)}
+.tab.active{background:transparent!important;color:var(--ink,#1c1b19);border-bottom-color:var(--saffron,#6f7d63)}
+main{padding-top:52px}
+h1{font-size:clamp(2rem,4vw,2.8rem);font-weight:500;letter-spacing:-.01em}
+h2,.view-title,h2.vt{font-size:clamp(2.2rem,4.4vw,3.2rem);font-weight:500;letter-spacing:-.012em}
+h3{font-weight:600}
+.lede,.view-lede{font-size:.95rem;font-weight:300}
+.kpis,.cards{gap:1px;background:var(--line,#e4dfd6);border:1px solid var(--line,#e4dfd6);border-radius:var(--radius)}
+.kpi{background:var(--cream,#faf8f4);border:none;border-radius:0;padding:28px 24px}
+.kpi .l,.kpi .label{font-size:9.5px;letter-spacing:.26em;font-weight:500}
+.kpi .v,.kpi .value{font-size:2.3rem;font-weight:500;letter-spacing:-.01em}
+.kpi .s,.kpi .sub{font-size:.72rem}
+.panel,.assump-group,.loc{background:transparent;border:1px solid var(--line,#e4dfd6);border-radius:var(--radius);padding:32px 30px}
+.panel h3{font-size:1.55rem;font-weight:500;margin-bottom:16px}
+table{font-size:.86rem}
+th{font-size:9.5px;letter-spacing:.22em;font-weight:500;padding:10px}
+td{padding:10px;border-bottom:1px solid var(--line,#e4dfd6)}
+td.num,th.num{font-variant-numeric:tabular-nums}
+tbody tr:hover{background:#f7f3e7}
+input.cell,select.cell{background:transparent;border:none;border-bottom:1px solid var(--yb,#d8cfb8);border-radius:0;padding:4px 2px;transition:border-color .3s}
+input.cell:hover{border-bottom-color:var(--saffron,#6f7d63)}
+input.cell:focus,select.cell:focus{outline:none;border-bottom-color:var(--saffron,#6f7d63)}
+.verdict{border-radius:var(--radius);padding:32px 36px}
+.verdict strong{font-size:1.85rem;font-weight:500;font-style:italic;letter-spacing:-.01em}
+.wbcard{border-radius:var(--radius)}
+.wbcard .big{font-size:2.5rem;font-weight:500}
+.wbcard h3{font-size:1.2rem;font-weight:500}
+.scenbar{gap:10px}
+.chk label{border-radius:999px;background:transparent;border:1px solid var(--line,#e4dfd6)}
+pre{border-radius:var(--radius);border:1px solid var(--line,#e4dfd6);background:#f7f3e7}
+.ph{background:#eef0ea;color:#3d4a35;border-radius:2px}
+.pill{background:#eef0ea;color:#3d4a35}
+.note,.hint,.footnote{font-size:.72rem}
+.tscroll{border:1px solid var(--line,#e4dfd6);border-radius:var(--radius)}
+svg polyline{stroke:var(--saffron,#6f7d63)}
+@media(max-width:760px){.head-row{padding:20px 0 12px}.tabs{gap:18px;overflow-x:auto}}
 </style>
 </head>
 <body>
