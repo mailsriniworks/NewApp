@@ -6,24 +6,24 @@
 <title>Lotus &amp; Marigold — Interactive Business Plan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --saffron:#1d4e89; --marigold:#2f6db3; --deep-green:#16283f; --leaf:#334155;
-    --cream:#f6f7f9; --ink:#1f2937; --muted:#64748b; --line:#e2e8f0; --rose:#b91c1c;
-    --yellow:#eef4fb; --yellow-border:#b8cde4; --good:#2e7d32; --bad:#c62828;
+    --saffron:#6f7d63; --marigold:#8a9779; --deep-green:#1c1b19; --leaf:#5f6b55;
+    --cream:#faf8f4; --ink:#1c1b19; --muted:#6e6a62; --line:#e4dfd6; --rose:#a02c2c;
+    --yellow:#f7f3e7; --yellow-border:#d8cfb8; --good:#4d6b3f; --bad:#a02c2c;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
-  h1,h2,h3{font-family:'Inter',system-ui,sans-serif;line-height:1.2}
+  h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.2}
   .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
-  header{position:sticky;top:0;z-index:50;background:rgba(246,247,249,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  header{position:sticky;top:0;z-index:50;background:rgba(250,248,244,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   .head-row{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-  .brand{font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:1.2rem;color:var(--deep-green)}
+  .brand{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:1.5rem;color:var(--deep-green)}
   .toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
   .btn{display:inline-block;background:var(--saffron);color:#fff;padding:8px 18px;border-radius:999px;border:none;font-weight:600;font-size:.85rem;cursor:pointer;font-family:inherit}
   .btn:hover{filter:brightness(1.07)}
-  .btn.ghost{background:#fff;color:var(--deep-green);border:1.5px solid var(--line)}
+  .btn.ghost{background:#fffefb;color:var(--deep-green);border:1.5px solid var(--line)}
   .tabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:8px}
   .tab{padding:9px 18px;border-radius:999px;border:none;background:transparent;font-family:inherit;font-weight:600;font-size:.9rem;color:var(--muted);cursor:pointer;white-space:nowrap}
   .tab.active{background:var(--deep-green);color:#fff}
@@ -33,13 +33,13 @@
   h2.view-title{font-size:1.8rem;color:var(--deep-green);margin-bottom:6px}
   .view-lede{color:var(--muted);margin-bottom:28px;max-width:760px}
   .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-bottom:28px}
-  .kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+  .kpi{background:#fffefb;border:1px solid var(--line);border-radius:16px;padding:20px}
   .kpi .label{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600}
-  .kpi .value{font-family:'Inter',system-ui,sans-serif;font-size:1.7rem;margin-top:6px;color:var(--deep-green)}
+  .kpi .value{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:2rem;margin-top:6px;color:var(--deep-green)}
   .kpi .value.bad{color:var(--bad)} .kpi .value.good{color:var(--good)}
   .kpi .sub{font-size:.8rem;color:var(--muted);margin-top:4px}
-  .panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:24px}
-  .panel h3{color:var(--deep-green);font-size:1.15rem;margin-bottom:14px}
+  .panel{background:#fffefb;border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:24px}
+  .panel h3{color:var(--deep-green);font-size:1.45rem;font-weight:600;margin-bottom:14px}
   table{width:100%;border-collapse:collapse;font-size:.88rem}
   th{text-align:left;padding:9px 10px;border-bottom:2px solid var(--line);color:var(--muted);font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;white-space:nowrap}
   td{padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -51,7 +51,7 @@
   input.cell.mid{width:130px;text-align:left}
   tr.neg td{color:var(--bad)} tr.pos td{color:var(--good)}
   .assump-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px}
-  .assump-group{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+  .assump-group{background:#fffefb;border:1px solid var(--line);border-radius:16px;padding:20px}
   .assump-group h3{font-size:1rem;color:var(--deep-green);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
   .arow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0}
   .arow label{font-size:.86rem;color:var(--ink);flex:1}
@@ -60,9 +60,9 @@
   .chk label{display:flex;align-items:center;gap:4px;font-size:.78rem;background:var(--cream);border:1px solid var(--line);border-radius:8px;padding:4px 8px;cursor:pointer}
   .chk input:checked + span{color:var(--saffron);font-weight:700}
   .verdict{border-radius:16px;padding:22px 26px;margin-bottom:24px;font-size:1rem}
-  .verdict.ok{background:#e8f5e9;border:1px solid #a5d6a7;color:#1b5e20}
-  .verdict.gap{background:#fdecea;border:1px solid #f5b5ae;color:#8c1d18}
-  .verdict strong{font-size:1.15rem;display:block;margin-bottom:4px;font-family:'Inter',system-ui,sans-serif}
+  .verdict.ok{background:#eef0ea;border:1px solid #cbd4c0;color:#3d4a35}
+  .verdict.gap{background:#f6ece8;border:1px solid #e2c8c0;color:#7c3a2e}
+  .verdict strong{font-size:1.5rem;display:block;margin-bottom:4px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600}
   .narrative p{margin-bottom:14px;color:#3a372f}
   .narrative ul{margin:0 0 14px 22px}
   .narrative li{margin-bottom:6px}
@@ -326,11 +326,11 @@ function renderSummary(R){
   const y=c=>H-P-(c-minC)*(H-2*P)/(maxC-minC||1);
   let pts=rows.map((r,i)=>`${x(i).toFixed(1)},${y(r.cash).toFixed(1)}`).join(" ");
   el("chart").innerHTML =
-    `<line x1="${P}" y1="${y(0)}" x2="${W-P}" y2="${y(0)}" stroke="#c62828" stroke-dasharray="6 5" stroke-width="1.5"/>` +
-    `<polyline points="${pts}" fill="none" stroke="#1d4e89" stroke-width="3" stroke-linejoin="round"/>` +
-    rows.map((r,i)=> i%3===0 ? `<text x="${x(i)}" y="${H-8}" font-size="11" fill="#64748b" text-anchor="middle">${r.label}</text>`:"").join("") +
-    `<text x="${P-4}" y="${y(maxC)+4}" font-size="11" fill="#64748b" text-anchor="end">${fmt$(maxC)}</text>` +
-    `<text x="${P-4}" y="${y(minC)+4}" font-size="11" fill="#64748b" text-anchor="end">${fmt$(minC)}</text>`;
+    `<line x1="${P}" y1="${y(0)}" x2="${W-P}" y2="${y(0)}" stroke="#a02c2c" stroke-dasharray="6 5" stroke-width="1.5"/>` +
+    `<polyline points="${pts}" fill="none" stroke="#6f7d63" stroke-width="3" stroke-linejoin="round"/>` +
+    rows.map((r,i)=> i%3===0 ? `<text x="${x(i)}" y="${H-8}" font-size="11" fill="#6e6a62" text-anchor="middle">${r.label}</text>`:"").join("") +
+    `<text x="${P-4}" y="${y(maxC)+4}" font-size="11" fill="#6e6a62" text-anchor="end">${fmt$(maxC)}</text>` +
+    `<text x="${P-4}" y="${y(minC)+4}" font-size="11" fill="#6e6a62" text-anchor="end">${fmt$(minC)}</text>`;
 }
 
 /* ================= RENDER: NARRATIVE ================= */
