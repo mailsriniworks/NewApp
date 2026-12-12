@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lotus &amp; Marigold — Floral Studio, Puja &amp; Wedding Decor | Loudoun County, VA</title>
+<meta name="description" content="Fresh puja flowers, garlands, murtis, festival kits, wedding mandap decor and corporate floral arrangements in Loudoun County, Virginia. Daily-fresh flowers for temple, home and celebrations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --saffron: #e8862e;
+    --marigold: #f5a623;
+    --deep-green: #1f4032;
+    --leaf: #2e5d46;
+    --cream: #fdf8f0;
+    --ink: #22201c;
+    --muted: #6b655c;
+    --line: #e9e0d2;
+    --rose: #c2455e;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', system-ui, sans-serif; color: var(--ink); background: var(--cream); line-height: 1.6; }
+  h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; line-height: 1.15; }
+  img { max-width: 100%; display: block; }
+  a { color: var(--leaf); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 84px 0; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .18em; font-size: .78rem; font-weight: 600; color: var(--saffron); margin-bottom: 12px; }
+  .section-title { font-size: clamp(1.8rem, 4vw, 2.6rem); color: var(--deep-green); margin-bottom: 14px; }
+  .section-lede { color: var(--muted); max-width: 640px; margin-bottom: 44px; }
+
+  /* Nav */
+  header { position: sticky; top: 0; z-index: 50; background: rgba(253,248,240,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: 'Fraunces', serif; font-weight: 700; font-size: 1.25rem; color: var(--deep-green); text-decoration: none; }
+  .brand-mark { width: 34px; height: 34px; }
+  .nav-links { display: flex; gap: 28px; align-items: center; }
+  .nav-links a { text-decoration: none; color: var(--ink); font-size: .92rem; font-weight: 500; }
+  .nav-links a:hover { color: var(--saffron); }
+  .btn { display: inline-block; background: var(--saffron); color: #fff !important; padding: 12px 26px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: .95rem; transition: transform .15s ease, box-shadow .15s ease; border: none; cursor: pointer; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(232,134,46,.35); }
+  .btn-outline { background: transparent; color: var(--deep-green) !important; border: 2px solid var(--deep-green); }
+  .btn-outline:hover { box-shadow: 0 8px 20px rgba(31,64,50,.15); }
+  .nav-toggle { display: none; background: none; border: none; font-size: 1.6rem; cursor: pointer; color: var(--deep-green); }
+
+  /* Hero */
+  .hero { padding: 96px 0 84px; background:
+      radial-gradient(ellipse 60% 50% at 85% 20%, rgba(245,166,35,.18), transparent),
+      radial-gradient(ellipse 50% 40% at 10% 80%, rgba(46,93,70,.12), transparent); }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; }
+  .hero h1 { font-size: clamp(2.4rem, 5.4vw, 3.8rem); color: var(--deep-green); margin-bottom: 20px; }
+  .hero h1 em { color: var(--saffron); font-style: normal; }
+  .hero p { color: var(--muted); font-size: 1.12rem; max-width: 520px; margin-bottom: 32px; }
+  .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero-art { position: relative; aspect-ratio: 1; border-radius: 28px; background: linear-gradient(160deg, var(--deep-green), var(--leaf) 60%, #3d7a5c); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .hero-art svg { width: 72%; height: 72%; }
+  .hero-badge { position: absolute; bottom: 18px; left: 18px; right: 18px; background: rgba(253,248,240,.94); border-radius: 16px; padding: 14px 18px; font-size: .88rem; display: flex; gap: 18px; justify-content: space-around; text-align: center; }
+  .hero-badge strong { display: block; font-family: 'Fraunces', serif; font-size: 1.15rem; color: var(--deep-green); }
+  .hero-badge span { color: var(--muted); font-size: .78rem; }
+
+  /* Trust strip */
+  .strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #fff; padding: 22px 0; }
+  .strip-inner { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; color: var(--muted); font-size: .9rem; font-weight: 500; }
+  .strip-inner span { display: flex; align-items: center; gap: 8px; }
+
+  /* Products */
+  .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 22px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 26px; transition: transform .18s ease, box-shadow .18s ease; }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(34,32,28,.08); }
+  .card .icon { width: 46px; height: 46px; border-radius: 12px; background: linear-gradient(135deg, rgba(245,166,35,.18), rgba(232,134,46,.12)); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 16px; }
+  .card h3 { font-size: 1.15rem; color: var(--deep-green); margin-bottom: 8px; }
+  .card p { font-size: .9rem; color: var(--muted); margin-bottom: 12px; }
+  .price { font-weight: 600; color: var(--saffron); font-size: .95rem; }
+  .tag { display: inline-block; font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: rgba(46,93,70,.1); color: var(--leaf); margin-left: 8px; vertical-align: middle; }
+
+  /* Weddings / feature split */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .feature-panel { border-radius: 24px; padding: 40px; color: #fff; background: linear-gradient(150deg, var(--rose), #9c2f47); }
+  .feature-panel.alt { background: linear-gradient(150deg, var(--deep-green), #16342a); }
+  .feature-panel h3 { font-size: 1.7rem; margin-bottom: 14px; }
+  .feature-panel ul { list-style: none; margin: 18px 0 26px; }
+  .feature-panel li { padding: 7px 0 7px 28px; position: relative; font-size: .95rem; opacity: .95; }
+  .feature-panel li::before { content: "✦"; position: absolute; left: 0; color: var(--marigold); }
+  .feature-panel .btn { background: #fff; color: var(--deep-green) !important; }
+
+  /* Festivals timeline */
+  .festivals { background: var(--deep-green); color: #fff; }
+  .festivals .section-title { color: #fff; }
+  .festivals .section-lede { color: rgba(255,255,255,.75); }
+  .festival-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
+  .festival { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); border-radius: 16px; padding: 20px; text-align: center; }
+  .festival .emoji { font-size: 1.8rem; }
+  .festival strong { display: block; margin-top: 8px; font-family: 'Fraunces', serif; font-size: 1.02rem; }
+  .festival span { font-size: .78rem; color: rgba(255,255,255,.65); }
+
+  /* Corporate */
+  .corp-benefits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 8px; }
+  .corp-benefits .card { text-align: left; }
+
+  /* About */
+  .about-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 36px; }
+  .stat { text-align: center; padding: 28px 16px; background: #fff; border: 1px solid var(--line); border-radius: 20px; }
+  .stat strong { font-family: 'Fraunces', serif; font-size: 2rem; color: var(--saffron); display: block; }
+  .stat span { color: var(--muted); font-size: .88rem; }
+
+  /* Contact */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  form .field { margin-bottom: 18px; }
+  label { display: block; font-size: .85rem; font-weight: 600; margin-bottom: 6px; color: var(--deep-green); }
+  input, select, textarea { width: 100%; padding: 13px 16px; border: 1px solid var(--line); border-radius: 12px; font-family: inherit; font-size: .95rem; background: #fff; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--saffron); border-color: transparent; }
+  .contact-info .card { margin-bottom: 16px; display: flex; gap: 16px; align-items: flex-start; }
+  .contact-info .icon { margin-bottom: 0; flex-shrink: 0; }
+
+  footer { background: var(--ink); color: rgba(255,255,255,.65); padding: 48px 0 32px; font-size: .88rem; }
+  .footer-grid { display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; margin-bottom: 32px; }
+  footer .brand { color: #fff; }
+  footer a { color: rgba(255,255,255,.65); text-decoration: none; }
+  footer a:hover { color: var(--marigold); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,.12); padding-top: 24px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  @media (max-width: 880px) {
+    .hero-grid, .split, .contact-grid { grid-template-columns: 1fr; }
+    .corp-benefits, .about-stats { grid-template-columns: 1fr; }
+    .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; background: var(--cream); flex-direction: column; padding: 20px; gap: 16px; border-bottom: 1px solid var(--line); }
+    .nav-links.open { display: flex; }
+    .nav-toggle { display: block; }
+    section { padding: 60px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#top">
+        <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="24" cy="20" r="7" fill="#f5a623"/>
+          <ellipse cx="14" cy="17" rx="7" ry="4.5" fill="#e8862e" transform="rotate(-28 14 17)"/>
+          <ellipse cx="34" cy="17" rx="7" ry="4.5" fill="#e8862e" transform="rotate(28 34 17)"/>
+          <ellipse cx="17" cy="28" rx="7" ry="4.5" fill="#d9761f" transform="rotate(24 17 28)"/>
+          <ellipse cx="31" cy="28" rx="7" ry="4.5" fill="#d9761f" transform="rotate(-24 31 28)"/>
+          <path d="M24 30 v12 M24 36 c-4 0 -6 -3 -6 -3 M24 40 c4 0 6 -3 6 -3" stroke="#2e5d46" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        </svg>
+        Lotus &amp; Marigold
+      </a>
+      <button class="nav-toggle" aria-label="Menu" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#shop">Shop</a>
+        <a href="#weddings">Weddings</a>
+        <a href="#festivals">Festivals</a>
+        <a href="#corporate">Corporate</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="btn">Get a Quote</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Loudoun County, Virginia · Opening Spring 2027</p>
+      <h1>Fresh flowers for <em>every puja</em>, every wedding, every welcome.</h1>
+      <p>Daily-fresh marigolds, jasmine and roses; hand-strung garlands; murtis and complete festival kits — plus full-service mandap and event decor. One studio for your sacred and your celebratory.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#contact">Pre-order for opening</a>
+        <a class="btn btn-outline" href="#shop">Browse what we offer</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 200 200" fill="none">
+        <g opacity="0.9">
+          <circle cx="100" cy="70" r="16" fill="#f5a623"/>
+          <ellipse cx="76" cy="62" rx="16" ry="10" fill="#e8862e" transform="rotate(-25 76 62)"/>
+          <ellipse cx="124" cy="62" rx="16" ry="10" fill="#e8862e" transform="rotate(25 124 62)"/>
+          <ellipse cx="82" cy="88" rx="16" ry="10" fill="#d9761f" transform="rotate(20 82 88)"/>
+          <ellipse cx="118" cy="88" rx="16" ry="10" fill="#d9761f" transform="rotate(-20 118 88)"/>
+        </g>
+        <g opacity="0.85">
+          <circle cx="52" cy="130" r="10" fill="#fff3dd"/>
+          <circle cx="66" cy="140" r="10" fill="#f5a623"/>
+          <circle cx="52" cy="150" r="10" fill="#fff3dd"/>
+          <circle cx="38" cy="140" r="10" fill="#f5a623"/>
+          <circle cx="52" cy="140" r="5" fill="#c2455e"/>
+        </g>
+        <g opacity="0.85">
+          <circle cx="150" cy="135" r="9" fill="#fff3dd"/>
+          <circle cx="162" cy="144" r="9" fill="#e8862e"/>
+          <circle cx="150" cy="153" r="9" fill="#fff3dd"/>
+          <circle cx="138" cy="144" r="9" fill="#e8862e"/>
+          <circle cx="150" cy="144" r="4.5" fill="#c2455e"/>
+        </g>
+        <path d="M100 95 C100 130 100 150 100 175" stroke="#7fae92" stroke-width="4" stroke-linecap="round"/>
+        <path d="M100 130 C88 128 82 118 82 118 M100 145 C112 143 118 133 118 133" stroke="#7fae92" stroke-width="3.4" stroke-linecap="round"/>
+      </svg>
+      <div class="hero-badge">
+        <div><strong>Daily</strong><span>fresh-cut arrivals</span></div>
+        <div><strong>300+</strong><span>festivals &amp; weddings served yearly (goal)</span></div>
+        <div><strong>1 studio</strong><span>flowers · decor · rentals</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="strip">
+  <div class="wrap strip-inner">
+    <span>🌼 Temple &amp; community bulk orders</span>
+    <span>💐 Same-week delivery in Loudoun</span>
+    <span>🛕 Puja kits for every festival</span>
+    <span>🤝 Corporate weekly subscriptions</span>
+    <span>🚚 Local delivery &amp; pickup</span>
+  </div>
+</div>
+
+<!-- SHOP -->
+<section id="shop">
+  <div class="wrap">
+    <p class="eyebrow">Shop</p>
+    <h2 class="section-title">Everything for daily puja and special occasions</h2>
+    <p class="section-lede">From a single tulsi garland to a full Satyanarayan puja setup — sourced fresh, strung by hand, delivered with care.</p>
+    <div class="product-grid">
+      <div class="card">
+        <div class="icon">🌼</div>
+        <h3>Puja Flowers</h3>
+        <p>Marigold, jasmine, roses, lotus, tulsi and loose flowers for daily and temple puja.</p>
+        <span class="price">from $25</span>
+      </div>
+      <div class="card">
+        <div class="icon">💮</div>
+        <h3>Garlands <span class="tag">Hand-strung</span></h3>
+        <p>Deity garlands, wedding varmala, welcome and puja malas made to order.</p>
+        <span class="price">from $45</span>
+      </div>
+      <div class="card">
+        <div class="icon">🛕</div>
+        <h3>Murtis &amp; Idols</h3>
+        <p>Ganesh, Lakshmi, Krishna, Shiva and Durga in brass, marble finish and resin.</p>
+        <span class="price">from $60</span>
+      </div>
+      <div class="card">
+        <div class="icon">🪔</div>
+        <h3>Festival Kits <span class="tag">All-in-one</span></h3>
+        <p>Clay Ganesh murti kits, Diwali diya kits, Navratri and Varalakshmi Vratam kits.</p>
+        <span class="price">from $50</span>
+      </div>
+      <div class="card">
+        <div class="icon">🧺</div>
+        <h3>Puja Samagri</h3>
+        <p>Incense, diyas, kumkum, haldi, camphor, kalash, puja thalis and bells.</p>
+        <span class="price">from $20</span>
+      </div>
+      <div class="card">
+        <div class="icon">🎁</div>
+        <h3>Return Gifts &amp; Favors</h3>
+        <p>Curated gift bags for pujas, weddings, baby showers and housewarmings.</p>
+        <span class="price">from $150 / set</span>
+      </div>
+      <div class="card">
+        <div class="icon">🎨</div>
+        <h3>Rangoli &amp; Torans</h3>
+        <p>Door torans, rangoli kits and stencils, festive hanging decor.</p>
+        <span class="price">from $35</span>
+      </div>
+      <div class="card">
+        <div class="icon">🏡</div>
+        <h3>Home Puja Decor <span class="tag">Full service</span></h3>
+        <p>Griha pravesh, Satyanarayan puja, seemantham, naming ceremony and Varalakshmi Vratam setups.</p>
+        <span class="price">from $600</span>
+      </div>
+      <div class="card">
+        <div class="icon">📦</div>
+        <h3>Puja Packages</h3>
+        <p>Flowers, samagri and garlands in one box — plus a referral to a local priest.</p>
+        <span class="price">from $350</span>
+      </div>
+      <div class="card">
+        <div class="icon">🛕</div>
+        <h3>Temple &amp; Community Orders</h3>
+        <p>Festival bulk flowers and garlands for temples and community associations.</p>
+        <span class="price">from $800</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WEDDINGS -->
+<section id="weddings" style="background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <div class="wrap split">
+    <div class="feature-panel">
+      <p class="eyebrow" style="color:#ffd9a8;">Weddings &amp; Events</p>
+      <h3>Mandaps, stages and aisles that tell your story</h3>
+      <p style="opacity:.9; font-size:.95rem;">Full-service floral design for sangeet, mehndi, haldi and wedding day — with brass lamps, urli bowls and backdrop rentals to complete the look.</p>
+      <ul>
+        <li>Mandap &amp; stage floral design</li>
+        <li>Entrance, aisle &amp; ceremony decor</li>
+        <li>Decor rentals: brass lamps, urli bowls, backdrops</li>
+        <li>Consultation → design → setup → teardown</li>
+      </ul>
+      <a class="btn" href="#contact">Plan your event — from $2,500</a>
+    </div>
+    <div>
+      <p class="eyebrow">Why couples choose us</p>
+      <h2 class="section-title">Tradition, handled beautifully</h2>
+      <p style="color:var(--muted); margin-bottom:24px;">We understand the rituals — the specific flowers, the right colors, the timing that matters. You focus on the celebration; we handle every petal.</p>
+      <div class="card" style="margin-bottom:16px;"><h3>🌸 Ritual-accurate designs</h3><p>Varmalas, mandap florals and ceremony-specific arrangements done the traditional way, with a modern eye.</p></div>
+      <div class="card" style="margin-bottom:16px;"><h3>🚚 One vendor, zero stress</h3><p>Flowers, garlands, decor and rentals from a single studio — setup and teardown included.</p></div>
+      <div class="card"><h3>📅 Book early for peak season</h3><p>Feb, May and festival weekends fill fast. Reserve your date 3–6 months ahead.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FESTIVALS -->
+<section id="festivals" class="festivals">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--marigold);">Festival Calendar</p>
+    <h2 class="section-title">We're ready for every festival — are you?</h2>
+    <p class="section-lede">Pre-order kits, bulk flowers and garlands before the rush. Festival orders open 4–6 weeks ahead.</p>
+    <div class="festival-grid">
+      <div class="festival"><div class="emoji">🪔</div><strong>Diwali</strong><span>Torans, diyas, rangoli kits</span></div>
+      <div class="festival"><div class="emoji">🐘</div><strong>Ganesh Chaturthi</strong><span>Clay murti kits, garlands</span></div>
+      <div class="festival"><div class="emoji">💃</div><strong>Navratri</strong><span>Garba decor, fresh flowers</span></div>
+      <div class="festival"><div class="emoji">🌾</div><strong>Pongal / Sankranti</strong><span>Sugarcane, marigold decor</span></div>
+      <div class="festival"><div class="emoji">🌸</div><strong>Varalakshmi Vratam</strong><span>Full puja kits &amp; decor</span></div>
+      <div class="festival"><div class="emoji">❤️</div><strong>Valentine's Day</strong><span>Rose arrangements, gifts</span></div>
+      <div class="festival"><div class="emoji">🙏</div><strong>Karthigai Deepam</strong><span>Lamps, garlands, samagri</span></div>
+      <div class="festival"><div class="emoji">🎊</div><strong>Onam / Ugadi &amp; more</strong><span>Custom regional orders</span></div>
+    </div>
+    <div style="margin-top:36px;"><a class="btn" href="#contact">Pre-order for the next festival</a></div>
+  </div>
+</section>
+
+<!-- CORPORATE -->
+<section id="corporate">
+  <div class="wrap">
+    <p class="eyebrow">For Businesses</p>
+    <h2 class="section-title">Weekly floral subscriptions for your office</h2>
+    <p class="section-lede">Lobby arrangements, reception flowers and event decor — delivered on a schedule, invoiced monthly.</p>
+    <div class="corp-benefits">
+      <div class="card"><div class="icon">🏢</div><h3>Lobby &amp; Reception</h3><p>Fresh weekly arrangements that make every first impression count. From $400/month.</p></div>
+      <div class="card"><div class="icon">🎉</div><h3>Office Celebrations</h3><p>Holiday decor, Diwali setup, employee milestone flowers — planned for the year.</p></div>
+      <div class="card"><div class="icon">🎁</div><h3>Client Gifting</h3><p>Curated floral gifts and favor sets for your clients and partners, delivered locally.</p></div>
+    </div>
+    <div style="margin-top:36px;"><a class="btn btn-outline" href="#contact">Request corporate pricing</a></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="background:#fff; border-top:1px solid var(--line);">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Our Story</p>
+      <h2 class="section-title">A family studio rooted in tradition</h2>
+      <p style="color:var(--muted); margin-bottom:16px;">Lotus &amp; Marigold was founded by three partners with one conviction: the growing South Asian community of Northern Virginia deserves a dedicated floral studio that understands its rituals — where marigolds are as essential as roses, and a garland is never "just flowers."</p>
+      <p style="color:var(--muted); margin-bottom:16px;">We combine trained floral design with deep knowledge of Hindu ceremonies — daily puja, housewarmings, weddings and every festival on the calendar — so you never have to explain twice what you need.</p>
+      <p style="color:var(--muted);">Our Loudoun County storefront opens Spring 2027, with a walk-in cooler, murti gallery and design studio. Pre-orders and festival subscriptions start before opening day.</p>
+    </div>
+    <div>
+      <div class="about-stats">
+        <div class="stat"><strong>3</strong><span>founding partners</span></div>
+        <div class="stat"><strong>12+</strong><span>product lines</span></div>
+        <div class="stat"><strong>1</strong><span>community, countless celebrations</span></div>
+      </div>
+      <div class="card" style="margin-top:22px;"><div class="icon">🌿</div><h3>Our promise</h3><p>Daily-fresh flowers, ritual-accurate designs, transparent pricing, and a neighbor's warmth with every order.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <p class="eyebrow">Get in Touch</p>
+    <h2 class="section-title">Let's plan your order or event</h2>
+    <p class="section-lede">Tell us what you need — daily puja flowers, a festival kit, a wedding mandap, or a corporate subscription. We'll respond within one business day.</p>
+    <div class="contact-grid">
+      <form action="https://formspree.io/f/your-form-id" method="POST">
+        <div class="field">
+          <label for="name">Your name</label>
+          <input type="text" id="name" name="name" required placeholder="Priya Sharma">
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="phone">Phone (optional)</label>
+          <input type="tel" id="phone" name="phone" placeholder="(703) 555-0123">
+        </div>
+        <div class="field">
+          <label for="interest">I'm interested in</label>
+          <select id="interest" name="interest">
+            <option>Daily / weekly puja flowers</option>
+            <option>Festival kit pre-order</option>
+            <option>Wedding or event decor</option>
+            <option>Home puja setup (griha pravesh, Satyanarayan, etc.)</option>
+            <option>Temple or community bulk order</option>
+            <option>Corporate subscription</option>
+            <option>Return gifts / favors</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Details &amp; dates</label>
+          <textarea id="message" name="message" rows="4" placeholder="Event date, venue, approximate budget, any specific flowers or traditions…"></textarea>
+        </div>
+        <button type="submit" class="btn">Send request</button>
+      </form>
+      <div class="contact-info">
+        <div class="card"><div class="icon">📍</div><div><h3>Storefront</h3><p>Loudoun County, Virginia<br><em>(Exact address announced Spring 2027)</em></p></div></div>
+        <div class="card"><div class="icon">✉️</div><div><h3>Email</h3><p><a href="mailto:hello@lotusandmarigold.com">hello@lotusandmarigold.com</a><br><em>(Update to your real address)</em></p></div></div>
+        <div class="card"><div class="icon">📞</div><div><h3>Phone &amp; WhatsApp</h3><p>(000) 000-0000<br><em>(Update to your real number)</em></p></div></div>
+        <div class="card"><div class="icon">🕐</div><div><h3>Planned Hours</h3><p>Tue–Sun: 10am – 7pm<br>Mon: Closed (restock day)</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="#top">
+          <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <circle cx="24" cy="20" r="7" fill="#f5a623"/>
+            <ellipse cx="14" cy="17" rx="7" ry="4.5" fill="#e8862e" transform="rotate(-28 14 17)"/>
+            <ellipse cx="34" cy="17" rx="7" ry="4.5" fill="#e8862e" transform="rotate(28 34 17)"/>
+            <ellipse cx="17" cy="28" rx="7" ry="4.5" fill="#d9761f" transform="rotate(24 17 28)"/>
+            <ellipse cx="31" cy="28" rx="7" ry="4.5" fill="#d9761f" transform="rotate(-24 31 28)"/>
+            <path d="M24 30 v12 M24 36 c-4 0 -6 -3 -6 -3 M24 40 c4 0 6 -3 6 -3" stroke="#7fae92" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+          </svg>
+          Lotus &amp; Marigold
+        </a>
+        <p style="margin-top:12px; max-width:320px;">Floral studio, puja supplies and event decor for Northern Virginia's South Asian community.</p>
+      </div>
+      <div>
+        <strong style="color:#fff; display:block; margin-bottom:12px;">Explore</strong>
+        <p><a href="#shop">Shop</a></p>
+        <p><a href="#weddings">Weddings &amp; Events</a></p>
+        <p><a href="#festivals">Festival Calendar</a></p>
+        <p><a href="#corporate">Corporate</a></p>
+      </div>
+      <div>
+        <strong style="color:#fff; display:block; margin-bottom:12px;">Contact</strong>
+        <p><a href="mailto:hello@lotusandmarigold.com">hello@lotusandmarigold.com</a></p>
+        <p>Loudoun County, VA</p>
+        <p>Opening Spring 2027</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Lotus &amp; Marigold Floral Studio. All rights reserved.</span>
+      <span>Made with 🌼 in Loudoun County, Virginia</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lotus &amp; Marigold — Interactive Business Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --saffron:#e8862e; --marigold:#f5a623; --deep-green:#1f4032; --leaf:#2e5d46;
+    --cream:#fdf8f0; --ink:#22201c; --muted:#6b655c; --line:#e9e0d2; --rose:#c2455e;
+    --yellow:#fff3c4; --yellow-border:#e6c95a; --good:#2e7d32; --bad:#c62828;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
+  h1,h2,h3{font-family:'Fraunces',Georgia,serif;line-height:1.2}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  header{position:sticky;top:0;z-index:50;background:rgba(253,248,240,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .head-row{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+  .brand{font-family:'Fraunces',serif;font-weight:700;font-size:1.2rem;color:var(--deep-green)}
+  .toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .btn{display:inline-block;background:var(--saffron);color:#fff;padding:8px 18px;border-radius:999px;border:none;font-weight:600;font-size:.85rem;cursor:pointer;font-family:inherit}
+  .btn:hover{filter:brightness(1.07)}
+  .btn.ghost{background:#fff;color:var(--deep-green);border:1.5px solid var(--line)}
+  .tabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:8px}
+  .tab{padding:9px 18px;border-radius:999px;border:none;background:transparent;font-family:inherit;font-weight:600;font-size:.9rem;color:var(--muted);cursor:pointer;white-space:nowrap}
+  .tab.active{background:var(--deep-green);color:#fff}
+  main{padding:32px 0 80px}
+  .view{display:none}
+  .view.active{display:block}
+  h2.view-title{font-size:1.8rem;color:var(--deep-green);margin-bottom:6px}
+  .view-lede{color:var(--muted);margin-bottom:28px;max-width:760px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-bottom:28px}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+  .kpi .label{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600}
+  .kpi .value{font-family:'Fraunces',serif;font-size:1.7rem;margin-top:6px;color:var(--deep-green)}
+  .kpi .value.bad{color:var(--bad)} .kpi .value.good{color:var(--good)}
+  .kpi .sub{font-size:.8rem;color:var(--muted);margin-top:4px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:24px}
+  .panel h3{color:var(--deep-green);font-size:1.15rem;margin-bottom:14px}
+  table{width:100%;border-collapse:collapse;font-size:.88rem}
+  th{text-align:left;padding:9px 10px;border-bottom:2px solid var(--line);color:var(--muted);font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;white-space:nowrap}
+  td{padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+  td.num,th.num{text-align:right}
+  .table-scroll{overflow-x:auto}
+  input.cell{width:92px;padding:5px 8px;border:1px solid var(--yellow-border);background:var(--yellow);border-radius:8px;font-family:inherit;font-size:.85rem;text-align:right}
+  input.cell:focus{outline:2px solid var(--saffron)}
+  input.cell.wide{width:100%;min-width:180px;text-align:left}
+  input.cell.mid{width:130px;text-align:left}
+  tr.neg td{color:var(--bad)} tr.pos td{color:var(--good)}
+  .assump-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px}
+  .assump-group{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+  .assump-group h3{font-size:1rem;color:var(--deep-green);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  .arow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0}
+  .arow label{font-size:.86rem;color:var(--ink);flex:1}
+  .hint{font-size:.72rem;color:var(--muted);display:block}
+  .chk{display:flex;flex-wrap:wrap;gap:6px}
+  .chk label{display:flex;align-items:center;gap:4px;font-size:.78rem;background:var(--cream);border:1px solid var(--line);border-radius:8px;padding:4px 8px;cursor:pointer}
+  .chk input:checked + span{color:var(--saffron);font-weight:700}
+  .verdict{border-radius:16px;padding:22px 26px;margin-bottom:24px;font-size:1rem}
+  .verdict.ok{background:#e8f5e9;border:1px solid #a5d6a7;color:#1b5e20}
+  .verdict.gap{background:#fdecea;border:1px solid #f5b5ae;color:#8c1d18}
+  .verdict strong{font-size:1.15rem;display:block;margin-bottom:4px;font-family:'Fraunces',serif}
+  .narrative p{margin-bottom:14px;color:#3a372f}
+  .narrative ul{margin:0 0 14px 22px}
+  .narrative li{margin-bottom:6px}
+  .narrative h3{color:var(--deep-green);margin:26px 0 10px;font-size:1.25rem}
+  .narrative .dyn{font-weight:700;color:var(--saffron)}
+  .delrow{background:none;border:none;color:var(--rose);cursor:pointer;font-size:1rem}
+  .footnote{font-size:.78rem;color:var(--muted);margin-top:10px}
+  @media(max-width:760px){.head-row{height:auto;padding:12px 0;flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="head-row">
+      <div class="brand">🌼 Lotus &amp; Marigold — Interactive Business Plan</div>
+      <div class="toolbar">
+        <button class="btn ghost" id="btnSave">💾 Save</button>
+        <button class="btn ghost" id="btnExport">⬇ Export CSV</button>
+        <button class="btn ghost" id="btnReset">↺ Reset defaults</button>
+      </div>
+    </div>
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-view="summary">Summary</button>
+      <button class="tab" data-view="plan">Business Plan</button>
+      <button class="tab" data-view="assumptions">Assumptions</button>
+      <button class="tab" data-view="products">Products &amp; Services</button>
+      <button class="tab" data-view="startup">Startup Costs</button>
+      <button class="tab" data-view="cashflow">Cash Flow (24 mo)</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ============ SUMMARY ============ -->
+<section class="view active" id="view-summary">
+  <div class="verdict" id="verdict"></div>
+  <div class="cards" id="kpis"></div>
+  <div class="panel">
+    <h3>Cash balance over time</h3>
+    <svg id="chart" width="100%" height="260" viewBox="0 0 1100 260" preserveAspectRatio="none" aria-label="Cash balance chart"></svg>
+    <p class="footnote">Orange line = money in the bank. The red dashed line is zero. Edit any yellow cell in the other tabs — everything on this page updates instantly.</p>
+  </div>
+</section>
+
+<!-- ============ BUSINESS PLAN ============ -->
+<section class="view" id="view-plan">
+  <h2 class="view-title">Business Plan</h2>
+  <p class="view-lede">Narrative plan with live figures — every number marked in orange updates from your assumptions.</p>
+  <div class="panel narrative" id="narrative"></div>
+</section>
+
+<!-- ============ ASSUMPTIONS ============ -->
+<section class="view" id="view-assumptions">
+  <h2 class="view-title">Assumptions</h2>
+  <p class="view-lede">Change any yellow value — the whole model recalculates. Hover labels for the basis of each estimate.</p>
+  <div class="assump-grid" id="assumpGrid"></div>
+</section>
+
+<!-- ============ PRODUCTS ============ -->
+<section class="view" id="view-products">
+  <h2 class="view-title">Products &amp; Services</h2>
+  <p class="view-lede">Hindu events &amp; products revenue line. Edit prices, volumes, COGS%, and the month each line starts. Add or delete rows.</p>
+  <div class="panel">
+    <div class="table-scroll">
+      <table id="productsTable">
+        <thead><tr>
+          <th>Product / service</th><th class="num">Average sale ($)</th><th class="num">Sales in a normal month</th>
+          <th class="num">Product cost (% of price)</th><th class="num">Starts in month #</th><th class="num">Normal monthly revenue</th><th></th>
+        </tr></thead>
+        <tbody></tbody>
+        <tfoot id="productsFoot"></tfoot>
+      </table>
+    </div>
+    <p style="margin-top:14px"><button class="btn ghost" id="addProduct">+ Add product line</button></p>
+  </div>
+</section>
+
+<!-- ============ STARTUP ============ -->
+<section class="view" id="view-startup">
+  <h2 class="view-title">Startup Costs</h2>
+  <p class="view-lede">One-time costs before opening. "Used in model" feeds the cash flow. Low/High are your quote range for negotiation.</p>
+  <div class="panel">
+    <div class="table-scroll">
+      <table id="startupTable">
+        <thead><tr><th>Item</th><th class="num">Low ($)</th><th class="num">High ($)</th><th class="num">Used in model ($)</th><th>Basis</th><th></th></tr></thead>
+        <tbody></tbody>
+        <tfoot id="startupFoot"></tfoot>
+      </table>
+    </div>
+    <p style="margin-top:14px"><button class="btn ghost" id="addStartup">+ Add cost item</button></p>
+    <p class="footnote">Working capital is not listed here — the Cash Flow tab shows how much you need on top.</p>
+  </div>
+</section>
+
+<!-- ============ CASH FLOW ============ -->
+<section class="view" id="view-cashflow">
+  <h2 class="view-title">Monthly Cash Flow</h2>
+  <p class="view-lede">24 months from opening. Negative balances are red; the lowest point is your true funding requirement.</p>
+  <div class="panel">
+    <div class="table-scroll"><table id="cfTable"></table></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+"use strict";
+/* ================= DEFAULT STATE (matches the original model exactly) ================= */
+const MONTH_NAMES = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function defaultState(){ return {
+  a: {
+    budget: 65000,
+    firstMonth: "2027-04",            // opening month
+    numMonths: 24,
+    retailOrders1: 120,               // orders in month 1
+    retailGrowth: 0.05,               // monthly growth
+    retailCap: 450,                   // max orders/month before seasonality
+    avgOrder: 65,                     // average retail order $
+    seasonal: [1.00,1.70,1.00,0.75,0.75,0.90,1.00,1.10,1.40,0.70,1.90,0.90], // Apr..Mar
+    corpStart: 4, corpNew: 1, corpCap: 12, corpFee: 400,
+    eventStart: 7, eventCount0: 1, eventAdd: 0.25, eventCap: 4, eventTicket: 2500,
+    cogsRetail: 0.32,                 // flowers & materials, retail+corporate
+    waste: 0.12,                      // waste allowance on top of flower cost
+    cogsEvents: 0.35,
+    hinduRampMonths: 9,               // months to reach full puja-product volume
+    hinduSeasonal: [1.2,0.9,0.7,0.7,1.3,1.8,2.0,1.6,1.1,1.2,1.0,1.2], // Apr..Mar festival factors
+    cardFee: 0.03,
+    deliveryCost: 5,                  // $ per retail order average
+    designerHrs: 25, designerRate: 28,
+    assistHrs: 30, assistRate: 18,
+    payrollBurden: 0.10,
+    tempCost: 2500,
+    tempMonths: [1,4,11],             // Feb, May, Dec (0-based calendar months)
+    partnerPay: 0,
+    rent: 3500, utilities: 500, insurance: 250, software: 250, vehicle: 400,
+    phone: 150, accounting: 200, marketing: 1200, repairs: 300
+  },
+  products: [
+    {name:"Puja flowers", desc:"Marigold, jasmine, roses, lotus, tulsi, loose flowers for daily and temple puja", price:25, qty:40, cogs:0.40, start:1},
+    {name:"Garlands (haar, mala)", desc:"Deity garlands, wedding varmala, welcome and puja garlands", price:45, qty:30, cogs:0.35, start:1},
+    {name:"Murtis (idols)", desc:"Ganesh, Lakshmi, Krishna, Shiva, Durga in brass, marble finish and resin", price:60, qty:15, cogs:0.50, start:1},
+    {name:"Festival kits", desc:"Clay Ganesh murti kits, Diwali diya kits, Navratri and Varalakshmi kits", price:50, qty:10, cogs:0.45, start:1},
+    {name:"Puja items (samagri)", desc:"Incense, diyas, kumkum, haldi, camphor, kalash, puja thalis, bells", price:20, qty:50, cogs:0.50, start:1},
+    {name:"Return gifts and favors", desc:"Gift bags for pujas, weddings, baby showers, housewarmings", price:150, qty:6, cogs:0.55, start:1},
+    {name:"Rangoli and torans", desc:"Door torans, rangoli kits and stencils, hanging decor", price:35, qty:15, cogs:0.45, start:1},
+    {name:"Home puja decor", desc:"Griha pravesh, Satyanarayan puja, seemantham, naming ceremony, Varalakshmi Vratam", price:600, qty:2, cogs:0.40, start:4},
+    {name:"Puja packages", desc:"Flowers, samagri and garlands in one box, plus a referral to a local priest", price:350, qty:2, cogs:0.45, start:4},
+    {name:"Temple and community orders", desc:"Festival bulk flowers and garlands for temples and community associations", price:800, qty:1, cogs:0.40, start:4},
+    {name:"Wedding mandap and stage decor", desc:"Mandap, sangeet, mehndi and haldi stages, entrance and aisle flowers", price:3500, qty:0.5, cogs:0.40, start:7},
+    {name:"Decor rentals", desc:"Brass lamps, urli bowls, backdrops, mandap pieces", price:250, qty:3, cogs:0.10, start:7}
+  ],
+  startup: [
+    {name:"Business setup (LLC, license, insurance, partnership agreement)", low:1500, high:3000, used:2300, basis:"Plan estimate"},
+    {name:"Floral design course", low:1000, high:3000, used:2000, basis:"No partner has floral experience"},
+    {name:"Cooler, tools, vases, hard goods", low:8000, high:15000, used:11500, basis:"Plan estimate, storefront"},
+    {name:"Delivery vehicle (used) and branding", low:1000, high:8000, used:4500, basis:"Plan estimate"},
+    {name:"Website, online ordering, photography", low:2000, high:5000, used:3500, basis:"Plan estimate"},
+    {name:"Storefront deposit, first month's rent, light buildout", low:15000, high:35000, used:25000, basis:"Get real lease quotes"},
+    {name:"Opening inventory", low:6000, high:10000, used:8000, basis:"Plan estimate, storefront"},
+    {name:"Launch marketing", low:5000, high:8000, used:6500, basis:"Plan estimate, storefront"},
+    {name:"Murtis and puja items opening stock", low:4000, high:8000, used:6000, basis:"Hindu events & products"},
+    {name:"Display shelves and glass case for murtis", low:1000, high:3000, used:2000, basis:"Hindu events & products"},
+    {name:"Mandap, backdrop and brass rental pieces", low:3000, high:8000, used:5500, basis:"Hindu events & products"}
+  ]
+};}
+let S = defaultState();
+try{ const saved = localStorage.getItem("lm-bizplan-v1"); if(saved) S = JSON.parse(saved); }catch(e){}
+
+/* ================= HELPERS ================= */
+const fmt$ = n => (n<0?"-$":"$") + Math.abs(Math.round(n)).toLocaleString("en-US");
+const fmt$1 = n => (n<0?"-$":"$") + Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtPct = n => (n*100).toFixed(1).replace(/\.0$/,"") + "%";
+const fmtN = n => Math.round(n).toLocaleString("en-US");
+function monthLabel(m){ // m = 1-based month from opening
+  const [y0,m0] = S.a.firstMonth.split("-").map(Number);
+  const d = new Date(y0, m0-1+(m-1), 1);
+  return MONTH_NAMES[d.getMonth()] + " " + d.getFullYear();
+}
+function calIdx(m){ const [y0,m0]=S.a.firstMonth.split("-").map(Number); const d=new Date(y0,m0-1+(m-1),1); return d.getMonth(); } // 0=Jan
+function aprIdx(m){ const ci = calIdx(m); return (ci - 3 + 12) % 12; } // 0=Apr (opening month basis)
+const el = id => document.getElementById(id);
+
+/* ================= MODEL ================= */
+function blendedHinduCogs(){
+  const rev = S.products.reduce((s,p)=>s+p.price*p.qty,0);
+  if(!rev) return 0;
+  return S.products.reduce((s,p)=>s+p.price*p.qty*p.cogs,0)/rev;
+}
+function compute(){
+  const a = S.a;
+  const startupTotal = S.startup.reduce((s,r)=>s+(+r.used||0),0);
+  const openingCash = a.budget - startupTotal;
+  const fullProductRev = S.products.reduce((s,p)=>s+p.price*p.qty,0);
+  const hCogs = blendedHinduCogs();
+  const baseWages = (a.designerHrs*a.designerRate + a.assistHrs*a.assistRate) * 52/12 * (1+a.payrollBurden) + (+a.partnerPay||0);
+  const overhead = +a.rent + +a.utilities + +a.insurance + +a.software + +a.vehicle + +a.phone + +a.accounting + +a.marketing + +a.repairs;
+  let cash = openingCash;
+  const rows = [];
+  for(let m=1; m<=a.numMonths; m++){
+    const seas = a.seasonal[aprIdx(m)];
+    const rawOrders = a.retailOrders1 * Math.pow(1+a.retailGrowth, m-1);
+    const orders = Math.round(Math.min(a.retailCap, rawOrders) * seas);
+    const retailRev = orders * a.avgOrder;
+    const corpCount = m >= a.corpStart ? Math.min(a.corpCap, (m - a.corpStart + 1) * a.corpNew) : 0;
+    const corpRev = corpCount * a.corpFee;
+    const evCount = m >= a.eventStart ? Math.min(a.eventCap, a.eventCount0 + (m - a.eventStart) * a.eventAdd) : 0;
+    const evRev = evCount * a.eventTicket;
+    const active = S.products.filter(p=>m >= p.start);
+    const activeRev = active.reduce((s,p)=>s+p.price*p.qty,0);
+    const activeCogs = activeRev ? active.reduce((s,p)=>s+p.price*p.qty*p.cogs,0)/activeRev : 0;
+    const hinduRev = activeRev * Math.min(1, m / a.hinduRampMonths) * a.hinduSeasonal[aprIdx(m)];
+    const totalIn = retailRev + corpRev + evRev + hinduRev;
+    const flowerMaterials = (retailRev + corpRev) * a.cogsRetail * (1 + a.waste) + evRev * a.cogsEvents;
+    const hinduCost = hinduRev * activeCogs;
+    const fees = totalIn * a.cardFee + orders * a.deliveryCost;
+    const wages = baseWages + (a.tempMonths.includes(calIdx(m)) ? +a.tempCost : 0);
+    const totalOut = flowerMaterials + hinduCost + fees + wages + overhead;
+    const pl = totalIn - totalOut;
+    cash += pl;
+    rows.push({m, label:monthLabel(m), seas, orders, retailRev, corpCount, corpRev, evCount, evRev, hinduRev,
+               totalIn, flowerMaterials, hinduCost, fees, wages, overhead, totalOut, pl, cash});
+  }
+  const minRow = rows.reduce((best,r)=> r.cash < best.cash ? r : best, rows[0]);
+  const y1 = rows.slice(0,12).reduce((s,r)=>s+r.pl,0);
+  const y2 = rows.slice(12,24).reduce((s,r)=>s+r.pl,0);
+  const firstPositive = rows.find(r=>r.pl>0);
+  const firstCashPositive = rows.find(r=>r.cash>0);
+  return {rows, startupTotal, openingCash, minRow, y1, y2, firstPositive, firstCashPositive,
+          endCash: rows[rows.length-1].cash, fundingNeed: Math.max(0, -minRow.cash), hCogs, fullProductRev, overhead, baseWages};
+}
+
+/* ================= RENDER: SUMMARY ================= */
+function renderSummary(R){
+  const v = el("verdict");
+  if(R.fundingNeed <= 0.5){
+    v.className = "verdict ok";
+    v.innerHTML = `<strong>✅ Fully funded.</strong> With ${fmt$(S.a.budget)} in capital, the bank never goes negative. Lowest projected balance: ${fmt$(R.minRow.cash)} in ${R.minRow.label}.`;
+  } else {
+    const extra = R.fundingNeed - Math.max(0,-R.openingCash);
+    v.className = "verdict gap";
+    v.innerHTML = `<strong>⚠ Not enough money — you would need about ${fmt$(R.fundingNeed)} of bridge funding.</strong>` +
+      `Starting budget ${fmt$(S.a.budget)} minus startup costs ${fmt$(R.startupTotal)} leaves ${fmt$(R.openingCash)} at opening. ` +
+      `The bank bottoms out at ${fmt$(R.minRow.cash)} in ${R.minRow.label}. Consider an SBA microloan, extra partner capital, or a phased (online-first) opening — see the Business Plan tab.`;
+  }
+  el("kpis").innerHTML = [
+    ["Money left after setup", fmt$(R.openingCash), R.openingCash<0?"bad":"good", `${fmt$(S.a.budget)} budget − ${fmt$(R.startupTotal)} startup`],
+    ["Lowest bank balance", fmt$(R.minRow.cash), R.minRow.cash<0?"bad":"good", R.minRow.label],
+    ["First profitable month", R.firstPositive?R.firstPositive.label:"—", R.firstPositive?"good":"", R.firstPositive?fmt$(R.firstPositive.pl)+" profit":""],
+    ["Bank turns positive", R.firstCashPositive?R.firstCashPositive.label:"not within horizon", R.firstCashPositive?"good":"bad", ""],
+    ["P&L — year 1", fmt$(R.y1), R.y1<0?"bad":"good", "months 1–12"],
+    ["P&L — year 2", fmt$(R.y2), R.y2<0?"bad":"good", "months 13–24"],
+    ["Ending cash", fmt$(R.endCash), R.endCash<0?"bad":"good", monthLabel(S.a.numMonths)],
+    ["Fixed monthly overhead", fmt$(R.overhead + R.baseWages), "", "rent, utilities, wages etc."]
+  ].map(([l,val,cls,sub])=>`<div class="kpi"><div class="label">${l}</div><div class="value ${cls}">${val}</div><div class="sub">${sub}</div></div>`).join("");
+  // chart
+  const W=1100,H=260,P=40; const rows=R.rows;
+  const minC=Math.min(0,...rows.map(r=>r.cash)), maxC=Math.max(0,...rows.map(r=>r.cash));
+  const x=i=>P+i*(W-2*P)/Math.max(1,rows.length-1);
+  const y=c=>H-P-(c-minC)*(H-2*P)/(maxC-minC||1);
+  let pts=rows.map((r,i)=>`${x(i).toFixed(1)},${y(r.cash).toFixed(1)}`).join(" ");
+  el("chart").innerHTML =
+    `<line x1="${P}" y1="${y(0)}" x2="${W-P}" y2="${y(0)}" stroke="#c62828" stroke-dasharray="6 5" stroke-width="1.5"/>` +
+    `<polyline points="${pts}" fill="none" stroke="#e8862e" stroke-width="3" stroke-linejoin="round"/>` +
+    rows.map((r,i)=> i%3===0 ? `<text x="${x(i)}" y="${H-8}" font-size="11" fill="#6b655c" text-anchor="middle">${r.label}</text>`:"").join("") +
+    `<text x="${P-4}" y="${y(maxC)+4}" font-size="11" fill="#6b655c" text-anchor="end">${fmt$(maxC)}</text>` +
+    `<text x="${P-4}" y="${y(minC)+4}" font-size="11" fill="#6b655c" text-anchor="end">${fmt$(minC)}</text>`;
+}
+
+/* ================= RENDER: NARRATIVE ================= */
+function renderPlan(R){
+  const d = S.a;
+  el("narrative").innerHTML = `
+  <h3>1. Executive Summary</h3>
+  <p>Lotus &amp; Marigold is a specialty floral studio serving the large and growing South Asian community of Loudoun County, Virginia. We combine a retail flower shop (fresh puja flowers, hand-strung garlands, murtis, festival kits, samagri) with full-service event decor (wedding mandaps, home puja setups, temple bulk orders) and corporate floral subscriptions.</p>
+  <p><b>The opportunity:</b> families currently piece together puja and wedding floral needs from Indian grocery stores (limited selection, inconsistent freshness), general florists (no ritual knowledge), or imports ordered blind online. No dedicated studio in the area offers ritual-accurate, daily-fresh flowers plus full-service decor under one roof.</p>
+  <p><b>Key numbers (live from your assumptions):</b> startup investment <span class="dyn">${fmt$(R.startupTotal)}</span>; partner capital <span class="dyn">${fmt$(d.budget)}</span>; cash low point <span class="dyn">${fmt$(R.minRow.cash)}</span> in <span class="dyn">${R.minRow.label}</span>; first profitable month <span class="dyn">${R.firstPositive?R.firstPositive.label:"—"}</span>; year-1 P&amp;L <span class="dyn">${fmt$(R.y1)}</span>; year-2 P&amp;L <span class="dyn">${fmt$(R.y2)}</span>.</p>
+  ${R.fundingNeed>0.5 ? `<p><b>Bridge funding required: <span class="dyn">${fmt$(R.fundingNeed)}</span></b> — options ranked in Section 8.</p>` : `<p><b>The plan is fully funded</b> at the current capital level.</p>`}
+
+  <h3>2. Company Description</h3>
+  <ul>
+    <li><b>Legal form:</b> LLC (three equal partners), formed before opening</li>
+    <li><b>Opening:</b> <span class="dyn">${monthLabel(1)}</span>, small retail storefront in Loudoun County, VA with walk-in cooler, murti gallery, and design studio</li>
+    <li><b>Hours:</b> Tue–Sun 10am–7pm — partners plus one shop assistant cover 55–70 hrs/week</li>
+    <li><b>Mission:</b> fresh flowers and ritual-accurate decor for every puja, wedding, and celebration</li>
+  </ul>
+
+  <h3>3. Market Analysis</h3>
+  <p><b>Target segments (priority order):</b></p>
+  <ul>
+    <li><b>South Asian households</b> — daily/weekly puja flowers, festival kits, home ceremonies. Recurring and relationship-driven. Model starts at <span class="dyn">${d.retailOrders1} orders/month</span>, growing <span class="dyn">${fmtPct(d.retailGrowth)}/mo</span> at <span class="dyn">${fmt$(d.avgOrder)}</span> average ticket.</li>
+    <li><b>Weddings &amp; events</b> — mandap, sangeet, mehndi, haldi decor at <span class="dyn">${fmt$(d.eventTicket)}</span> average ticket, from month <span class="dyn">${d.eventStart}</span>, capped at <span class="dyn">${d.eventCap}/month</span>. Peak months: Feb &amp; May.</li>
+    <li><b>Temples &amp; community associations</b> — festival bulk orders on a predictable annual calendar (Diwali, Navratri, Ganesh Chaturthi, Pongal, Karthigai).</li>
+    <li><b>Corporate accounts</b> — weekly lobby florals at <span class="dyn">${fmt$(d.corpFee)}/month</span>, from month <span class="dyn">${d.corpStart}</span>, capped at <span class="dyn">${d.corpCap}</span> accounts (<span class="dyn">${fmt$(d.corpCap*d.corpFee)}/mo</span> at cap).</li>
+    <li><b>General retail</b> — Valentine's Day (biggest single month), Mother's Day, sympathy, everyday arrangements.</li>
+  </ul>
+  <p><b>Competition &amp; moat:</b> grocery stores (no custom work), mainstream florists (no ritual knowledge), online importers (quality risk). Our moat: ritual knowledge + daily freshness + one-stop shop + community relationships.</p>
+
+  <h3>4. Products &amp; Services</h3>
+  <p>Normal-month revenue at full ramp: <span class="dyn">${fmt$(R.fullProductRev)}</span> across <span class="dyn">${S.products.length}</span> lines at a blended product cost of <span class="dyn">${fmtPct(R.hCogs)}</span>. Full detail and editing on the <b>Products &amp; Services</b> tab. Margin strategy: decor rentals (~90% gross margin) and corporate subscriptions carry the mix upward; retail flowers drive foot traffic.</p>
+
+  <h3>5. Revenue Model &amp; Seasonality</h3>
+  <p>Retail seasonality peaks in <span class="dyn">Feb (1.9×)</span> and <span class="dyn">May (1.7×)</span>; troughs in Jan (0.7×) and summer (0.75×). The Hindu festival calendar (Diwali 2.0×, Navratri season 1.8× in Sep) fills the summer trough. All factors are editable on the Assumptions tab.</p>
+
+  <h3>6. Operations Plan</h3>
+  <ul>
+    <li><b>Supply:</b> 3×-weekly fresh-cut arrivals; hard goods imported in bulk pre-festival. Waste allowance <span class="dyn">${fmtPct(d.waste)}</span> on top of the <span class="dyn">${fmtPct(d.cogsRetail)}</span> flower cost — controlled by pre-order-driven purchasing and cooler discipline.</li>
+    <li><b>Staffing (year 1):</b> lead designer <span class="dyn">${d.designerHrs} hrs/wk @ ${fmt$(d.designerRate)}</span> (hired day 1 — no partner has floral experience), shop assistant <span class="dyn">${d.assistHrs} hrs/wk @ ${fmt$(d.assistRate)}</span>, temp help <span class="dyn">${fmt$(d.tempCost)}</span> in peak months, payroll burden <span class="dyn">${fmtPct(d.payrollBurden)}</span>, partner pay <span class="dyn">${fmt$(d.partnerPay)}/mo</span>. Baseline wage run-rate: <span class="dyn">${fmt$(R.baseWages)}/mo</span>.</li>
+    <li><b>Overhead:</b> <span class="dyn">${fmt$(R.overhead)}/mo</span> — rent ${fmt$(d.rent)} (get 3 real Loudoun quotes), utilities ${fmt$(d.utilities)} (24/7 cooler), marketing ${fmt$(d.marketing)}, plus insurance, software, vehicle, phone, accounting, repairs.</li>
+  </ul>
+
+  <h3>7. Marketing &amp; Sales</h3>
+  <ul>
+    <li><b>Pre-launch:</b> temple &amp; community-association partnerships, WhatsApp groups, festival pre-order list (launch budget on Startup tab).</li>
+    <li><b>Ongoing (<span class="dyn">${fmt$(d.marketing)}/mo</span>):</b> Instagram/WhatsApp catalog, Google Business Profile, festival campaigns 4–6 weeks ahead, priest &amp; planner referral program.</li>
+    <li><b>B2B:</b> Ashburn/Dulles tech-corridor offices for subscriptions; wedding planners and venues for events.</li>
+    <li><b>Retention:</b> festival subscription boxes, corporate accounts, ceremony-date reminders.</li>
+  </ul>
+
+  <h3>8. Financial Plan &amp; Funding</h3>
+  <p><b>Startup:</b> <span class="dyn">${fmt$(R.startupTotal)}</span> (detail on Startup Costs tab; range ${fmt$(S.startup.reduce((s,r)=>s+ +r.low,0))}–${fmt$(S.startup.reduce((s,r)=>s+ +r.high,0))}). <b>Opening cash:</b> <span class="dyn">${fmt$(R.openingCash)}</span>.</p>
+  <p><b>Trajectory:</b> cash low <span class="dyn">${fmt$(R.minRow.cash)}</span> (${R.minRow.label}) → first profitable month <span class="dyn">${R.firstPositive?R.firstPositive.label:"—"}</span> → bank positive <span class="dyn">${R.firstCashPositive?R.firstCashPositive.label:"not within horizon"}</span> → ending cash <span class="dyn">${fmt$(R.endCash)}</span> (${monthLabel(d.numMonths)}).</p>
+  ${R.fundingNeed>0.5?`<p><b>Funding options for the <span class="dyn">${fmt$(R.fundingNeed)}</span> gap (recommended order):</b></p>
+  <ul>
+    <li><b>1. SBA microloan / community lender (${fmt$(35000)}–${fmt$(50000)})</b> — 7-month draw, repaid from year-2 cash flow. Preserves ownership. Applications take 4–8 weeks: start now.</li>
+    <li><b>2. Additional partner capital</b> — split ${fmt$(R.fundingNeed)} three ways; fastest, no interest, concentrates risk.</li>
+    <li><b>3. Phase the storefront</b> — start online/home-based, pop-ups at temples &amp; festivals for months 1–6, sign the lease to open before Diwali. Cuts the ${fmt$(S.startup.find(r=>r.name.includes("Storefront"))?.used||0)} buildout and defers ${fmt$(d.rent)}/mo rent — the gap shrinks dramatically.</li>
+    <li><b>4. Vendor financing</b> — negotiate terms on murti/brass inventory and rental pieces.</li>
+  </ul>
+  <p><b>Do not sign a lease until financing for the full gap + 10% buffer is committed.</b></p>`:""}
+
+  <h3>9. Risks &amp; Mitigations</h3>
+  <ul>
+    <li><b>Funding gap unfilled</b> (critical) — Section 8 options; lease only after financing committed.</li>
+    <li><b>No partner floral experience</b> (high) — day-1 designer hire + floral design course; partners own sales/ops.</li>
+    <li><b>Spoilage above ${fmtPct(d.waste)}</b> (medium) — pre-order-driven purchasing, daily markdowns.</li>
+    <li><b>Lease above ${fmt$(d.rent)}</b> (medium) — 3 real quotes before committing; buildout cap in LOI.</li>
+    <li><b>Slower retail ramp than ${fmtPct(d.retailGrowth)}/mo</b> (medium) — protect the marketing budget; festival pre-orders de-risk volume.</li>
+    <li><b>Event ramp delay</b> (medium) — rentals (90% margin) sell standalone; partner with planners early.</li>
+    <li><b>Key-person (lead designer)</b> (low) — cross-train one partner within 6 months.</li>
+  </ul>
+
+  <h3>10. Milestones</h3>
+  <ul>
+    <li><b>Pre-opening (2–3 months before ${monthLabel(1)}):</b> LLC, lease, financing closed, designer hired, website + pre-orders live.</li>
+    <li><b>${monthLabel(1)}:</b> grand opening — ${d.retailOrders1} retail orders target.</li>
+    <li><b>${monthLabel(d.corpStart)}:</b> corporate accounts begin.</li>
+    <li><b>${R.firstPositive?R.firstPositive.label:"—"}:</b> first profitable month.</li>
+    <li><b>${R.firstCashPositive?R.firstCashPositive.label:"—"}:</b> bank balance crosses zero.</li>
+    <li><b>${monthLabel(d.eventStart)}:</b> weddings/events begin; Diwali season first big test.</li>
+    <li><b>Month ${d.numMonths} (${monthLabel(d.numMonths)}):</b> run-rate ${fmt$(R.rows[R.rows.length-1].totalIn)}/mo revenue, ${fmt$(R.endCash)} in bank — evaluate second location.</li>
+  </ul>`;
+}
+
+/* ================= RENDER: ASSUMPTIONS ================= */
+const ASSUMP_GROUPS = [
+  ["Capital & timeline", [
+    ["budget","Starting budget (all three partners)","$","Top of your $40k–65k range"],
+    ["firstMonth","First month open","month","yyyy-mm; storefront needs lease + buildout first"],
+    ["numMonths","Months to model","#","Planning horizon"]
+  ]],
+  ["Retail", [
+    ["retailOrders1","Retail orders in month 1","#","Estimate: walk-in plus online"],
+    ["retailGrowth","Monthly growth in retail orders","decimal","0.05 = 5%"],
+    ["retailCap","Max retail orders/month (pre-seasonality)","#","Estimate"],
+    ["avgOrder","Average retail order","$","Plan's break-even example"]
+  ]],
+  ["Corporate accounts", [
+    ["corpStart","Corporate accounts start (month #)","#","Estimate"],
+    ["corpNew","New corporate accounts per month","#","Estimate"],
+    ["corpCap","Max corporate accounts","#","Estimate"],
+    ["corpFee","Monthly fee per corporate account","$","Weekly lobby/office flowers"]
+  ]],
+  ["Events & weddings", [
+    ["eventStart","Events start (month #)","#","Plan: add in months 6–12"],
+    ["eventCount0","Events per month at start","#","Estimate"],
+    ["eventAdd","Events added per month","#","Estimate"],
+    ["eventCap","Max events per month","#","Estimate"],
+    ["eventTicket","Average event/wedding ticket","$","Estimate"]
+  ]],
+  ["Costs & fees", [
+    ["cogsRetail","Flower/materials cost — retail & corporate","decimal","Plan: 25–35% of price"],
+    ["waste","Waste allowance (on top of flower cost)","decimal","Plan: 10–20%"],
+    ["cogsEvents","Flower/materials cost — events","decimal","Estimate"],
+    ["cardFee","Card payment fees","decimal","Plan"],
+    ["deliveryCost","Delivery cost per retail order","$","Fuel + time, blended with pickup"]
+  ]],
+  ["Puja products ramp", [
+    ["hinduRampMonths","Months to reach full puja-product volume","#","Revenue ramps linearly to the Products-tab total"]
+  ]],
+  ["Staff", [
+    ["designerHrs","Lead designer — hours/week","#","Day 1: no partner has floral experience"],
+    ["designerRate","Lead designer — hourly pay","$","Plan: $22–35+"],
+    ["assistHrs","Shop assistant — hours/week","#","Partners cover remaining store hours"],
+    ["assistRate","Shop assistant — hourly pay","$","Plan: $16–25"],
+    ["payrollBurden","Payroll taxes & workers' comp","decimal","Estimate"],
+    ["tempCost","Temp help in peak months","$","Estimate"],
+    ["partnerPay","Partner pay per month (all three)","$","Full salaries unlikely in year 1"]
+  ]],
+  ["Overhead (monthly)", [
+    ["rent","Rent incl. CAM and taxes","$","Small retail unit in Loudoun — get real quotes"],
+    ["utilities","Utilities (cooler runs 24/7)","$","Estimate"],
+    ["insurance","Insurance","$","Estimate"],
+    ["software","Software, website, POS","$","Estimate"],
+    ["vehicle","Vehicle, fuel, maintenance","$","Estimate"],
+    ["phone","Phone and internet","$","Estimate"],
+    ["accounting","Accounting and bookkeeping","$","Estimate"],
+    ["marketing","Marketing (ongoing)","$","Estimate"],
+    ["repairs","Repairs and miscellaneous","$","Estimate"]
+  ]]
+];
+function renderAssumptions(){
+  let html = "";
+  for(const [title, rows] of ASSUMP_GROUPS){
+    html += `<div class="assump-group"><h3>${title}</h3>`;
+    for(const [key,label,unit,basis] of rows){
+      if(key==="firstMonth"){
+        html += `<div class="arow"><label title="${basis}">${label}</label><input class="cell mid" type="month" data-a="${key}" value="${S.a[key]}"></div>`;
+      } else {
+        html += `<div class="arow"><label title="${basis}">${label}<span class="hint">${basis}</span></label><input class="cell" type="number" step="any" data-a="${key}" value="${S.a[key]}"></div>`;
+      }
+    }
+    html += `</div>`;
+  }
+  // seasonality editors
+  html += `<div class="assump-group"><h3>Retail seasonal factors (opening month first)</h3>` +
+    seasonInputs("seasonal") + `</div>`;
+  html += `<div class="assump-group"><h3>Puja-product festival factors (opening month first)</h3>` +
+    seasonInputs("hinduSeasonal") + `</div>`;
+  // temp months
+  html += `<div class="assump-group"><h3>Temp-help months (peak months)</h3><div class="chk">` +
+    MONTH_NAMES.map((mn,i)=>`<label><input type="checkbox" data-temp="${i}" ${S.a.tempMonths.includes(i)?"checked":""}><span>${mn}</span></label>`).join("") +
+    `</div></div>`;
+  el("assumpGrid").innerHTML = html;
+  el("assumpGrid").querySelectorAll("input[data-a]").forEach(inp=>{
+    inp.addEventListener("change", ()=>{ S.a[inp.dataset.a] = inp.type==="number" ? +inp.value : inp.value; refresh(); });
+  });
+  el("assumpGrid").querySelectorAll("input[data-temp]").forEach(inp=>{
+    inp.addEventListener("change", ()=>{
+      const i = +inp.dataset.temp;
+      S.a.tempMonths = inp.checked ? [...new Set([...S.a.tempMonths, i])].sort((x,y)=>x-y) : S.a.tempMonths.filter(x=>x!==i);
+      refresh();
+    });
+  });
+  el("assumpGrid").querySelectorAll("input[data-seas]").forEach(inp=>{
+    inp.addEventListener("change", ()=>{ S.a[inp.dataset.seas][+inp.dataset.i] = +inp.value; refresh(); });
+  });
+}
+function seasonInputs(arrKey){
+  const startMonth = S.a.firstMonth.split("-").map(Number);
+  return MONTH_NAMES.map((mn,i)=>{
+    const cal = (startMonth[1]-1+i)%12;
+    return `<div class="arow"><label>${MONTH_NAMES[cal]}</label><input class="cell" type="number" step="0.05" data-seas="${arrKey}" data-i="${i}" value="${S.a[arrKey][i]}"></div>`;
+  }).join("");
+}
+
+/* ================= RENDER: PRODUCTS ================= */
+function renderProducts(){
+  const tb = el("productsTable").querySelector("tbody");
+  tb.innerHTML = S.products.map((p,i)=>`<tr>
+    <td><input class="cell wide" data-p="${i}" data-f="name" value="${p.name.replace(/"/g,'&quot;')}"><span class="hint">${p.desc||""}</span></td>
+    <td class="num"><input class="cell" type="number" step="any" data-p="${i}" data-f="price" value="${p.price}"></td>
+    <td class="num"><input class="cell" type="number" step="any" data-p="${i}" data-f="qty" value="${p.qty}"></td>
+    <td class="num"><input class="cell" type="number" step="0.01" data-p="${i}" data-f="cogs" value="${p.cogs}"></td>
+    <td class="num"><input class="cell" type="number" step="1" data-p="${i}" data-f="start" value="${p.start}"></td>
+    <td class="num">${fmt$(p.price*p.qty)}</td>
+    <td><button class="delrow" data-del="${i}" title="Delete row">✕</button></td>
+  </tr>`).join("");
+  const total = S.products.reduce((s,p)=>s+p.price*p.qty,0);
+  el("productsFoot").innerHTML = `<tr><td><b>Total (normal month)</b></td><td></td><td></td><td class="num"><b>${fmtPct(blendedHinduCogs())}</b></td><td></td><td class="num"><b>${fmt$(total)}</b></td><td></td></tr>`;
+  tb.querySelectorAll("input").forEach(inp=>{
+    inp.addEventListener("change", ()=>{
+      const f = inp.dataset.f; const i = +inp.dataset.p;
+      S.products[i][f] = (f==="name") ? inp.value : +inp.value;
+      refresh();
+    });
+  });
+  tb.querySelectorAll("button[data-del]").forEach(b=>b.addEventListener("click", ()=>{ S.products.splice(+b.dataset.del,1); refresh(); }));
+}
+el("addProduct").addEventListener("click", ()=>{
+  S.products.push({name:"New product line", desc:"", price:50, qty:5, cogs:0.40, start:1}); refresh();
+});
+
+/* ================= RENDER: STARTUP ================= */
+function renderStartup(){
+  const tb = el("startupTable").querySelector("tbody");
+  tb.innerHTML = S.startup.map((r,i)=>`<tr>
+    <td><input class="cell wide" data-s="${i}" data-f="name" value="${r.name.replace(/"/g,'&quot;')}"></td>
+    <td class="num"><input class="cell" type="number" step="any" data-s="${i}" data-f="low" value="${r.low}"></td>
+    <td class="num"><input class="cell" type="number" step="any" data-s="${i}" data-f="high" value="${r.high}"></td>
+    <td class="num"><input class="cell" type="number" step="any" data-s="${i}" data-f="used" value="${r.used}"></td>
+    <td><input class="cell mid" data-s="${i}" data-f="basis" value="${(r.basis||"").replace(/"/g,'&quot;')}"></td>
+    <td><button class="delrow" data-del="${i}" title="Delete row">✕</button></td>
+  </tr>`).join("");
+  const sum = f => S.startup.reduce((s,r)=>s+(+r[f]||0),0);
+  el("startupFoot").innerHTML = `<tr><td><b>Total</b></td><td class="num"><b>${fmt$(sum("low"))}</b></td><td class="num"><b>${fmt$(sum("high"))}</b></td><td class="num"><b>${fmt$(sum("used"))}</b></td><td colspan="2"></td></tr>`;
+  tb.querySelectorAll("input").forEach(inp=>{
+    inp.addEventListener("change", ()=>{
+      const f=inp.dataset.f, i=+inp.dataset.s;
+      S.startup[i][f] = (f==="name"||f==="basis") ? inp.value : +inp.value;
+      refresh();
+    });
+  });
+  tb.querySelectorAll("button[data-del]").forEach(b=>b.addEventListener("click", ()=>{ S.startup.splice(+b.dataset.del,1); refresh(); }));
+}
+el("addStartup").addEventListener("click", ()=>{
+  S.startup.push({name:"New cost item", low:0, high:0, used:0, basis:""}); refresh();
+});
+
+/* ================= RENDER: CASH FLOW ================= */
+function renderCashFlow(R){
+  const cols = [
+    ["Month", r=>r.label], ["#", r=>r.m], ["Seasonal", r=>r.seas.toFixed(2)],
+    ["Retail orders", r=>fmtN(r.orders)], ["Retail revenue", r=>fmt$(r.retailRev)],
+    ["Corp accts", r=>r.corpCount], ["Corp revenue", r=>fmt$(r.corpRev)],
+    ["Events", r=>r.evCount.toFixed(2)], ["Events revenue", r=>fmt$(r.evRev)],
+    ["Puja products revenue", r=>fmt$(r.hinduRev)],
+    ["Money in", r=>fmt$(r.totalIn)],
+    ["Flowers & materials", r=>fmt$(r.flowerMaterials)], ["Puja products cost", r=>fmt$(r.hinduCost)],
+    ["Fees & delivery", r=>fmt$(r.fees)], ["Staff wages", r=>fmt$(r.wages)], ["Rent & overhead", r=>fmt$(r.overhead)],
+    ["Money out", r=>fmt$(r.totalOut)],
+    ["Profit / loss", r=>fmt$(r.pl)], ["Money in the bank", r=>fmt$(r.cash)]
+  ];
+  el("cfTable").innerHTML =
+    `<thead><tr>${cols.map(c=>`<th${/revenue|Money|cost|Fees|wages|overhead|Profit|bank|orders/i.test(c[0])?' class="num"':""}>${c[0]}</th>`).join("")}</tr></thead>` +
+    `<tbody>` + R.rows.map(r=>{
+      const key = ["label","m","seas","orders","retailRev","corpCount","corpRev","evCount","evRev","hinduRev","totalIn","flowerMaterials","hinduCost","fees","wages","overhead","totalOut","pl","cash"];
+      return `<tr class="${r.pl<0?"neg":"pos"}">` + cols.map((c,i)=>{
+        const v = c[1](r);
+        const isNum = typeof v === "string" && /^[-$0-9]/.test(v) && !/^[A-Z]/.test(v);
+        return `<td${isNum?' class="num"':""}>${v}</td>`;
+      }).join("") + `</tr>`;
+    }).join("") + `</tbody>`;
+}
+
+/* ================= TABS, SAVE, EXPORT ================= */
+el("tabs").addEventListener("click", e=>{
+  const t = e.target.closest(".tab"); if(!t) return;
+  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active", x===t));
+  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active", v.id === "view-"+t.dataset.view));
+});
+el("btnSave").addEventListener("click", ()=>{
+  localStorage.setItem("lm-bizplan-v1", JSON.stringify(S));
+  el("btnSave").textContent = "✅ Saved"; setTimeout(()=>el("btnSave").textContent="💾 Save", 1500);
+});
+el("btnReset").addEventListener("click", ()=>{
+  if(confirm("Reset all assumptions, products and startup costs to the original model defaults?")){
+    S = defaultState(); localStorage.removeItem("lm-bizplan-v1"); refresh();
+  }
+});
+el("btnExport").addEventListener("click", ()=>{
+  const R = compute();
+  const header = ["Month","Month#","Seasonal","RetailOrders","RetailRevenue","CorpAccounts","CorpRevenue","Events","EventsRevenue","PujaProductsRevenue","MoneyIn","FlowersMaterials","PujaProductsCost","FeesDelivery","Wages","Overhead","MoneyOut","ProfitLoss","Bank"];
+  const lines = [header.join(",")].concat(R.rows.map(r=>[r.label,r.m,r.seas,Math.round(r.orders),Math.round(r.retailRev),r.corpCount,Math.round(r.corpRev),r.evCount,Math.round(r.evRev),Math.round(r.hinduRev),Math.round(r.totalIn),Math.round(r.flowerMaterials),Math.round(r.hinduCost),Math.round(r.fees),Math.round(r.wages),Math.round(r.overhead),Math.round(r.totalOut),Math.round(r.pl),Math.round(r.cash)].join(",")));
+  const blob = new Blob([lines.join("\n")],{type:"text/csv"});
+  const a2 = document.createElement("a"); a2.href = URL.createObjectURL(blob); a2.download = "cash-flow.csv"; a2.click();
+});
+
+/* ================= BOOT ================= */
+function refresh(){
+  const R = compute();
+  renderSummary(R); renderPlan(R); renderCashFlow(R); renderProducts(); renderStartup();
+}
+renderAssumptions();
+refresh();
+// re-render assumption labels when first month changes (seasonal month names)
+document.addEventListener("change", e=>{ if(e.target.dataset && e.target.dataset.a==="firstMonth"){ renderAssumptions(); } });
+</script>
+</body>
+</html>
