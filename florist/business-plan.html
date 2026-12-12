@@ -120,6 +120,17 @@ pre{border-radius:var(--radius);border:1px solid var(--line,#e4dfd6);background:
 .tscroll{border:1px solid var(--line,#e4dfd6);border-radius:var(--radius)}
 svg polyline{stroke:var(--saffron,#6f7d63)}
 @media(max-width:760px){.head-row{padding:20px 0 12px}.tabs{gap:18px;overflow-x:auto}}
+
+/* ---- NUMERAL FIX: lining tabular Inter for all data figures ---- */
+.kpi .v,.kpi .value,.wbcard .big,td.num,th.num,.num,input.cell,select.cell,pre,.fest-row .fno,.coll .price,.price{
+  font-family:'Inter',system-ui,sans-serif;
+  font-variant-numeric:lining-nums tabular-nums;
+  font-feature-settings:"lnum" 1,"tnum" 1;
+}
+.kpi .v,.kpi .value{font-weight:600;font-size:1.85rem;letter-spacing:-.02em;line-height:1.15;overflow-wrap:break-word}
+.kpi .v.vtxt,.kpi .value.vtxt{font-size:1.02rem;font-weight:500;letter-spacing:0;line-height:1.4}
+.wbcard .big{font-weight:600;font-size:2.05rem;letter-spacing:-.02em}
+td.num,th.num{font-weight:500}
 </style>
 </head>
 <body>
@@ -367,7 +378,7 @@ function renderSummary(R){
     ["P&L — year 2", fmt$(R.y2), R.y2<0?"bad":"good", "months 13–24"],
     ["Ending cash", fmt$(R.endCash), R.endCash<0?"bad":"good", monthLabel(S.a.numMonths)],
     ["Fixed monthly overhead", fmt$(R.overhead + R.baseWages), "", "rent, utilities, wages etc."]
-  ].map(([l,val,cls,sub])=>`<div class="kpi"><div class="label">${l}</div><div class="value ${cls}">${val}</div><div class="sub">${sub}</div></div>`).join("");
+  ].map(([l,val,cls,sub])=>{const t=/[A-Za-z]{2,}/.test(String(val))&&!/\d/.test(String(val))?" vtxt":"";return `<div class="kpi"><div class="label">${l}</div><div class="value ${cls}${t}">${val}</div><div class="sub">${sub}</div></div>`;}).join("");
   // chart
   const W=1100,H=260,P=40; const rows=R.rows;
   const minC=Math.min(0,...rows.map(r=>r.cash)), maxC=Math.max(0,...rows.map(r=>r.cash));

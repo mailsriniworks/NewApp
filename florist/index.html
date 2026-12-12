@@ -183,6 +183,18 @@ footer{background:var(--ink);color:#8f8a80;border-top:1px solid #3d3b36;padding:
   .fest-row{grid-template-columns:1fr;gap:6px;padding:22px 8px}
   .fest-row .fcta{display:none}
 }
+
+/* ---- NUMERAL FIX: lining tabular Inter for all data figures ---- */
+.kpi .v,.kpi .value,.wbcard .big,td.num,th.num,.num,input.cell,select.cell,pre,.fest-row .fno,.coll .price,.price{
+  font-family:'Inter',system-ui,sans-serif;
+  font-variant-numeric:lining-nums tabular-nums;
+  font-feature-settings:"lnum" 1,"tnum" 1;
+}
+.kpi .v,.kpi .value{font-weight:600;font-size:1.85rem;letter-spacing:-.02em;line-height:1.15;overflow-wrap:break-word}
+.kpi .v.vtxt,.kpi .value.vtxt{font-size:1.02rem;font-weight:500;letter-spacing:0;line-height:1.4}
+.wbcard .big{font-weight:600;font-size:2.05rem;letter-spacing:-.02em}
+td.num,th.num{font-weight:500}
+.ethos-meta strong{font-family:'Cormorant Garamond',Georgia,serif;font-variant-numeric:normal;font-feature-settings:none}
 </style>
 </head>
 <body>
