@@ -6,20 +6,20 @@
 <title>Lotus &amp; Marigold — Interactive Business Plan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --saffron:#e8862e; --marigold:#f5a623; --deep-green:#1f4032; --leaf:#2e5d46;
-    --cream:#fdf8f0; --ink:#22201c; --muted:#6b655c; --line:#e9e0d2; --rose:#c2455e;
-    --yellow:#fff3c4; --yellow-border:#e6c95a; --good:#2e7d32; --bad:#c62828;
+    --saffron:#1d4e89; --marigold:#2f6db3; --deep-green:#16283f; --leaf:#334155;
+    --cream:#f6f7f9; --ink:#1f2937; --muted:#64748b; --line:#e2e8f0; --rose:#b91c1c;
+    --yellow:#eef4fb; --yellow-border:#b8cde4; --good:#2e7d32; --bad:#c62828;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
-  h1,h2,h3{font-family:'Fraunces',Georgia,serif;line-height:1.2}
+  h1,h2,h3{font-family:'Inter',system-ui,sans-serif;line-height:1.2}
   .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
-  header{position:sticky;top:0;z-index:50;background:rgba(253,248,240,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  header{position:sticky;top:0;z-index:50;background:rgba(246,247,249,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   .head-row{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-  .brand{font-family:'Fraunces',serif;font-weight:700;font-size:1.2rem;color:var(--deep-green)}
+  .brand{font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:1.2rem;color:var(--deep-green)}
   .toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
   .btn{display:inline-block;background:var(--saffron);color:#fff;padding:8px 18px;border-radius:999px;border:none;font-weight:600;font-size:.85rem;cursor:pointer;font-family:inherit}
   .btn:hover{filter:brightness(1.07)}
@@ -35,7 +35,7 @@
   .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-bottom:28px}
   .kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
   .kpi .label{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600}
-  .kpi .value{font-family:'Fraunces',serif;font-size:1.7rem;margin-top:6px;color:var(--deep-green)}
+  .kpi .value{font-family:'Inter',system-ui,sans-serif;font-size:1.7rem;margin-top:6px;color:var(--deep-green)}
   .kpi .value.bad{color:var(--bad)} .kpi .value.good{color:var(--good)}
   .kpi .sub{font-size:.8rem;color:var(--muted);margin-top:4px}
   .panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:24px}
@@ -62,7 +62,7 @@
   .verdict{border-radius:16px;padding:22px 26px;margin-bottom:24px;font-size:1rem}
   .verdict.ok{background:#e8f5e9;border:1px solid #a5d6a7;color:#1b5e20}
   .verdict.gap{background:#fdecea;border:1px solid #f5b5ae;color:#8c1d18}
-  .verdict strong{font-size:1.15rem;display:block;margin-bottom:4px;font-family:'Fraunces',serif}
+  .verdict strong{font-size:1.15rem;display:block;margin-bottom:4px;font-family:'Inter',system-ui,sans-serif}
   .narrative p{margin-bottom:14px;color:#3a372f}
   .narrative ul{margin:0 0 14px 22px}
   .narrative li{margin-bottom:6px}
@@ -78,11 +78,11 @@
 <header>
   <div class="wrap">
     <div class="head-row">
-      <div class="brand">🌼 Lotus &amp; Marigold — Interactive Business Plan</div>
+      <div class="brand">Lotus &amp; Marigold — Interactive Business Plan</div>
       <div class="toolbar">
-        <button class="btn ghost" id="btnSave">💾 Save</button>
-        <button class="btn ghost" id="btnExport">⬇ Export CSV</button>
-        <button class="btn ghost" id="btnReset">↺ Reset defaults</button>
+        <button class="btn ghost" id="btnSave">Save</button>
+        <button class="btn ghost" id="btnExport">Export CSV</button>
+        <button class="btn ghost" id="btnReset">Reset defaults</button>
       </div>
     </div>
     <div class="tabs" id="tabs">
@@ -327,10 +327,10 @@ function renderSummary(R){
   let pts=rows.map((r,i)=>`${x(i).toFixed(1)},${y(r.cash).toFixed(1)}`).join(" ");
   el("chart").innerHTML =
     `<line x1="${P}" y1="${y(0)}" x2="${W-P}" y2="${y(0)}" stroke="#c62828" stroke-dasharray="6 5" stroke-width="1.5"/>` +
-    `<polyline points="${pts}" fill="none" stroke="#e8862e" stroke-width="3" stroke-linejoin="round"/>` +
-    rows.map((r,i)=> i%3===0 ? `<text x="${x(i)}" y="${H-8}" font-size="11" fill="#6b655c" text-anchor="middle">${r.label}</text>`:"").join("") +
-    `<text x="${P-4}" y="${y(maxC)+4}" font-size="11" fill="#6b655c" text-anchor="end">${fmt$(maxC)}</text>` +
-    `<text x="${P-4}" y="${y(minC)+4}" font-size="11" fill="#6b655c" text-anchor="end">${fmt$(minC)}</text>`;
+    `<polyline points="${pts}" fill="none" stroke="#1d4e89" stroke-width="3" stroke-linejoin="round"/>` +
+    rows.map((r,i)=> i%3===0 ? `<text x="${x(i)}" y="${H-8}" font-size="11" fill="#64748b" text-anchor="middle">${r.label}</text>`:"").join("") +
+    `<text x="${P-4}" y="${y(maxC)+4}" font-size="11" fill="#64748b" text-anchor="end">${fmt$(maxC)}</text>` +
+    `<text x="${P-4}" y="${y(minC)+4}" font-size="11" fill="#64748b" text-anchor="end">${fmt$(minC)}</text>`;
 }
 
 /* ================= RENDER: NARRATIVE ================= */
@@ -607,7 +607,7 @@ el("tabs").addEventListener("click", e=>{
 });
 el("btnSave").addEventListener("click", ()=>{
   localStorage.setItem("lm-bizplan-v1", JSON.stringify(S));
-  el("btnSave").textContent = "✅ Saved"; setTimeout(()=>el("btnSave").textContent="💾 Save", 1500);
+  el("btnSave").textContent = "Saved"; setTimeout(()=>el("btnSave").textContent="Save", 1500);
 });
 el("btnReset").addEventListener("click", ()=>{
   if(confirm("Reset all assumptions, products and startup costs to the original model defaults?")){

@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Storefront Search — Florist | Comparison, Email Draft, Plan &amp; Bio</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--saffron:#e8862e;--deep-green:#1f4032;--cream:#fdf8f0;--ink:#22201c;--muted:#6b655c;--line:#e9e0d2;--good:#2e7d32;--bad:#c62828}
+:root{--saffron:#1d4e89;--deep-green:#16283f;--cream:#f6f7f9;--ink:#1f2937;--muted:#64748b;--line:#e2e8f0;--good:#2e7d32;--bad:#c62828}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Inter',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;font-size:15px}
-h1,h2,h3{font-family:'Fraunces',Georgia,serif;color:var(--deep-green)}
+h1,h2,h3{font-family:'Inter',system-ui,sans-serif;color:var(--deep-green)}
 .wrap{max-width:960px;margin:0 auto;padding:20px 16px 80px}
 .panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px}
 h1{font-size:1.4rem;margin-bottom:4px}
@@ -22,16 +22,16 @@ td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 .est{color:var(--saffron);font-weight:600}
 .unv{color:var(--bad);font-weight:600}
 .ok{color:var(--good);font-weight:600}
-pre{background:#f7f1e5;border:1px solid var(--line);border-radius:10px;padding:14px;font-size:.82rem;white-space:pre-wrap;font-family:inherit}
+pre{background:#f1f5f9;border:1px solid var(--line);border-radius:10px;padding:14px;font-size:.82rem;white-space:pre-wrap;font-family:inherit}
 .btn{background:var(--saffron);color:#fff;border:none;border-radius:999px;padding:8px 18px;font-weight:600;font-size:.82rem;cursor:pointer;font-family:inherit;margin-bottom:10px}
 ul{margin:0 0 10px 20px}li{margin-bottom:5px;font-size:.9rem}
-.ph{background:#fff3c4;border-radius:4px;padding:0 4px}
+.ph{background:#eef4fb;border-radius:4px;padding:0 4px}
 .note{font-size:.75rem;color:var(--muted);margin-top:8px}
 </style>
 </head>
 <body>
 <div class="wrap">
-<h1>🌼 Florist Storefront Search — Sterling / Herndon / Ashburn / Brambleton</h1>
+<h1>Florist Storefront Search — Sterling / Herndon / Ashburn / Brambleton</h1>
 <p class="sub">As of Dec 12, 2026 · <span class="est">orange = estimated</span> · <span class="unv">red = unverified, call broker</span> · <span class="ok">green = confirmed</span></p>
 
 <div class="panel">
@@ -49,7 +49,7 @@ ul{margin:0 0 10px 20px}li{margin-bottom:5px;font-size:.9rem}
 
 <div class="panel">
 <h2>2 · One email for all brokers (copy &amp; send)</h2>
-<button class="btn" onclick="copyMail()">📋 Copy email</button>
+<button class="btn" onclick="copyMail()">Copy email</button>
 <pre id="mail">Subject: Florist inquiry — ground-floor retail space ([PROPERTY / UNIT])
 
 Hi [BROKER NAME],
@@ -131,7 +131,7 @@ Nouman [LAST NAME]
 function copyMail(){
   const t=document.getElementById("mail").innerText;
   navigator.clipboard.writeText(t).then(()=>{
-    const b=document.querySelector(".btn");b.textContent="✅ Copied";setTimeout(()=>b.textContent="📋 Copy email",1500);
+    const b=document.querySelector(".btn");b.textContent="Copied";setTimeout(()=>b.textContent="Copy email",1500);
   });
 }
 </script>
