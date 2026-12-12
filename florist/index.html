@@ -7,241 +7,383 @@
 <meta name="description" content="Lotus & Marigold is a floral studio and sanctuary in Loudoun County, Virginia — bouquets and ceremony flowers for South Asian, Western, African-diaspora and Middle Eastern cultures, specialty vessels and fruit baskets, home events, and a working bouquet studio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ivory:#faf8f4;
-  --paper:#f3efe8;
-  --ink:#1c1b19;
-  --muted:#6e6a62;
-  --faint:#9a958b;
-  --line:#e4dfd6;
-  --sage:#6f7d63;
-  --sage-soft:#eef0ea;
+  --canvas:#f3e3dc;
+  --canvas-deep:#ecd6cd;
+  --cream:#fbf6f1;
+  --plum:#4b2135;
+  --plum-ink:#3a1a2a;
+  --wine:#7a1230;
+  --magenta:#b0164f;
+  --sage:#7d8a6e;
+  --sage-deep:#5c6a4e;
+  --muted:#8a7079;
+  --faint:#b39aa2;
+  --line:rgba(75,33,53,.16);
+  --kraft:#c9a97e;
   --serif:'Cormorant Garamond',Georgia,serif;
   --sans:'Inter',system-ui,sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:var(--sans);background:var(--ivory);color:var(--ink);line-height:1.65;font-weight:300;font-size:15.5px;-webkit-font-smoothing:antialiased}
-::selection{background:var(--sage);color:#fff}
+body{font-family:var(--sans);background:#9aa78b;color:var(--plum-ink);line-height:1.6;font-weight:300;font-size:15.5px;-webkit-font-smoothing:antialiased;padding:26px}
+::selection{background:var(--plum);color:var(--cream)}
 img,svg{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
-.eyebrow{font-size:10.5px;font-weight:500;text-transform:uppercase;letter-spacing:.28em;color:var(--sage)}
-.display{font-family:var(--serif);font-weight:400;line-height:1.04;letter-spacing:-.01em}
-.rule{height:1px;background:var(--line);border:none}
-.rv{opacity:0;transform:translateY(26px);transition:opacity 1.1s cubic-bezier(.2,.6,.2,1),transform 1.1s cubic-bezier(.2,.6,.2,1)}
+.caps{font-size:10px;font-weight:500;letter-spacing:.3em;text-transform:uppercase}
+
+/* ============ THE CANVAS ============ */
+.canvas{position:relative;max-width:1480px;margin:0 auto;background:var(--canvas);border-radius:26px;overflow:hidden;box-shadow:0 40px 90px rgba(40,25,20,.35)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 44px;position:relative;z-index:2}
+
+/* dappled light + grain over everything */
+.light{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:multiply;opacity:.5;
+ background:
+  radial-gradient(38% 30% at 12% 6%, rgba(122,63,52,.16), transparent 70%),
+  radial-gradient(30% 40% at 88% 12%, rgba(122,63,52,.12), transparent 70%),
+  radial-gradient(45% 34% at 70% 78%, rgba(122,63,52,.10), transparent 70%),
+  radial-gradient(26% 22% at 30% 55%, rgba(122,63,52,.08), transparent 70%);}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1.1s cubic-bezier(.2,.6,.2,1),transform 1.1s cubic-bezier(.2,.6,.2,1)}
 .rv.in{opacity:1;transform:none}
 .rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}.rv.d4{transition-delay:.4s}
 
-header{position:fixed;inset:0 0 auto;z-index:100;background:rgba(250,248,244,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.hrow{display:flex;align-items:center;justify-content:space-between;height:72px}
-.wordmark{font-family:var(--serif);font-size:20px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
-.wordmark small{display:block;font-family:var(--sans);font-size:8.5px;letter-spacing:.42em;color:var(--faint);text-transform:uppercase;font-weight:500;margin-top:2px}
-nav{display:flex;gap:38px;align-items:center}
-nav a{font-size:11.5px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);transition:color .3s}
-nav a:hover{color:var(--ink)}
-.nav-cta{border:1px solid var(--ink);border-radius:999px;padding:10px 24px;color:var(--ink)!important;transition:background .3s,color .3s}
-.nav-cta:hover{background:var(--ink);color:var(--ivory)!important}
+/* ============ HEADER ============ */
+header{position:relative;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:34px 44px 10px}
+.wordmark{font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.42em;text-transform:uppercase;color:var(--plum)}
+nav{display:flex;gap:40px;align-items:center}
+nav a{font-size:10px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--plum);opacity:.75;transition:opacity .3s}
+nav a:hover{opacity:1}
+.nav-cta{border:1px solid var(--plum);border-radius:999px;padding:11px 26px;opacity:1!important;transition:background .3s,color .3s}
+.nav-cta:hover{background:var(--plum);color:var(--cream)}
 .burger{display:none;background:none;border:none;cursor:pointer;padding:8px}
-.burger span{display:block;width:22px;height:1.5px;background:var(--ink);margin:5px 0}
+.burger span{display:block;width:22px;height:1.5px;background:var(--plum);margin:5px 0}
 
-.hero{min-height:100svh;display:flex;align-items:center;padding:140px 0 80px;position:relative;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:72px;align-items:center;width:100%}
-.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(52px,7.2vw,104px);line-height:1.0;letter-spacing:-.015em;margin:26px 0 30px}
-.hero h1 em{font-style:italic;color:var(--sage)}
-.hero p.lede{max-width:450px;color:var(--muted);font-size:16.5px;font-weight:300;margin-bottom:44px}
-.hero-actions{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.btn-solid{display:inline-block;background:var(--ink);color:var(--ivory);padding:16px 38px;border-radius:999px;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;transition:background .3s,transform .3s}
-.btn-solid:hover{background:var(--sage);transform:translateY(-2px)}
-.btn-text{font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:4px;transition:color .3s,border-color .3s}
-.btn-text:hover{color:var(--sage);border-color:var(--sage)}
-.hero-art{position:relative;display:flex;align-items:center;justify-content:center;min-height:520px}
-.hero-art .frame{position:absolute;inset:0;border:1px solid var(--line)}
-.hero-art .inner{position:absolute;inset:14px;background:linear-gradient(165deg,var(--paper) 0%,#ece7dc 55%,#e3ddcf 100%);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.hero-art svg.botanic{width:62%;color:var(--sage);opacity:.85}
-.hero-art .caption{position:absolute;bottom:34px;left:0;right:0;text-align:center;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);font-weight:500}
-.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--faint);display:flex;flex-direction:column;align-items:center;gap:10px}
-.scroll-hint::after{content:"";width:1px;height:34px;background:linear-gradient(var(--faint),transparent);animation:drip 2.6s ease-in-out infinite}
-@keyframes drip{0%,100%{opacity:.3}50%{opacity:1}}
+/* ============ HERO ============ */
+.hero{position:relative;padding:30px 0 0;min-height:88vh}
+.hero-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:20px;align-items:center;position:relative;z-index:2}
+/* giant lily bleeding off left */
+.lily{position:absolute;left:-70px;top:-40px;width:min(46vw,620px);z-index:1;filter:drop-shadow(30px 40px 50px rgba(90,40,50,.35))}
+.hero-copy{grid-column:2;padding-left:6vw;position:relative;z-index:3}
+.hero-copy h1{font-family:var(--serif);font-weight:500;font-size:clamp(64px,8.6vw,148px);line-height:.92;letter-spacing:-.02em;color:var(--plum);margin:26px 0 30px}
+.hero-copy h1 em{font-style:italic;font-weight:400}
+.hero-sub{font-size:11px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);max-width:420px;line-height:2.1}
+.hero-cta{display:flex;align-items:center;gap:22px;margin-top:44px}
+.arrow-btn{width:58px;height:58px;border-radius:50%;background:var(--plum);display:flex;align-items:center;justify-content:center;transition:transform .3s,background .3s;flex-shrink:0}
+.arrow-btn:hover{transform:translateX(6px);background:var(--wine)}
+.hero-cta .caps{color:var(--plum)}
+/* floating order panel */
+.order-panel{position:absolute;right:44px;top:16%;width:280px;background:rgba(251,246,241,.72);backdrop-filter:blur(14px);border-radius:10px;padding:26px 22px;z-index:6;box-shadow:0 24px 60px rgba(90,40,50,.18)}
+.order-panel h3{font-size:12px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--plum);line-height:1.9;margin-bottom:18px}
+.op-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);cursor:pointer;transition:padding-left .3s}
+.op-row:hover{padding-left:6px}
+.op-row .thumb{width:46px;height:46px;border-radius:8px;overflow:hidden;flex-shrink:0;background:var(--canvas-deep)}
+.op-row .nm{flex:1;font-size:12.5px;font-weight:400;color:var(--plum-ink)}
+.op-row svg.chev{width:10px;height:10px;stroke:var(--plum);opacity:.6}
+.op-btn{display:block;width:100%;margin-top:16px;background:var(--plum);color:var(--cream);border:none;border-radius:999px;padding:14px 0;font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;cursor:pointer;transition:background .3s}
+.op-btn:hover{background:var(--wine)}
+.op-foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:500}
+/* scattered bits */
+.stamp{position:absolute;left:41%;top:34%;width:118px;height:118px;z-index:5;animation:spin 26s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.polaroid{position:absolute;background:#fff;padding:9px 9px 30px;box-shadow:0 18px 44px rgba(90,40,50,.28);z-index:4}
+.polaroid .ph{width:150px;height:170px;background:var(--canvas-deep);overflow:hidden}
+.pol-a{right:26%;bottom:-30px;transform:rotate(-5deg)}
+.pol-b{right:6%;bottom:6%;transform:rotate(4deg)}
+.pol-b .ph{width:130px;height:150px}
+.tag{position:absolute;left:5%;top:6%;z-index:7;transform:rotate(-14deg);width:132px;height:186px;background:linear-gradient(160deg,#d8b98c,var(--kraft));clip-path:polygon(50% 0,100% 14%,100% 100%,0 100%,0 14%);display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 16px 36px rgba(90,40,50,.3)}
+.tag::before{content:"";position:absolute;top:16px;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:var(--canvas);box-shadow:inset 0 2px 4px rgba(0,0,0,.25)}
+.tag span{font-family:var(--serif);font-size:26px;line-height:1.15;color:#fff;font-weight:600;padding-top:22px}
+.tagline{position:absolute;right:44px;bottom:26px;display:flex;align-items:center;gap:14px;z-index:5}
+.tagline .caps{color:var(--muted)}
+.tagline .ruleline{width:60px;height:1px;background:var(--faint)}
+.yearstack{position:absolute;left:46px;bottom:26px;z-index:5;font-family:var(--serif);font-size:20px;color:var(--plum);line-height:1.1;text-align:center}
+.yearstack::before{content:"";display:block;width:1px;height:44px;background:var(--plum);margin:0 auto 10px;opacity:.5}
+.daffodils{position:absolute;left:-30px;bottom:-40px;width:300px;z-index:6;filter:drop-shadow(10px 14px 20px rgba(90,60,20,.3))}
+/* checks band */
+.checks{position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(90deg,rgba(236,214,205,.9),rgba(236,214,205,.35));display:flex;align-items:center;justify-content:center;gap:64px;z-index:3}
+.checks .ck{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:21px;color:var(--plum-ink);font-style:italic}
+.checks svg{width:20px;height:20px;stroke:var(--sage-deep);stroke-width:2.4;fill:none;stroke-linecap:round}
 
-.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper);overflow:hidden;padding:16px 0}
-.strip-track{display:flex;gap:64px;white-space:nowrap;animation:slide 44s linear infinite;width:max-content}
-.strip span{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);font-weight:400;display:flex;align-items:center;gap:64px}
+/* ============ MARQUEE ============ */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(251,246,241,.5);overflow:hidden;padding:15px 0;position:relative;z-index:2}
+.strip-track{display:flex;gap:60px;white-space:nowrap;animation:slide 46s linear infinite;width:max-content}
+.strip span{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);font-weight:500;display:flex;align-items:center;gap:60px}
 .strip span::after{content:"✳";color:var(--sage);font-size:10px}
 @keyframes slide{to{transform:translateX(-50%)}}
 
-section{padding:120px 0}
-.sec-head{max-width:660px;margin-bottom:72px}
-.sec-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,4.6vw,58px);line-height:1.08;margin:18px 0 20px;letter-spacing:-.01em}
-.sec-head p{color:var(--muted);max-width:540px}
+/* ============ SECTIONS ============ */
+section{padding:120px 0;position:relative;z-index:2}
+.sec-head{max-width:720px;margin-bottom:64px}
+.sec-head .caps{color:var(--sage-deep)}
+.sec-head h2{font-family:var(--serif);font-weight:500;font-size:clamp(44px,5.4vw,84px);line-height:1.0;letter-spacing:-.015em;color:var(--plum);margin:20px 0 22px}
+.sec-head h2 em{font-style:italic;font-weight:400}
+.sec-head p{color:var(--muted);max-width:560px}
 
-.ethos-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
-.ethos-quote{font-family:var(--serif);font-size:clamp(26px,3vw,37px);line-height:1.3;font-weight:400;font-style:italic;color:var(--ink)}
-.ethos-body p{color:var(--muted);margin-bottom:18px}
-.ethos-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:56px}
-.ethos-meta>div{background:var(--ivory);padding:30px 26px;text-align:center}
-.ethos-meta strong{font-family:var(--serif);font-size:34px;font-weight:500;display:block;color:var(--ink)}
-.ethos-meta span{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);font-weight:500}
+/* collections — asymmetric */
+.coll-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.tile{background:rgba(251,246,241,.66);border:1px solid var(--line);border-radius:14px;padding:34px 30px;position:relative;overflow:hidden;transition:transform .4s,box-shadow .4s,background .4s;display:flex;flex-direction:column;min-height:230px}
+.tile:hover{transform:translateY(-6px);box-shadow:0 26px 60px rgba(90,40,50,.16);background:rgba(251,246,241,.95)}
+.tile .no{font-size:9.5px;letter-spacing:.3em;color:var(--faint);font-weight:600}
+.tile h3{font-family:var(--serif);font-size:27px;font-weight:600;color:var(--plum);margin:14px 0 8px;line-height:1.1}
+.tile p{font-size:13px;color:var(--muted);flex:1}
+.tile .price{margin-top:18px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--sage-deep);font-weight:600;font-variant-numeric:lining-nums tabular-nums}
+.tile .bloom{position:absolute;right:-24px;bottom:-24px;width:130px;opacity:.5;transition:transform .5s,opacity .5s}
+.tile:hover .bloom{transform:scale(1.12) rotate(8deg);opacity:.85}
+.tile.w3{grid-column:span 3}.tile.w2{grid-column:span 2}
+.tile.feat{background:linear-gradient(150deg,rgba(122,18,48,.92),rgba(74,13,32,.95));border:none}
+.tile.feat h3,.tile.feat .price{color:var(--cream)}
+.tile.feat p{color:rgba(251,246,241,.75)}
+.tile.feat .no{color:rgba(251,246,241,.5)}
+.tile.sage{background:linear-gradient(150deg,rgba(125,138,110,.9),rgba(92,106,78,.94));border:none}
+.tile.sage h3,.tile.sage .price{color:var(--cream)}
+.tile.sage p{color:rgba(251,246,241,.8)}
+.tile.sage .no{color:rgba(251,246,241,.55)}
 
-.coll-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-.coll{background:var(--ivory);padding:44px 36px 38px;transition:background .4s;min-height:260px;display:flex;flex-direction:column}
-.coll:hover{background:var(--paper)}
-.coll .no{font-size:10px;letter-spacing:.28em;color:var(--faint);font-weight:500;margin-bottom:26px}
-.coll h3{font-family:var(--serif);font-size:25px;font-weight:500;margin-bottom:10px}
-.coll p{font-size:13.5px;color:var(--muted);flex:1;font-weight:300}
-.coll .price{margin-top:22px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--sage);font-weight:500}
-.coll.feat{background:var(--sage-soft)}
-.coll.feat:hover{background:#e6eae0}
+/* ============ SILK STATEMENT ============ */
+.silk{background:#160509;color:var(--cream);padding:170px 0;overflow:hidden;position:relative}
+.silk .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55}
+.silk .b1{width:70vw;height:44vw;left:-18vw;bottom:-24vw;background:radial-gradient(circle at 40% 40%,#8d1738,#4a0d1e 70%)}
+.silk .b2{width:60vw;height:40vw;right:-16vw;top:-18vw;background:radial-gradient(circle at 60% 40%,#6d1029,#38091a 70%)}
+.silk .b3{width:34vw;height:22vw;left:30vw;top:40%;background:radial-gradient(circle at 50% 50%,#a31c44,transparent 70%);opacity:.35}
+.silk-inner{position:relative;z-index:2;text-align:center}
+.silk .caps{color:#c98fa2}
+.silk blockquote{font-family:var(--serif);font-weight:400;font-style:italic;font-size:clamp(40px,6vw,96px);line-height:1.06;letter-spacing:-.015em;max-width:1000px;margin:34px auto 0}
+.silk blockquote span{color:#e8b7c6}
+.silk .inset{display:inline-block;vertical-align:middle;width:120px;height:150px;margin:0 10px -30px;background:#2a0a14;border:1px solid rgba(232,183,198,.25);overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.silk .cta{display:inline-flex;align-items:center;gap:12px;margin-top:56px;background:var(--magenta);color:#fff;border-radius:4px;padding:18px 34px;font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;transition:background .3s,transform .3s}
+.silk .cta:hover{background:#d0195d;transform:translateY(-3px)}
 
-.statement{background:var(--ink);color:var(--ivory);text-align:center;padding:150px 0}
-.statement .eyebrow{color:#a8b39c}
-.statement blockquote{font-family:var(--serif);font-size:clamp(30px,4.4vw,54px);line-height:1.22;font-weight:400;max-width:920px;margin:30px auto 0;font-style:italic}
-.statement blockquote span{color:#c9d1bf}
-.statement .attrib{margin-top:40px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--faint)}
+/* ============ OCCASIONS ============ */
+.occ-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px;align-items:center}
+.occ-visual{position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:linear-gradient(165deg,var(--canvas-deep),#dfc2b6);box-shadow:0 30px 70px rgba(90,40,50,.22)}
+.occ-visual svg{position:absolute;inset:0;margin:auto;width:70%;color:var(--plum);opacity:.55}
+.occ-visual .floatcard{position:absolute;left:22px;bottom:22px;right:22px;background:rgba(251,246,241,.85);backdrop-filter:blur(10px);border-radius:10px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
+.occ-visual .floatcard .caps{color:var(--plum)}
+.occ-visual .floatcard strong{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--plum)}
+.occ-list{list-style:none;margin:36px 0 42px}
+.occ-list li{padding:18px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:20px;font-size:14px;color:var(--muted);transition:padding-left .3s}
+.occ-list li:hover{padding-left:10px}
+.occ-list li strong{color:var(--plum-ink);font-weight:500;font-size:16px;font-family:var(--serif);font-size:20px}
+.occ-list li span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);white-space:nowrap;font-weight:500}
 
-.wed-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:center}
-.wed-visual{position:relative;aspect-ratio:4/5;border:1px solid var(--line)}
-.wed-visual .inner{position:absolute;inset:14px;background:linear-gradient(170deg,#ece7dc,#ddd6c6);display:flex;align-items:center;justify-content:center}
-.wed-visual svg{width:56%;color:var(--sage);opacity:.8}
-.wed-list{list-style:none;margin:34px 0 40px}
-.wed-list li{padding:16px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:20px;font-size:14.5px;color:var(--muted)}
-.wed-list li strong{color:var(--ink);font-weight:500;font-size:15px}
-.wed-list li span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+/* ============ EXPERIENCE ============ */
+.experience{background:rgba(251,246,241,.55);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.exp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.exp{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:46px 38px;position:relative;overflow:hidden;transition:transform .4s,box-shadow .4s}
+.exp:hover{transform:translateY(-6px);box-shadow:0 26px 60px rgba(90,40,50,.14)}
+.exp .no{font-size:9.5px;letter-spacing:.3em;color:var(--faint);font-weight:600}
+.exp h3{font-family:var(--serif);font-size:31px;font-weight:600;color:var(--plum);margin:16px 0 12px}
+.exp p{font-size:14px;color:var(--muted)}
+.exp .price{margin-top:22px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--sage-deep);font-weight:600;font-variant-numeric:lining-nums tabular-nums}
+.exp .bloom{position:absolute;right:-30px;top:-30px;width:150px;opacity:.14}
 
-.experience{background:var(--paper)}
-.exp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-.exp{background:var(--paper);padding:52px 40px 46px}
-.exp .no{font-size:10px;letter-spacing:.28em;color:var(--faint);font-weight:500;margin-bottom:24px}
-.exp h3{font-family:var(--serif);font-size:27px;font-weight:500;margin-bottom:12px}
-.exp p{font-size:14px;color:var(--muted);font-weight:300}
-.exp .price{margin-top:20px;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--sage);font-weight:500}
-
+/* ============ CALENDAR ============ */
 .fest-list{border-top:1px solid var(--line)}
-.fest-row{display:grid;grid-template-columns:60px 1fr 1.2fr auto;gap:28px;align-items:center;padding:26px 8px;border-bottom:1px solid var(--line);transition:background .35s,padding-left .35s}
-.fest-row:hover{background:var(--paper);padding-left:22px}
-.fest-row .fno{font-size:10.5px;letter-spacing:.24em;color:var(--faint);font-weight:500}
-.fest-row h3{font-family:var(--serif);font-size:24px;font-weight:500}
+.fest-row{display:grid;grid-template-columns:64px 1fr 1.2fr auto;gap:28px;align-items:center;padding:26px 10px;border-bottom:1px solid var(--line);transition:background .35s,padding-left .35s}
+.fest-row:hover{background:rgba(251,246,241,.8);padding-left:26px}
+.fest-row .fno{font-size:10px;letter-spacing:.26em;color:var(--faint);font-weight:600;font-variant-numeric:lining-nums tabular-nums}
+.fest-row h3{font-family:var(--serif);font-size:27px;font-weight:600;color:var(--plum)}
 .fest-row p{font-size:13px;color:var(--muted)}
-.fest-row .fcta{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--sage);font-weight:500;white-space:nowrap}
+.fest-row .fcta{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--sage-deep);font-weight:600;white-space:nowrap}
 
+/* ============ CORPORATE ============ */
 .corp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:44px}
-.corp h3{font-family:var(--serif);font-size:24px;font-weight:500;margin:14px 0 10px}
+.corp h3{font-family:var(--serif);font-size:27px;font-weight:600;color:var(--plum);margin:16px 0 10px}
 .corp p{font-size:13.5px;color:var(--muted)}
-.corp .iconline{width:44px;height:1px;background:var(--sage)}
+.corp .iconline{width:46px;height:1px;background:var(--sage-deep)}
 
-.contact{background:var(--ink);color:var(--ivory)}
-.contact .sec-head h2{color:var(--ivory)}
-.contact .sec-head p{color:#b9b4aa}
-.contact .eyebrow{color:#a8b39c}
+/* ============ CONTACT ============ */
+.contact{background:#1b0d13;color:var(--cream)}
+.contact .sec-head h2{color:var(--cream)}
+.contact .sec-head p{color:#b79aa6}
+.contact .caps{color:#c98fa2}
 .cgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:88px;align-items:start}
-form .f{margin-bottom:26px}
-form label{display:block;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:#b9b4aa;font-weight:500;margin-bottom:10px}
-form input,form select,form textarea{width:100%;background:transparent;border:none;border-bottom:1px solid #3d3b36;color:var(--ivory);font-family:var(--sans);font-size:15px;font-weight:300;padding:10px 0;transition:border-color .3s;border-radius:0}
-form input:focus,form select:focus,form textarea:focus{outline:none;border-color:#a8b39c}
-form select option{color:var(--ink)}
-form ::placeholder{color:#6f6b63}
-.btn-ivory{display:inline-block;background:var(--ivory);color:var(--ink);padding:16px 42px;border-radius:999px;border:none;font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:background .3s,color .3s}
-.btn-ivory:hover{background:var(--sage);color:var(--ivory)}
-.cinfo{border-left:1px solid #3d3b36;padding-left:44px}
-.cinfo .ci{padding:22px 0;border-bottom:1px solid #3d3b36}
+form .f{margin-bottom:28px}
+form label{display:block;font-size:9.5px;letter-spacing:.28em;text-transform:uppercase;color:#b79aa6;font-weight:500;margin-bottom:10px}
+form input,form select,form textarea{width:100%;background:transparent;border:none;border-bottom:1px solid #46242f;color:var(--cream);font-family:var(--sans);font-size:15px;font-weight:300;padding:10px 0;transition:border-color .3s;border-radius:0}
+form input:focus,form select:focus,form textarea:focus{outline:none;border-color:#c98fa2}
+form select option{color:var(--plum-ink)}
+form ::placeholder{color:#7c5a67}
+.btn-cream{display:inline-block;background:var(--cream);color:var(--plum);padding:17px 44px;border-radius:999px;border:none;font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;transition:background .3s,color .3s}
+.btn-cream:hover{background:var(--magenta);color:#fff}
+.cinfo{border-left:1px solid #46242f;padding-left:44px}
+.cinfo .ci{padding:22px 0;border-bottom:1px solid #46242f}
 .cinfo .ci:first-child{padding-top:0}
-.cinfo .cl{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:#8f8a80;font-weight:500;margin-bottom:6px}
-.cinfo .cv{font-family:var(--serif);font-size:20px;color:var(--ivory);font-weight:400}
-.cinfo .cv small{display:block;font-family:var(--sans);font-size:12px;color:#8f8a80;margin-top:4px;font-style:normal}
+.cinfo .cl{font-size:9.5px;letter-spacing:.28em;text-transform:uppercase;color:#8d6b78;font-weight:500;margin-bottom:6px}
+.cinfo .cv{font-family:var(--serif);font-size:22px;color:var(--cream);font-weight:500}
+.cinfo .cv small{display:block;font-family:var(--sans);font-size:12px;color:#8d6b78;margin-top:4px;font-style:normal}
 
-footer{background:var(--ink);color:#8f8a80;border-top:1px solid #3d3b36;padding:44px 0}
+footer{background:#1b0d13;color:#8d6b78;border-top:1px solid #46242f;padding:40px 0}
 .frow{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
-.frow .wordmark{color:var(--ivory);font-size:15px}
+.frow .wordmark{color:var(--cream);font-size:11px}
 .frow nav{gap:28px}
-.frow nav a{font-size:10.5px;letter-spacing:.2em;color:#8f8a80}
-.frow nav a:hover{color:var(--ivory)}
-.fine{font-size:11px;letter-spacing:.06em}
+.frow nav a{font-size:9.5px;letter-spacing:.24em;color:#8d6b78}
+.frow nav a:hover{color:var(--cream)}
+.fine{font-size:10.5px;letter-spacing:.08em}
 
-/* ---- NUMERAL FIX: lining tabular Inter for all data figures ---- */
-td.num,th.num,.num,input.cell,select.cell,pre,.fest-row .fno,.coll .price,.price,.exp .price{
-  font-family:'Inter',system-ui,sans-serif;
-  font-variant-numeric:lining-nums tabular-nums;
-  font-feature-settings:"lnum" 1,"tnum" 1;
-}
-.ethos-meta strong{font-family:'Cormorant Garamond',Georgia,serif;font-variant-numeric:normal;font-feature-settings:none}
-
-@media(max-width:1020px){
-  .hero-grid,.ethos-grid,.wed-grid,.cgrid{grid-template-columns:1fr;gap:56px}
-  .coll-grid,.corp-grid,.exp-grid{grid-template-columns:1fr 1fr}
-  .hero-art{min-height:400px}
-  section{padding:88px 0}
-  .cinfo{border-left:none;padding-left:0;border-top:1px solid #3d3b36;padding-top:20px}
+@media(max-width:1120px){
+  .order-panel{position:static;width:100%;margin-top:40px;backdrop-filter:none;background:rgba(251,246,241,.9)}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-copy{padding-left:0;grid-column:1}
+  .lily{width:60vw;left:auto;right:-60px;top:-20px;opacity:.5}
+  .stamp,.polaroid,.tag{display:none}
+  .coll-grid{grid-template-columns:repeat(2,1fr)}
+  .tile.w3,.tile.w2{grid-column:span 1}
+  .occ-grid,.cgrid{grid-template-columns:1fr;gap:56px}
+  .exp-grid{grid-template-columns:1fr}
+  .cinfo{border-left:none;padding-left:0;border-top:1px solid #46242f;padding-top:20px}
 }
 @media(max-width:680px){
+  body{padding:12px}
   .wrap{padding:0 22px}
-  nav{display:none;position:fixed;top:72px;left:0;right:0;background:var(--ivory);flex-direction:column;padding:34px;gap:24px;border-bottom:1px solid var(--line)}
+  header{padding:24px 22px 6px}
+  nav{display:none;position:absolute;top:70px;left:0;right:0;background:var(--canvas);flex-direction:column;padding:30px;gap:22px;border-bottom:1px solid var(--line);z-index:40}
   nav.open{display:flex}
   .burger{display:block}
-  .coll-grid,.corp-grid,.exp-grid,.ethos-meta{grid-template-columns:1fr}
-  .fest-row{grid-template-columns:1fr;gap:6px;padding:22px 8px}
+  .coll-grid{grid-template-columns:1fr}
+  .checks{position:static;height:auto;flex-direction:column;gap:14px;padding:26px 0}
+  .fest-row{grid-template-columns:1fr;gap:6px;padding:20px 8px}
   .fest-row .fcta{display:none}
+  .yearstack,.tagline{display:none}
 }
 </style>
 </head>
 <body>
 
+<!-- shared SVG art -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <linearGradient id="gPetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e3da"/><stop offset=".55" stop-color="#c96f8b"/><stop offset="1" stop-color="#5e2340"/></linearGradient>
+  <linearGradient id="gPetal2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdf1e8"/><stop offset=".6" stop-color="#e5a8b4"/><stop offset="1" stop-color="#8a3a58"/></linearGradient>
+  <linearGradient id="gStem" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9bd8b"/><stop offset="1" stop-color="#5c6a4e"/></linearGradient>
+  <linearGradient id="gMari" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd76a"/><stop offset="1" stop-color="#e08a1e"/></linearGradient>
+  <linearGradient id="gKraft" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8b98c"/><stop offset="1" stop-color="#b98f5f"/></linearGradient>
+  <symbol id="calla" viewBox="0 0 300 520">
+    <path d="M150,510 C146,430 140,380 118,330 C86,258 92,150 150,84 C208,150 214,258 182,330 C160,380 154,430 150,510 Z" fill="url(#gStem)" opacity=".9"/>
+    <path d="M150,330 C96,300 58,236 66,160 C74,84 118,30 168,26 C228,22 268,74 268,146 C268,222 220,292 150,330 Z" fill="url(#gPetal)"/>
+    <path d="M168,26 C210,52 236,96 236,148 C236,208 200,262 150,296 C188,240 206,186 202,132 C198,84 186,50 168,26 Z" fill="url(#gPetal2)" opacity=".85"/>
+    <path d="M150,120 C158,96 158,70 150,48 C142,70 142,96 150,120 Z" fill="#f8e9b8"/>
+  </symbol>
+  <symbol id="bloom" viewBox="0 0 200 200">
+    <g>
+      <ellipse cx="100" cy="52" rx="26" ry="40" fill="url(#gPetal2)"/>
+      <ellipse cx="100" cy="148" rx="26" ry="40" fill="url(#gPetal)"/>
+      <ellipse cx="52" cy="100" rx="40" ry="26" fill="url(#gPetal)"/>
+      <ellipse cx="148" cy="100" rx="40" ry="26" fill="url(#gPetal2)"/>
+      <ellipse cx="66" cy="66" rx="30" ry="22" fill="url(#gPetal2)" transform="rotate(-45 66 66)"/>
+      <ellipse cx="134" cy="66" rx="30" ry="22" fill="url(#gPetal)" transform="rotate(45 134 66)"/>
+      <ellipse cx="66" cy="134" rx="30" ry="22" fill="url(#gPetal)" transform="rotate(45 66 134)"/>
+      <ellipse cx="134" cy="134" rx="30" ry="22" fill="url(#gPetal2)" transform="rotate(-45 134 134)"/>
+      <circle cx="100" cy="100" r="20" fill="url(#gMari)"/>
+    </g>
+  </symbol>
+  <symbol id="bqm" viewBox="0 0 120 140">
+    <path d="M38,86 L82,86 L74,132 L46,132 Z" fill="#f0e2d6"/>
+    <path d="M46,132 L74,132 L72,140 L48,140 Z" fill="#d9c3ae"/>
+    <circle cx="46" cy="62" r="17" fill="url(#gPetal2)"/><circle cx="74" cy="60" r="18" fill="url(#gPetal)"/>
+    <circle cx="60" cy="44" r="16" fill="url(#gMari)"/><circle cx="60" cy="74" r="15" fill="url(#gPetal2)"/>
+    <circle cx="38" cy="44" r="10" fill="url(#gPetal)"/><circle cx="82" cy="42" r="10" fill="url(#gPetal2)"/>
+    <path d="M30,70 C22,58 22,46 30,38 M90,70 C98,58 98,46 90,38" stroke="#7d8a6e" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="bqr" viewBox="0 0 120 140">
+    <path d="M38,86 L82,86 L74,132 L46,132 Z" fill="#e8d3bd"/>
+    <circle cx="46" cy="60" r="16" fill="url(#gMari)"/><circle cx="74" cy="58" r="17" fill="url(#gMari)"/>
+    <circle cx="60" cy="42" r="15" fill="#ffd76a"/><circle cx="60" cy="74" r="14" fill="url(#gMari)"/>
+    <circle cx="36" cy="44" r="9" fill="#ffd76a"/><circle cx="84" cy="42" r="9" fill="url(#gMari)"/>
+    <path d="M28,72 C20,60 20,46 28,38 M92,72 C100,60 100,46 92,38" stroke="#5c6a4e" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="bqc" viewBox="0 0 120 140">
+    <path d="M38,86 L82,86 L74,132 L46,132 Z" fill="#f4ece4"/>
+    <circle cx="46" cy="60" r="16" fill="#fdf6ef"/><circle cx="74" cy="58" r="17" fill="#f2ddd3"/>
+    <circle cx="60" cy="42" r="15" fill="#fdf6ef"/><circle cx="60" cy="74" r="14" fill="#e9cfc4"/>
+    <circle cx="36" cy="44" r="9" fill="#f2ddd3"/><circle cx="84" cy="42" r="9" fill="#fdf6ef"/>
+    <path d="M28,72 C20,60 20,46 28,38 M92,72 C100,60 100,46 92,38" stroke="#8a9a76" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="daff" viewBox="0 0 300 300">
+    <g stroke="#4c6b34" stroke-width="7" fill="none" stroke-linecap="round">
+      <path d="M70,300 C74,230 78,190 84,150"/><path d="M150,300 C150,240 150,200 152,160"/><path d="M230,300 C224,240 218,200 212,160"/>
+      <path d="M60,300 C40,250 34,220 40,190 M240,300 C260,250 266,220 260,190"/>
+    </g>
+    <g>
+      <g transform="translate(84,120)"><g fill="#ffd23e"><ellipse rx="14" ry="34" transform="rotate(0)"/><ellipse rx="14" ry="34" transform="rotate(60)"/><ellipse rx="14" ry="34" transform="rotate(120)"/></g><circle r="13" fill="#f59e0b"/><circle r="7" fill="#d97706"/></g>
+      <g transform="translate(152,128)"><g fill="#ffdd55"><ellipse rx="15" ry="36" transform="rotate(20)"/><ellipse rx="15" ry="36" transform="rotate(80)"/><ellipse rx="15" ry="36" transform="rotate(140)"/></g><circle r="14" fill="#f59e0b"/><circle r="7" fill="#d97706"/></g>
+      <g transform="translate(212,124)"><g fill="#ffd23e"><ellipse rx="13" ry="32" transform="rotate(40)"/><ellipse rx="13" ry="32" transform="rotate(100)"/><ellipse rx="13" ry="32" transform="rotate(160)"/></g><circle r="12" fill="#f59e0b"/><circle r="6" fill="#d97706"/></g>
+    </g>
+  </symbol>
+</defs>
+</svg>
+
+<div class="canvas">
+<div class="light"></div>
+
 <header>
-  <div class="wrap hrow">
-    <a href="#top" class="wordmark">Lotus &amp; Marigold<small>Floral Studio</small></a>
-    <button class="burger" aria-label="Menu" onclick="document.querySelector('nav').classList.toggle('open')"><span></span><span></span><span></span></button>
-    <nav>
-      <a href="#collections">Collections</a>
-      <a href="#occasions">Occasions</a>
-      <a href="#experience">The Studio</a>
-      <a href="#calendar">Calendar</a>
-      <a href="#contact" class="nav-cta">Enquire</a>
-    </nav>
-  </div>
+  <a href="#top" class="wordmark">Lotus &amp; Marigold</a>
+  <button class="burger" aria-label="Menu" onclick="document.querySelector('nav').classList.toggle('open')"><span></span><span></span><span></span></button>
+  <nav>
+    <a href="#collections">Flowers</a>
+    <a href="#occasions">Occasions</a>
+    <a href="#experience">Studio</a>
+    <a href="#calendar">Calendar</a>
+    <a href="#contact" class="nav-cta">Enquire</a>
+  </nav>
 </header>
 
 <main id="top">
 
-<!-- HERO -->
+<!-- ============ HERO ============ -->
 <section class="hero">
+  <svg class="lily rv" aria-hidden="true"><use href="#calla"/></svg>
+  <div class="tag rv d1"><span>Pre-orders open<br>Spring ’27</span></div>
+
   <div class="wrap hero-grid">
-    <div>
-      <p class="eyebrow rv">Loudoun County, Virginia — A floral house · Est. 2027</p>
+    <div></div>
+    <div class="hero-copy">
+      <p class="caps rv" style="color:var(--sage-deep)">A floral house · Loudoun County, Virginia</p>
       <h1 class="rv d1">Stillness,<br>in every<br><em>tradition.</em></h1>
-      <p class="lede rv d2">A floral studio and sanctuary. Bouquets and ceremony flowers for South Asian, Western, African-diaspora and Middle Eastern cultures — specialty vessels, fruit baskets, home events — and a working bouquet studio where you can learn the craft yourself.</p>
-      <div class="hero-actions rv d3">
-        <a class="btn-solid" href="#contact">Begin an enquiry</a>
-        <a class="btn-text" href="#experience">Enter the studio</a>
+      <p class="hero-sub rv d2">Fresh flowers for every culture’s ceremonies — and for ordinary Tuesdays. South Asian · Western · African-diaspora · Middle Eastern.</p>
+      <div class="hero-cta rv d3">
+        <a class="arrow-btn" href="#collections" aria-label="Explore collections"><svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="#fbf6f1" stroke-width="1.6" stroke-linecap="round"><path d="M0 7h17M12 1l6 6-6 6"/></svg></a>
+        <span class="caps">Explore the collections</span>
       </div>
-    </div>
-    <div class="hero-art rv d2">
-      <div class="frame"></div>
-      <div class="inner">
-        <svg class="botanic" viewBox="0 0 140 360" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
-          <path d="M70 350 C66 270 74 200 70 120"/>
-          <path d="M70 300 C44 292 30 268 32 242 C56 248 68 274 70 300"/>
-          <path d="M70 252 C96 244 110 220 108 194 C84 200 72 226 70 252"/>
-          <path d="M70 200 C50 194 38 176 40 156 C58 160 68 180 70 200"/>
-          <circle cx="70" cy="92" r="24"/>
-          <circle cx="70" cy="92" r="15"/>
-          <circle cx="70" cy="92" r="6.5"/>
-          <path d="M70 68 C62 52 64 34 70 22 C76 34 78 52 70 68"/>
-          <path d="M46 92 C34 84 22 86 12 92 C22 98 34 100 46 92"/>
-          <path d="M94 92 C106 84 118 86 128 92 C118 98 106 100 94 92"/>
-          <path d="M53 75 C44 64 33 60 22 60 C28 70 38 78 53 75"/>
-          <path d="M87 75 C96 64 107 60 118 60 C112 70 102 78 87 75"/>
-          <path d="M53 109 C44 120 33 124 22 124 C28 114 38 106 53 109"/>
-          <path d="M87 109 C96 120 107 124 118 124 C112 114 102 106 87 109"/>
-        </svg>
-      </div>
-      <div class="caption">The Studio Line · Marigold, Rose &amp; Eucalyptus</div>
     </div>
   </div>
-  <div class="scroll-hint">Scroll</div>
+
+  <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true">
+    <defs><path id="cir" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+    <circle cx="60" cy="60" r="56" fill="rgba(251,246,241,.6)"/>
+    <circle cx="60" cy="60" r="30" fill="none" stroke="var(--plum)" stroke-width=".8" opacity=".5"/>
+    <text font-size="9.5" letter-spacing="2.6" fill="var(--plum)" font-family="Inter,sans-serif" font-weight="600"><textPath href="#cir">LOTUS &amp; MARIGOLD · COLLECTION VOL. 01 · EST. 2027 ·</textPath></text>
+    <use href="#bloom" x="42" y="42" width="36" height="36"/>
+  </svg>
+
+  <div class="polaroid pol-a rv d2"><div class="ph"><svg viewBox="0 0 120 140" style="width:100%;height:100%"><use href="#bqc"/></svg></div></div>
+  <div class="polaroid pol-b rv d3"><div class="ph"><svg viewBox="0 0 120 140" style="width:100%;height:100%"><use href="#bqr"/></svg></div></div>
+
+  <aside class="order-panel rv d2">
+    <h3>Order<br>flowers</h3>
+    <div class="op-row"><span class="thumb"><svg viewBox="0 0 120 140" style="width:100%;height:100%"><use href="#bqc"/></svg></span><span class="nm">The Atelier — everyday</span><svg class="chev" viewBox="0 0 10 10" fill="none" stroke-width="1.4"><path d="M2 3l3 3 3-3"/></svg></div>
+    <div class="op-row"><span class="thumb"><svg viewBox="0 0 120 140" style="width:100%;height:100%"><use href="#bqr"/></svg></span><span class="nm">Ritual &amp; ceremony</span><svg class="chev" viewBox="0 0 10 10" fill="none" stroke-width="1.4"><path d="M2 3l3 3 3-3"/></svg></div>
+    <div class="op-row"><span class="thumb"><svg viewBox="0 0 120 140" style="width:100%;height:100%"><use href="#bqm"/></svg></span><span class="nm">Celebration &amp; gifting</span><svg class="chev" viewBox="0 0 10 10" fill="none" stroke-width="1.4"><path d="M2 3l3 3 3-3"/></svg></div>
+    <a href="#contact"><button class="op-btn" type="button">Add to enquiry</button></a>
+    <div class="op-foot"><span>Delivery across Loudoun</span><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="var(--muted)" stroke-width="1.2"><path d="M0 9h11V2H0zM11 5h4l3 3v1h-7z"/><circle cx="4" cy="10.5" r="1.5"/><circle cx="14" cy="10.5" r="1.5"/></svg></div>
+  </aside>
+
+  <svg class="daffodils rv d2" aria-hidden="true"><use href="#daff"/></svg>
+  <div class="yearstack rv d3">20<br>27</div>
+  <div class="tagline rv d3"><svg width="22" height="30" viewBox="0 0 22 30" fill="none" stroke="var(--plum)" stroke-width="1.1"><path d="M11 30V14M11 14c-5 0-8-4-8-8 4 0 8 3 8 8zm0 0c5 0 8-4 8-8-4 0-8 3-8 8z"/><circle cx="11" cy="7" r="4"/></svg><span class="ruleline"></span><span class="caps">Flowers hold every story</span></div>
+
+  <div class="checks rv d2">
+    <span class="ck"><svg viewBox="0 0 20 20"><path d="M3 11l5 5L17 4"/></svg>Import-fresh stems, daily</span>
+    <span class="ck"><svg viewBox="0 0 20 20"><path d="M3 11l5 5L17 4"/></svg>Hand-composed in studio</span>
+    <span class="ck"><svg viewBox="0 0 20 20"><path d="M3 11l5 5L17 4"/></svg>Local delivery &amp; pickup</span>
+  </div>
 </section>
 
-<!-- MARQUEE -->
+<!-- ============ MARQUEE ============ -->
 <div class="strip" aria-hidden="true">
   <div class="strip-track">
     <span>Everyday bouquets</span><span>Ritual &amp; ceremony</span><span>Half-saree celebrations</span><span>Weddings across faiths</span><span>Specialty vessels</span><span>Fruit &amp; gourmet baskets</span><span>Bouquet studio workshops</span><span>Home gatherings &amp; tables</span>
@@ -249,114 +391,88 @@ td.num,th.num,.num,input.cell,select.cell,pre,.fest-row .fno,.coll .price,.price
   </div>
 </div>
 
-<!-- ETHOS -->
-<section id="ethos">
-  <div class="wrap">
-    <div class="ethos-grid">
-      <div>
-        <p class="eyebrow rv">The Studio</p>
-        <p class="ethos-quote rv d1" style="margin-top:22px">“A studio should feel like exhaling. Jasmine and eucalyptus in the air, tea on the counter — and someone who already understands your ceremony, whichever culture it comes from.”</p>
-      </div>
-      <div class="ethos-body">
-        <p class="rv">Northern Virginia is many communities at once — South Asian, African, Middle Eastern, Western — yet floral retail serves them separately, or not at all. Families piece together their ceremonies from grocery coolers and florists who must guess at the ritual.</p>
-        <p class="rv d1">Lotus &amp; Marigold holds every tradition in one quiet room: daily puja and temple orders beside Friday bouquet subscriptions; Eid and Nowruz tables beside half-saree ceremonies; church weddings beside nikahs and mandaps; sculptural fruit baskets beside hand-strung garlands.</p>
-        <p class="rv d2">More than a shop — a studio. You can commission, subscribe, celebrate, or simply sit among the stems and learn to arrange them yourself. Our Loudoun County home opens Spring 2027; studio sessions and pre-orders begin before opening day.</p>
-      </div>
-    </div>
-    <div class="ethos-meta rv d2">
-      <div><strong>04</strong><span>Cultural traditions served</span></div>
-      <div><strong>24</strong><span>Collections &amp; experiences</span></div>
-      <div><strong>Daily</strong><span>Fresh-cut arrivals</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- COLLECTIONS -->
-<section id="collections" style="padding-top:0">
+<!-- ============ COLLECTIONS ============ -->
+<section id="collections">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="eyebrow">Collections</p>
-      <h2>Every culture's flowers,<br>and the quiet ones in between.</h2>
-      <p>Nine houses of work under one roof — ritual, bouquet, vessel, basket and table. Sourced fresh, made by hand.</p>
+      <p class="caps">The Collections</p>
+      <h2>Every culture’s flowers,<br>and the quiet ones <em>in between.</em></h2>
+      <p>Nine houses of work under one roof — ritual, bouquet, vessel, basket and table. Sourced fresh, composed by hand.</p>
     </div>
     <div class="coll-grid">
-      <div class="coll rv"><div class="no">No. 01</div><h3>The Bouquet Atelier</h3><p>Signature and seasonal bouquets in the Western idiom — garden roses, ranunculus, eucalyptus. Doorstep delivery.</p><div class="price">From $65</div></div>
-      <div class="coll rv d1"><div class="no">No. 02</div><h3>Ritual &amp; Puja Flowers</h3><p>Marigold, jasmine, roses, lotus, tulsi and loose flowers for daily and temple puja.</p><div class="price">From $25</div></div>
-      <div class="coll rv d2"><div class="no">No. 03</div><h3>Garlands &amp; Varmala</h3><p>Deity garlands, wedding varmala, welcome malas — hand-strung to order, never pre-made.</p><div class="price">From $45</div></div>
-      <div class="coll rv"><div class="no">No. 04</div><h3>African-Diaspora Celebrations</h3><p>Kwanzaa and church florals, graduation and homecoming crowns, wedding décor rooted in tradition.</p><div class="price">From $150</div></div>
-      <div class="coll rv d1"><div class="no">No. 05</div><h3>Middle Eastern &amp; Persian</h3><p>Eid and Nowruz tables, majlis and henna arrangements, hyacinth and tulip in season.</p><div class="price">From $175</div></div>
-      <div class="coll rv d2"><div class="no">No. 06</div><h3>Specialty Vases &amp; Vessels</h3><p>Curated ceramics, hand-blown glass and brass — chosen to hold a stem or stand alone.</p><div class="price">From $90</div></div>
-      <div class="coll feat rv"><div class="no">No. 07</div><h3>Fruit &amp; Gourmet Baskets</h3><p>Sculptural, edible gifting — seasonal fruit, dried fruits and sweets, arranged like flowers.</p><div class="price">From $110</div></div>
-      <div class="coll feat rv d1"><div class="no">No. 08</div><h3>Home &amp; Table Florals</h3><p>Dinner parties, housewarmings, baby showers and weekly home subscriptions. The everyday, elevated.</p><div class="price">From $140</div></div>
-      <div class="coll feat rv d2"><div class="no">No. 09</div><h3>The Ritual Shelf</h3><p>Murtis, samagri, festival kits, rangoli and torans — the complete shelf for ceremony at home.</p><div class="price">From $20</div></div>
+      <div class="tile feat w3 rv"><div class="no">No. 01</div><h3>The Bouquet Atelier</h3><p>Signature and seasonal bouquets in the Western idiom — garden roses, ranunculus, eucalyptus. Composed each morning, delivered by evening.</p><div class="price">From $65</div><svg class="bloom" viewBox="0 0 200 200"><use href="#bloom"/></svg></div>
+      <div class="tile w3 rv d1"><div class="no">No. 02</div><h3>Ritual &amp; Puja Flowers</h3><p>Marigold, jasmine, roses, lotus, tulsi and loose flowers for daily and temple puja.</p><div class="price">From $25</div><svg class="bloom" viewBox="0 0 200 200"><use href="#bloom"/></svg></div>
+      <div class="tile w2 rv"><div class="no">No. 03</div><h3>Garlands &amp; Varmala</h3><p>Hand-strung to order, never pre-made.</p><div class="price">From $45</div></div>
+      <div class="tile w2 rv d1"><div class="no">No. 04</div><h3>African-Diaspora</h3><p>Kwanzaa, church &amp; wedding florals, graduation crowns.</p><div class="price">From $150</div></div>
+      <div class="tile w2 rv d2"><div class="no">No. 05</div><h3>Middle Eastern &amp; Persian</h3><p>Eid &amp; Nowruz tables, majlis and henna arrangements.</p><div class="price">From $175</div></div>
+      <div class="tile w3 rv"><div class="no">No. 06</div><h3>Specialty Vases &amp; Vessels</h3><p>Curated ceramics, hand-blown glass and brass — chosen to hold a stem, or to stand alone.</p><div class="price">From $90</div></div>
+      <div class="tile w3 rv d1"><div class="no">No. 07</div><h3>Fruit &amp; Gourmet Baskets</h3><p>Sculptural, edible gifting — seasonal fruit and sweets, arranged like flowers.</p><div class="price">From $110</div></div>
+      <div class="tile sage w3 rv"><div class="no">No. 08</div><h3>Home &amp; Table Florals</h3><p>Dinner parties, housewarmings, showers and weekly home subscriptions. The everyday, elevated.</p><div class="price">From $140</div></div>
+      <div class="tile w3 rv d1"><div class="no">No. 09</div><h3>The Ritual Shelf</h3><p>Murtis, samagri, festival kits, rangoli and torans — the complete shelf for ceremony at home.</p><div class="price">From $20</div></div>
     </div>
   </div>
 </section>
 
-<!-- STATEMENT -->
-<section class="statement">
-  <div class="wrap">
-    <p class="eyebrow rv">Occasions</p>
-    <blockquote class="rv d1">Every culture keeps its flowers. <span>We keep them all — beautifully.</span></blockquote>
-    <p class="attrib rv d2">Mandap · Nikah · Church · Civil · Half-saree · Home — from $2,500</p>
+<!-- ============ SILK STATEMENT ============ -->
+<section class="silk">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="wrap silk-inner">
+    <p class="caps rv">Occasions, composed</p>
+    <blockquote class="rv d1">Every culture keeps its flowers.<span class="inset"><svg viewBox="0 0 200 200" style="width:100%;height:100%"><use href="#bloom"/></svg></span><br><span>We keep them all — beautifully.</span></blockquote>
+    <a class="cta rv d2" href="#contact">Compose a bouquet <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"><path d="M2 10L10 2M4 2h6v6"/></svg></a>
   </div>
 </section>
 
-<!-- OCCASIONS -->
-<section id="occasions" style="padding-top:130px">
-  <div class="wrap wed-grid">
-    <div class="wed-visual rv">
-      <div class="inner">
-        <svg viewBox="0 0 200 240" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
-          <path d="M30 230 L30 70 Q30 40 60 34 L100 26 L140 34 Q170 40 170 70 L170 230"/>
-          <path d="M30 70 L170 70"/>
-          <path d="M56 70 L56 230 M84 70 L84 230 M116 70 L116 230 M144 70 L144 230" opacity=".45"/>
-          <path d="M100 26 L100 10"/>
-          <circle cx="100" cy="6" r="3.4"/>
-          <path d="M44 116 C58 104 74 104 88 116 C74 128 58 128 44 116"/>
-          <path d="M112 116 C126 104 142 104 156 116 C142 128 126 128 112 116"/>
-          <path d="M78 168 C92 156 108 156 122 168 C108 180 92 180 78 168"/>
-        </svg>
-      </div>
+<!-- ============ OCCASIONS ============ -->
+<section id="occasions">
+  <div class="wrap occ-grid">
+    <div class="occ-visual rv">
+      <svg viewBox="0 0 200 240" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+        <path d="M30 230 L30 70 Q30 40 60 34 L100 26 L140 34 Q170 40 170 70 L170 230"/>
+        <path d="M30 70 L170 70"/><path d="M56 70 L56 230 M84 70 L84 230 M116 70 L116 230 M144 70 L144 230" opacity=".45"/>
+        <path d="M100 26 L100 10"/><circle cx="100" cy="6" r="3.4"/>
+        <path d="M44 116 C58 104 74 104 88 116 C74 128 58 128 44 116"/><path d="M112 116 C126 104 142 104 156 116 C142 128 126 128 112 116"/><path d="M78 168 C92 156 108 156 122 168 C108 180 92 180 78 168"/>
+      </svg>
+      <div class="floatcard"><span class="caps">Wedding season</span><strong>Feb &amp; May — book early</strong></div>
     </div>
     <div>
-      <p class="eyebrow rv">One studio, every ceremony</p>
-      <h2 class="display rv d1" style="font-size:clamp(34px,4.2vw,52px);margin:18px 0 22px">From mandap to<br>mantelpiece.</h2>
-      <p class="rv d2" style="color:var(--muted);max-width:480px;margin-bottom:8px">Consultation through teardown, handled by one studio — floral design, hard goods, vessels and rentals included, in any tradition you celebrate.</p>
-      <ul class="wed-list rv d2">
+      <p class="caps rv" style="color:var(--sage-deep)">One studio, every ceremony</p>
+      <h2 style="font-family:var(--serif);font-weight:500;font-size:clamp(40px,4.6vw,68px);line-height:1.02;letter-spacing:-.015em;color:var(--plum);margin:18px 0 20px" class="rv d1">From mandap<br>to <em style="font-style:italic">mantelpiece.</em></h2>
+      <p class="rv d2" style="color:var(--muted);max-width:480px">Consultation through teardown, handled by one studio — floral design, hard goods, vessels and rentals included, in any tradition you celebrate.</p>
+      <ul class="occ-list rv d2">
         <li><strong>Weddings across faiths &amp; cultures</strong><span>Mandap · Nikah · Church · Civil</span></li>
-        <li><strong>Half-saree &amp; coming-of-age ceremonies</strong><span>From $950</span></li>
-        <li><strong>Home events — housewarming, shower, dinner party</strong><span>Gatherings</span></li>
+        <li><strong>Half-saree &amp; coming-of-age</strong><span>From $950</span></li>
+        <li><strong>Home events &amp; gatherings</strong><span>Housewarming · Shower · Dinner</span></li>
         <li><strong>Date nights &amp; gestures</strong><span>Doorstep, from $65</span></li>
         <li><strong>Corporate &amp; hospitality</strong><span>Weekly, from $400</span></li>
       </ul>
-      <a class="btn-text rv d3" href="#contact">Plan an occasion →</a>
+      <a class="arrow-btn rv d3" href="#contact" aria-label="Plan an occasion" style="background:var(--plum)"><svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="#fbf6f1" stroke-width="1.6" stroke-linecap="round"><path d="M0 7h17M12 1l6 6-6 6"/></svg></a>
     </div>
   </div>
 </section>
 
-<!-- STUDIO EXPERIENCE -->
+<!-- ============ EXPERIENCE ============ -->
 <section id="experience" class="experience">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="eyebrow">The Studio Experience</p>
-      <h2>Come in. Slow down.<br>Leave with flowers — and the skill.</h2>
-      <p>A studio is a place you return to, not just order from. Three ways to spend an hour with us.</p>
+      <p class="caps">The Studio Experience</p>
+      <h2>Come in. Slow down.<br>Leave with the <em>skill.</em></h2>
+      <p>A studio is a place you return to, not just order from. Three ways to spend an hour among the stems.</p>
     </div>
     <div class="exp-grid">
-      <div class="exp rv"><div class="no">Experience I</div><h3>Bouquet Studio</h3><p>Monthly workshop evenings: seasonal stems, technique, tea. You arrange, we guide, you take it home. Beginners welcome, always.</p><div class="price">$75 · per seat</div></div>
-      <div class="exp rv d1"><div class="no">Experience II</div><h3>Consultations</h3><p>An unhurried sit-down for weddings and ceremonies. Bring photographs and family customs; leave with a plan, a palette and a quote.</p><div class="price">Complimentary</div></div>
-      <div class="exp rv d2"><div class="no">Experience III</div><h3>Subscriptions</h3><p>Weekly flowers for home or office, paused whenever life asks. The quietest luxury there is — a table that is never bare.</p><div class="price">From $120 · month</div></div>
+      <div class="exp rv"><svg class="bloom" viewBox="0 0 200 200"><use href="#bloom"/></svg><div class="no">Experience I</div><h3>Bouquet Studio</h3><p>Monthly workshop evenings — seasonal stems, technique, tea. You arrange, we guide, you take it home.</p><div class="price">$75 · per seat</div></div>
+      <div class="exp rv d1"><svg class="bloom" viewBox="0 0 200 200"><use href="#bloom"/></svg><div class="no">Experience II</div><h3>Consultations</h3><p>An unhurried sit-down for weddings and ceremonies. Bring photographs and family customs; leave with a plan and a palette.</p><div class="price">Complimentary</div></div>
+      <div class="exp rv d2"><svg class="bloom" viewBox="0 0 200 200"><use href="#bloom"/></svg><div class="no">Experience III</div><h3>Subscriptions</h3><p>Weekly flowers for home or office, paused whenever life asks. A table that is never bare.</p><div class="price">From $120 · month</div></div>
     </div>
   </div>
 </section>
 
-<!-- CALENDAR -->
+<!-- ============ CALENDAR ============ -->
 <section id="calendar">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="eyebrow">The Calendar</p>
-      <h2>Ready for every festival —<br>and every ordinary Tuesday.</h2>
+      <p class="caps">The Calendar</p>
+      <h2>Ready for every festival —<br>and every <em>ordinary Tuesday.</em></h2>
       <p>Pre-orders open four to six weeks before each date. The atelier, of course, never closes.</p>
     </div>
     <div class="fest-list">
@@ -365,20 +481,20 @@ td.num,th.num,.num,input.cell,select.cell,pre,.fest-row .fno,.coll .price,.price
       <div class="fest-row rv"><div class="fno">03</div><h3>Nowruz</h3><p>Haft-sin tables, hyacinth &amp; tulip</p><div class="fcta">Pre-order</div></div>
       <div class="fest-row rv"><div class="fno">04</div><h3>Kwanzaa &amp; Christmas</h3><p>Kinara tables, evergreen &amp; red</p><div class="fcta">Pre-order</div></div>
       <div class="fest-row rv"><div class="fno">05</div><h3>Navratri &amp; Pongal</h3><p>Garba décor, marigold by the kilo</p><div class="fcta">Pre-order</div></div>
-      <div class="fest-row rv"><div class="fno">06</div><h3>Valentine's Day</h3><p>Roses, doorstep gestures</p><div class="fcta">Pre-order</div></div>
+      <div class="fest-row rv"><div class="fno">06</div><h3>Valentine’s Day</h3><p>Roses, doorstep gestures</p><div class="fcta">Pre-order</div></div>
       <div class="fest-row rv"><div class="fno">07</div><h3>Wedding season</h3><p>February &amp; May — all faiths</p><div class="fcta">Enquire</div></div>
       <div class="fest-row rv"><div class="fno">08</div><h3>Every ordinary Tuesday</h3><p>The bouquet atelier, open</p><div class="fcta">Walk in</div></div>
     </div>
   </div>
 </section>
 
-<!-- CORPORATE -->
+<!-- ============ CORPORATE ============ -->
 <section id="corporate" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="eyebrow">For Business</p>
-      <h2>A quiet weekly ritual<br>for your reception.</h2>
-      <p>Fresh floral subscriptions for offices, clinics, hotels and places of worship across the Ashburn–Dulles corridor. Delivered on schedule, invoiced monthly.</p>
+      <p class="caps">For Business</p>
+      <h2>A quiet weekly ritual<br>for your <em>reception.</em></h2>
+      <p>Fresh floral subscriptions for offices, clinics, hotels and places of worship across the Ashburn–Dulles corridor.</p>
     </div>
     <div class="corp-grid">
       <div class="corp rv"><div class="iconline"></div><h3>Lobby &amp; Reception</h3><p>Fresh weekly arrangements from $400 / month — every first impression, considered.</p></div>
@@ -388,14 +504,14 @@ td.num,th.num,.num,input.cell,select.cell,pre,.fest-row .fno,.coll .price,.price
   </div>
 </section>
 
-<!-- CONTACT -->
+<!-- ============ CONTACT ============ -->
 <section id="contact" class="contact">
   <div class="wrap">
     <div class="cgrid">
       <div>
         <div class="sec-head rv" style="margin-bottom:48px">
-          <p class="eyebrow">Enquiries</p>
-          <h2>Begin a conversation.</h2>
+          <p class="caps">Enquiries</p>
+          <h2>Begin a <em>conversation.</em></h2>
           <p>A Tuesday bouquet, a festival pre-order, a wedding in any tradition, a workshop seat — we reply within one business day.</p>
         </div>
         <form action="https://formspree.io/f/your-form-id" method="POST" class="rv d1">
@@ -414,7 +530,7 @@ td.num,th.num,.num,input.cell,select.cell,pre,.fest-row .fno,.coll .price,.price
             </select>
           </div>
           <div class="f"><label for="message">Details &amp; dates</label><textarea id="message" name="message" rows="3" placeholder="Date, venue, tradition, approximate budget…"></textarea></div>
-          <button class="btn-ivory" type="submit">Send enquiry</button>
+          <button class="btn-cream" type="submit">Send enquiry</button>
         </form>
       </div>
       <aside class="cinfo rv d2">
@@ -433,17 +549,18 @@ td.num,th.num,.num,input.cell,select.cell,pre,.fest-row .fno,.coll .price,.price
   <div class="wrap frow">
     <span class="wordmark">Lotus &amp; Marigold</span>
     <nav>
-      <a href="#collections">Collections</a>
+      <a href="#collections">Flowers</a>
       <a href="#occasions">Occasions</a>
-      <a href="#experience">The Studio</a>
+      <a href="#experience">Studio</a>
       <a href="#calendar">Calendar</a>
     </nav>
     <span class="fine">© 2026 · Loudoun County, VA</span>
   </div>
 </footer>
+</div><!-- /canvas -->
 
 <script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.1,rootMargin:'0px 0px -40px 0px'});
 document.querySelectorAll('.rv').forEach(n=>io.observe(n));
 </script>
 </body>
