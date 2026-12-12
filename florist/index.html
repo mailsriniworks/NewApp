@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lotus &amp; Marigold — Floral Studio · Loudoun County, VA</title>
-<meta name="description" content="A floral studio for the rituals that matter. Daily-fresh puja flowers, hand-strung garlands, murtis and festival kits, wedding mandap decor. Loudoun County, Virginia. Opening Spring 2027.">
+<title>Lotus &amp; Marigold — A Floral Studio · Loudoun County, VA</title>
+<meta name="description" content="Lotus & Marigold is a floral studio and sanctuary in Loudoun County, Virginia — bouquets and ceremony flowers for South Asian, Western, African-diaspora and Middle Eastern cultures, specialty vessels and fruit baskets, home events, and a working bouquet studio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -30,15 +30,11 @@ a{color:inherit;text-decoration:none}
 .wrap{max-width:1240px;margin:0 auto;padding:0 32px}
 .eyebrow{font-size:10.5px;font-weight:500;text-transform:uppercase;letter-spacing:.28em;color:var(--sage)}
 .display{font-family:var(--serif);font-weight:400;line-height:1.04;letter-spacing:-.01em}
-.serif-it{font-family:var(--serif);font-style:italic}
 .rule{height:1px;background:var(--line);border:none}
-
-/* reveal animation */
-.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.6,.2,1),transform .9s cubic-bezier(.2,.6,.2,1)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1.1s cubic-bezier(.2,.6,.2,1),transform 1.1s cubic-bezier(.2,.6,.2,1)}
 .rv.in{opacity:1;transform:none}
-.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}.rv.d4{transition-delay:.4s}
 
-/* ---------- header ---------- */
 header{position:fixed;inset:0 0 auto;z-index:100;background:rgba(250,248,244,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .hrow{display:flex;align-items:center;justify-content:space-between;height:72px}
 .wordmark{font-family:var(--serif);font-size:20px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
@@ -49,53 +45,48 @@ nav a:hover{color:var(--ink)}
 .nav-cta{border:1px solid var(--ink);border-radius:999px;padding:10px 24px;color:var(--ink)!important;transition:background .3s,color .3s}
 .nav-cta:hover{background:var(--ink);color:var(--ivory)!important}
 .burger{display:none;background:none;border:none;cursor:pointer;padding:8px}
-.burger span{display:block;width:22px;height:1.5px;background:var(--ink);margin:5px 0;transition:.3s}
+.burger span{display:block;width:22px;height:1.5px;background:var(--ink);margin:5px 0}
 
-/* ---------- hero ---------- */
 .hero{min-height:100svh;display:flex;align-items:center;padding:140px 0 80px;position:relative;overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:72px;align-items:center;width:100%}
 .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(52px,7.2vw,104px);line-height:1.0;letter-spacing:-.015em;margin:26px 0 30px}
 .hero h1 em{font-style:italic;color:var(--sage)}
-.hero p.lede{max-width:430px;color:var(--muted);font-size:16.5px;font-weight:300;margin-bottom:44px}
+.hero p.lede{max-width:450px;color:var(--muted);font-size:16.5px;font-weight:300;margin-bottom:44px}
 .hero-actions{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 .btn-solid{display:inline-block;background:var(--ink);color:var(--ivory);padding:16px 38px;border-radius:999px;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;transition:background .3s,transform .3s}
 .btn-solid:hover{background:var(--sage);transform:translateY(-2px)}
 .btn-text{font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:4px;transition:color .3s,border-color .3s}
 .btn-text:hover{color:var(--sage);border-color:var(--sage)}
 .hero-art{position:relative;display:flex;align-items:center;justify-content:center;min-height:520px}
-.hero-art .frame{position:absolute;inset:0;border:1px solid var(--line);border-radius:2px}
-.hero-art .inner{position:absolute;inset:14px;background:linear-gradient(165deg,var(--paper) 0%,#ece7dc 55%,#e3ddcf 100%);border-radius:2px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-art .frame{position:absolute;inset:0;border:1px solid var(--line)}
+.hero-art .inner{position:absolute;inset:14px;background:linear-gradient(165deg,var(--paper) 0%,#ece7dc 55%,#e3ddcf 100%);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .hero-art svg.botanic{width:62%;color:var(--sage);opacity:.85}
 .hero-art .caption{position:absolute;bottom:34px;left:0;right:0;text-align:center;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);font-weight:500}
 .scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--faint);display:flex;flex-direction:column;align-items:center;gap:10px}
-.scroll-hint::after{content:"";width:1px;height:34px;background:linear-gradient(var(--faint),transparent);animation:drip 2.2s ease-in-out infinite}
+.scroll-hint::after{content:"";width:1px;height:34px;background:linear-gradient(var(--faint),transparent);animation:drip 2.6s ease-in-out infinite}
 @keyframes drip{0%,100%{opacity:.3}50%{opacity:1}}
 
-/* ---------- marquee strip ---------- */
 .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper);overflow:hidden;padding:16px 0}
-.strip-track{display:flex;gap:64px;white-space:nowrap;animation:slide 38s linear infinite;width:max-content}
+.strip-track{display:flex;gap:64px;white-space:nowrap;animation:slide 44s linear infinite;width:max-content}
 .strip span{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);font-weight:400;display:flex;align-items:center;gap:64px}
 .strip span::after{content:"✳";color:var(--sage);font-size:10px}
 @keyframes slide{to{transform:translateX(-50%)}}
 
-/* ---------- sections ---------- */
 section{padding:120px 0}
-.sec-head{max-width:640px;margin-bottom:72px}
+.sec-head{max-width:660px;margin-bottom:72px}
 .sec-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,4.6vw,58px);line-height:1.08;margin:18px 0 20px;letter-spacing:-.01em}
-.sec-head p{color:var(--muted);max-width:520px}
+.sec-head p{color:var(--muted);max-width:540px}
 
-/* ethos */
 .ethos-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
-.ethos-quote{font-family:var(--serif);font-size:clamp(28px,3.2vw,40px);line-height:1.25;font-weight:400;font-style:italic;color:var(--ink)}
+.ethos-quote{font-family:var(--serif);font-size:clamp(26px,3vw,37px);line-height:1.3;font-weight:400;font-style:italic;color:var(--ink)}
 .ethos-body p{color:var(--muted);margin-bottom:18px}
 .ethos-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:56px}
 .ethos-meta>div{background:var(--ivory);padding:30px 26px;text-align:center}
 .ethos-meta strong{font-family:var(--serif);font-size:34px;font-weight:500;display:block;color:var(--ink)}
 .ethos-meta span{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);font-weight:500}
 
-/* collections */
 .coll-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-.coll{background:var(--ivory);padding:44px 36px 38px;transition:background .4s;position:relative;min-height:260px;display:flex;flex-direction:column}
+.coll{background:var(--ivory);padding:44px 36px 38px;transition:background .4s;min-height:260px;display:flex;flex-direction:column}
 .coll:hover{background:var(--paper)}
 .coll .no{font-size:10px;letter-spacing:.28em;color:var(--faint);font-weight:500;margin-bottom:26px}
 .coll h3{font-family:var(--serif);font-size:25px;font-weight:500;margin-bottom:10px}
@@ -104,14 +95,12 @@ section{padding:120px 0}
 .coll.feat{background:var(--sage-soft)}
 .coll.feat:hover{background:#e6eae0}
 
-/* statement (dark full-bleed) */
 .statement{background:var(--ink);color:var(--ivory);text-align:center;padding:150px 0}
 .statement .eyebrow{color:#a8b39c}
-.statement blockquote{font-family:var(--serif);font-size:clamp(30px,4.4vw,54px);line-height:1.22;font-weight:400;max-width:900px;margin:30px auto 0;font-style:italic}
+.statement blockquote{font-family:var(--serif);font-size:clamp(30px,4.4vw,54px);line-height:1.22;font-weight:400;max-width:920px;margin:30px auto 0;font-style:italic}
 .statement blockquote span{color:#c9d1bf}
 .statement .attrib{margin-top:40px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--faint)}
 
-/* weddings */
 .wed-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:center}
 .wed-visual{position:relative;aspect-ratio:4/5;border:1px solid var(--line)}
 .wed-visual .inner{position:absolute;inset:14px;background:linear-gradient(170deg,#ece7dc,#ddd6c6);display:flex;align-items:center;justify-content:center}
@@ -121,23 +110,27 @@ section{padding:120px 0}
 .wed-list li strong{color:var(--ink);font-weight:500;font-size:15px}
 .wed-list li span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
 
-/* festivals */
-.fest{background:var(--paper)}
+.experience{background:var(--paper)}
+.exp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.exp{background:var(--paper);padding:52px 40px 46px}
+.exp .no{font-size:10px;letter-spacing:.28em;color:var(--faint);font-weight:500;margin-bottom:24px}
+.exp h3{font-family:var(--serif);font-size:27px;font-weight:500;margin-bottom:12px}
+.exp p{font-size:14px;color:var(--muted);font-weight:300}
+.exp .price{margin-top:20px;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--sage);font-weight:500}
+
 .fest-list{border-top:1px solid var(--line)}
 .fest-row{display:grid;grid-template-columns:60px 1fr 1.2fr auto;gap:28px;align-items:center;padding:26px 8px;border-bottom:1px solid var(--line);transition:background .35s,padding-left .35s}
-.fest-row:hover{background:var(--ivory);padding-left:22px}
+.fest-row:hover{background:var(--paper);padding-left:22px}
 .fest-row .fno{font-size:10.5px;letter-spacing:.24em;color:var(--faint);font-weight:500}
 .fest-row h3{font-family:var(--serif);font-size:24px;font-weight:500}
 .fest-row p{font-size:13px;color:var(--muted)}
 .fest-row .fcta{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--sage);font-weight:500;white-space:nowrap}
 
-/* corporate */
 .corp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:44px}
 .corp h3{font-family:var(--serif);font-size:24px;font-weight:500;margin:14px 0 10px}
 .corp p{font-size:13.5px;color:var(--muted)}
 .corp .iconline{width:44px;height:1px;background:var(--sage)}
 
-/* contact */
 .contact{background:var(--ink);color:var(--ivory)}
 .contact .sec-head h2{color:var(--ivory)}
 .contact .sec-head p{color:#b9b4aa}
@@ -158,7 +151,6 @@ form ::placeholder{color:#6f6b63}
 .cinfo .cv{font-family:var(--serif);font-size:20px;color:var(--ivory);font-weight:400}
 .cinfo .cv small{display:block;font-family:var(--sans);font-size:12px;color:#8f8a80;margin-top:4px;font-style:normal}
 
-/* footer */
 footer{background:var(--ink);color:#8f8a80;border-top:1px solid #3d3b36;padding:44px 0}
 .frow{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
 .frow .wordmark{color:var(--ivory);font-size:15px}
@@ -167,9 +159,17 @@ footer{background:var(--ink);color:#8f8a80;border-top:1px solid #3d3b36;padding:
 .frow nav a:hover{color:var(--ivory)}
 .fine{font-size:11px;letter-spacing:.06em}
 
+/* ---- NUMERAL FIX: lining tabular Inter for all data figures ---- */
+td.num,th.num,.num,input.cell,select.cell,pre,.fest-row .fno,.coll .price,.price,.exp .price{
+  font-family:'Inter',system-ui,sans-serif;
+  font-variant-numeric:lining-nums tabular-nums;
+  font-feature-settings:"lnum" 1,"tnum" 1;
+}
+.ethos-meta strong{font-family:'Cormorant Garamond',Georgia,serif;font-variant-numeric:normal;font-feature-settings:none}
+
 @media(max-width:1020px){
   .hero-grid,.ethos-grid,.wed-grid,.cgrid{grid-template-columns:1fr;gap:56px}
-  .coll-grid,.corp-grid{grid-template-columns:1fr 1fr}
+  .coll-grid,.corp-grid,.exp-grid{grid-template-columns:1fr 1fr}
   .hero-art{min-height:400px}
   section{padding:88px 0}
   .cinfo{border-left:none;padding-left:0;border-top:1px solid #3d3b36;padding-top:20px}
@@ -179,22 +179,10 @@ footer{background:var(--ink);color:#8f8a80;border-top:1px solid #3d3b36;padding:
   nav{display:none;position:fixed;top:72px;left:0;right:0;background:var(--ivory);flex-direction:column;padding:34px;gap:24px;border-bottom:1px solid var(--line)}
   nav.open{display:flex}
   .burger{display:block}
-  .coll-grid,.corp-grid,.ethos-meta{grid-template-columns:1fr}
+  .coll-grid,.corp-grid,.exp-grid,.ethos-meta{grid-template-columns:1fr}
   .fest-row{grid-template-columns:1fr;gap:6px;padding:22px 8px}
   .fest-row .fcta{display:none}
 }
-
-/* ---- NUMERAL FIX: lining tabular Inter for all data figures ---- */
-.kpi .v,.kpi .value,.wbcard .big,td.num,th.num,.num,input.cell,select.cell,pre,.fest-row .fno,.coll .price,.price{
-  font-family:'Inter',system-ui,sans-serif;
-  font-variant-numeric:lining-nums tabular-nums;
-  font-feature-settings:"lnum" 1,"tnum" 1;
-}
-.kpi .v,.kpi .value{font-weight:600;font-size:1.85rem;letter-spacing:-.02em;line-height:1.15;overflow-wrap:break-word}
-.kpi .v.vtxt,.kpi .value.vtxt{font-size:1.02rem;font-weight:500;letter-spacing:0;line-height:1.4}
-.wbcard .big{font-weight:600;font-size:2.05rem;letter-spacing:-.02em}
-td.num,th.num{font-weight:500}
-.ethos-meta strong{font-family:'Cormorant Garamond',Georgia,serif;font-variant-numeric:normal;font-feature-settings:none}
 </style>
 </head>
 <body>
@@ -205,9 +193,9 @@ td.num,th.num{font-weight:500}
     <button class="burger" aria-label="Menu" onclick="document.querySelector('nav').classList.toggle('open')"><span></span><span></span><span></span></button>
     <nav>
       <a href="#collections">Collections</a>
-      <a href="#weddings">Weddings</a>
-      <a href="#festivals">Festivals</a>
-      <a href="#corporate">Corporate</a>
+      <a href="#occasions">Occasions</a>
+      <a href="#experience">The Studio</a>
+      <a href="#calendar">Calendar</a>
       <a href="#contact" class="nav-cta">Enquire</a>
     </nav>
   </div>
@@ -219,12 +207,12 @@ td.num,th.num{font-weight:500}
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <p class="eyebrow rv">Loudoun County, Virginia — Est. 2027</p>
-      <h1 class="rv d1">Flowers for<br>the rituals<br><em>that matter.</em></h1>
-      <p class="lede rv d2">A dedicated floral studio for daily puja, festivals and weddings — daily-fresh marigold and jasmine, hand-strung garlands, and full-service ceremony decor, understood the way your family practises it.</p>
+      <p class="eyebrow rv">Loudoun County, Virginia — A floral house · Est. 2027</p>
+      <h1 class="rv d1">Stillness,<br>in every<br><em>tradition.</em></h1>
+      <p class="lede rv d2">A floral studio and sanctuary. Bouquets and ceremony flowers for South Asian, Western, African-diaspora and Middle Eastern cultures — specialty vessels, fruit baskets, home events — and a working bouquet studio where you can learn the craft yourself.</p>
       <div class="hero-actions rv d3">
         <a class="btn-solid" href="#contact">Begin an enquiry</a>
-        <a class="btn-text" href="#collections">View collections</a>
+        <a class="btn-text" href="#experience">Enter the studio</a>
       </div>
     </div>
     <div class="hero-art rv d2">
@@ -247,7 +235,7 @@ td.num,th.num{font-weight:500}
           <path d="M87 109 C96 120 107 124 118 124 C112 114 102 106 87 109"/>
         </svg>
       </div>
-      <div class="caption">Marigold — Tagetes · Studio Line No. 01</div>
+      <div class="caption">The Studio Line · Marigold, Rose &amp; Eucalyptus</div>
     </div>
   </div>
   <div class="scroll-hint">Scroll</div>
@@ -256,8 +244,8 @@ td.num,th.num{font-weight:500}
 <!-- MARQUEE -->
 <div class="strip" aria-hidden="true">
   <div class="strip-track">
-    <span>Daily-fresh arrivals</span><span>Hand-strung garlands</span><span>Temple &amp; community orders</span><span>Wedding mandap decor</span><span>Festival pre-orders</span><span>Corporate subscriptions</span>
-    <span>Daily-fresh arrivals</span><span>Hand-strung garlands</span><span>Temple &amp; community orders</span><span>Wedding mandap decor</span><span>Festival pre-orders</span><span>Corporate subscriptions</span>
+    <span>Everyday bouquets</span><span>Ritual &amp; ceremony</span><span>Half-saree celebrations</span><span>Weddings across faiths</span><span>Specialty vessels</span><span>Fruit &amp; gourmet baskets</span><span>Bouquet studio workshops</span><span>Home gatherings &amp; tables</span>
+    <span>Everyday bouquets</span><span>Ritual &amp; ceremony</span><span>Half-saree celebrations</span><span>Weddings across faiths</span><span>Specialty vessels</span><span>Fruit &amp; gourmet baskets</span><span>Bouquet studio workshops</span><span>Home gatherings &amp; tables</span>
   </div>
 </div>
 
@@ -267,17 +255,17 @@ td.num,th.num{font-weight:500}
     <div class="ethos-grid">
       <div>
         <p class="eyebrow rv">The Studio</p>
-        <p class="ethos-quote rv d1" style="margin-top:22px">“Where a garland is never just flowers — and no one has to explain twice what the ritual needs.”</p>
+        <p class="ethos-quote rv d1" style="margin-top:22px">“A studio should feel like exhaling. Jasmine and eucalyptus in the air, tea on the counter — and someone who already understands your ceremony, whichever culture it comes from.”</p>
       </div>
       <div class="ethos-body">
-        <p class="rv">Lotus &amp; Marigold was founded on a simple observation: Northern Virginia is home to one of the largest South Asian communities in the United States, yet families still piece together their puja and wedding florals from grocery-store coolers, general florists without ritual knowledge, and imports ordered blind.</p>
-        <p class="rv d1">We combine trained floral design with deep familiarity of the ceremonies — daily puja, griha pravesh, Satyanarayan, seemantham, Varalakshmi Vratam, weddings and every festival on the calendar — in one quiet, considered studio.</p>
-        <p class="rv d2">Our Loudoun County storefront opens Spring 2027 with a walk-in cooler, a murti gallery and a design studio. Pre-orders and festival subscriptions begin before opening day.</p>
+        <p class="rv">Northern Virginia is many communities at once — South Asian, African, Middle Eastern, Western — yet floral retail serves them separately, or not at all. Families piece together their ceremonies from grocery coolers and florists who must guess at the ritual.</p>
+        <p class="rv d1">Lotus &amp; Marigold holds every tradition in one quiet room: daily puja and temple orders beside Friday bouquet subscriptions; Eid and Nowruz tables beside half-saree ceremonies; church weddings beside nikahs and mandaps; sculptural fruit baskets beside hand-strung garlands.</p>
+        <p class="rv d2">More than a shop — a studio. You can commission, subscribe, celebrate, or simply sit among the stems and learn to arrange them yourself. Our Loudoun County home opens Spring 2027; studio sessions and pre-orders begin before opening day.</p>
       </div>
     </div>
     <div class="ethos-meta rv d2">
-      <div><strong>03</strong><span>Founding partners</span></div>
-      <div><strong>12</strong><span>Collections &amp; services</span></div>
+      <div><strong>04</strong><span>Cultural traditions served</span></div>
+      <div><strong>24</strong><span>Collections &amp; experiences</span></div>
       <div><strong>Daily</strong><span>Fresh-cut arrivals</span></div>
     </div>
   </div>
@@ -288,19 +276,19 @@ td.num,th.num{font-weight:500}
   <div class="wrap">
     <div class="sec-head rv">
       <p class="eyebrow">Collections</p>
-      <h2>Everything for daily puja<br>and the occasions around it.</h2>
-      <p>Sourced fresh, strung by hand, delivered with care. From a single tulsi garland to a complete ceremony setup.</p>
+      <h2>Every culture's flowers,<br>and the quiet ones in between.</h2>
+      <p>Nine houses of work under one roof — ritual, bouquet, vessel, basket and table. Sourced fresh, made by hand.</p>
     </div>
     <div class="coll-grid">
-      <div class="coll rv"><div class="no">No. 01</div><h3>Puja Flowers</h3><p>Marigold, jasmine, roses, lotus, tulsi and loose flowers for daily and temple puja.</p><div class="price">From $25</div></div>
-      <div class="coll rv d1"><div class="no">No. 02</div><h3>Garlands</h3><p>Deity garlands, wedding varmala, welcome and puja malas — hand-strung to order.</p><div class="price">From $45</div></div>
-      <div class="coll rv d2"><div class="no">No. 03</div><h3>Murtis &amp; Idols</h3><p>Ganesh, Lakshmi, Krishna, Shiva and Durga in brass, marble finish and resin.</p><div class="price">From $60</div></div>
-      <div class="coll rv"><div class="no">No. 04</div><h3>Festival Kits</h3><p>Clay Ganesh murti kits, Diwali diya kits, Navratri and Varalakshmi Vratam kits.</p><div class="price">From $50</div></div>
-      <div class="coll rv d1"><div class="no">No. 05</div><h3>Puja Samagri</h3><p>Incense, diyas, kumkum, haldi, camphor, kalash, puja thalis and bells.</p><div class="price">From $20</div></div>
-      <div class="coll rv d2"><div class="no">No. 06</div><h3>Return Gifts</h3><p>Curated favour sets for pujas, weddings, baby showers and housewarmings.</p><div class="price">From $150 · set</div></div>
-      <div class="coll feat rv"><div class="no">No. 07</div><h3>Rangoli &amp; Torans</h3><p>Door torans, rangoli kits and stencils, festive hanging decor.</p><div class="price">From $35</div></div>
-      <div class="coll feat rv d1"><div class="no">No. 08</div><h3>Home Puja Decor</h3><p>Griha pravesh, Satyanarayan puja, seemantham, naming ceremony and Varalakshmi Vratam — full service.</p><div class="price">From $600</div></div>
-      <div class="coll feat rv d2"><div class="no">No. 09</div><h3>Puja Packages</h3><p>Flowers, samagri and garlands in one box, with a referral to a local priest.</p><div class="price">From $350</div></div>
+      <div class="coll rv"><div class="no">No. 01</div><h3>The Bouquet Atelier</h3><p>Signature and seasonal bouquets in the Western idiom — garden roses, ranunculus, eucalyptus. Doorstep delivery.</p><div class="price">From $65</div></div>
+      <div class="coll rv d1"><div class="no">No. 02</div><h3>Ritual &amp; Puja Flowers</h3><p>Marigold, jasmine, roses, lotus, tulsi and loose flowers for daily and temple puja.</p><div class="price">From $25</div></div>
+      <div class="coll rv d2"><div class="no">No. 03</div><h3>Garlands &amp; Varmala</h3><p>Deity garlands, wedding varmala, welcome malas — hand-strung to order, never pre-made.</p><div class="price">From $45</div></div>
+      <div class="coll rv"><div class="no">No. 04</div><h3>African-Diaspora Celebrations</h3><p>Kwanzaa and church florals, graduation and homecoming crowns, wedding décor rooted in tradition.</p><div class="price">From $150</div></div>
+      <div class="coll rv d1"><div class="no">No. 05</div><h3>Middle Eastern &amp; Persian</h3><p>Eid and Nowruz tables, majlis and henna arrangements, hyacinth and tulip in season.</p><div class="price">From $175</div></div>
+      <div class="coll rv d2"><div class="no">No. 06</div><h3>Specialty Vases &amp; Vessels</h3><p>Curated ceramics, hand-blown glass and brass — chosen to hold a stem or stand alone.</p><div class="price">From $90</div></div>
+      <div class="coll feat rv"><div class="no">No. 07</div><h3>Fruit &amp; Gourmet Baskets</h3><p>Sculptural, edible gifting — seasonal fruit, dried fruits and sweets, arranged like flowers.</p><div class="price">From $110</div></div>
+      <div class="coll feat rv d1"><div class="no">No. 08</div><h3>Home &amp; Table Florals</h3><p>Dinner parties, housewarmings, baby showers and weekly home subscriptions. The everyday, elevated.</p><div class="price">From $140</div></div>
+      <div class="coll feat rv d2"><div class="no">No. 09</div><h3>The Ritual Shelf</h3><p>Murtis, samagri, festival kits, rangoli and torans — the complete shelf for ceremony at home.</p><div class="price">From $20</div></div>
     </div>
   </div>
 </section>
@@ -308,14 +296,14 @@ td.num,th.num{font-weight:500}
 <!-- STATEMENT -->
 <section class="statement">
   <div class="wrap">
-    <p class="eyebrow rv">Weddings &amp; Events</p>
-    <blockquote class="rv d1">Tradition, <span>handled beautifully.</span> We know the specific flowers, the right colours, the timing that matters — you keep the celebration.</blockquote>
-    <p class="attrib rv d2">Mandap · Sangeet · Mehndi · Haldi — from $2,500</p>
+    <p class="eyebrow rv">Occasions</p>
+    <blockquote class="rv d1">Every culture keeps its flowers. <span>We keep them all — beautifully.</span></blockquote>
+    <p class="attrib rv d2">Mandap · Nikah · Church · Civil · Half-saree · Home — from $2,500</p>
   </div>
 </section>
 
-<!-- WEDDINGS -->
-<section id="weddings" style="padding-top:130px">
+<!-- OCCASIONS -->
+<section id="occasions" style="padding-top:130px">
   <div class="wrap wed-grid">
     <div class="wed-visual rv">
       <div class="inner">
@@ -332,53 +320,70 @@ td.num,th.num{font-weight:500}
       </div>
     </div>
     <div>
-      <p class="eyebrow rv">Full-Service Decor</p>
-      <h2 class="display rv d1" style="font-size:clamp(34px,4.2vw,52px);margin:18px 0 22px">Mandaps and stages<br>that tell your story.</h2>
-      <p class="rv d2" style="color:var(--muted);max-width:480px;margin-bottom:8px">Consultation through teardown, handled by one studio — floral design, hard goods and rentals included.</p>
+      <p class="eyebrow rv">One studio, every ceremony</p>
+      <h2 class="display rv d1" style="font-size:clamp(34px,4.2vw,52px);margin:18px 0 22px">From mandap to<br>mantelpiece.</h2>
+      <p class="rv d2" style="color:var(--muted);max-width:480px;margin-bottom:8px">Consultation through teardown, handled by one studio — floral design, hard goods, vessels and rentals included, in any tradition you celebrate.</p>
       <ul class="wed-list rv d2">
-        <li><strong>Mandap &amp; stage floral design</strong><span>Ceremony</span></li>
-        <li><strong>Entrance, aisle &amp; reception decor</strong><span>Celebration</span></li>
-        <li><strong>Decor rentals — brass lamps, urli bowls, backdrops</strong><span>Studio line</span></li>
-        <li><strong>Temple &amp; community bulk orders</strong><span>From $800</span></li>
+        <li><strong>Weddings across faiths &amp; cultures</strong><span>Mandap · Nikah · Church · Civil</span></li>
+        <li><strong>Half-saree &amp; coming-of-age ceremonies</strong><span>From $950</span></li>
+        <li><strong>Home events — housewarming, shower, dinner party</strong><span>Gatherings</span></li>
+        <li><strong>Date nights &amp; gestures</strong><span>Doorstep, from $65</span></li>
+        <li><strong>Corporate &amp; hospitality</strong><span>Weekly, from $400</span></li>
       </ul>
-      <a class="btn-text rv d3" href="#contact">Plan an event →</a>
+      <a class="btn-text rv d3" href="#contact">Plan an occasion →</a>
     </div>
   </div>
 </section>
 
-<!-- FESTIVALS -->
-<section id="festivals" class="fest">
+<!-- STUDIO EXPERIENCE -->
+<section id="experience" class="experience">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="eyebrow">The Festival Calendar</p>
-      <h2>Ready for every festival —<br>before the rush.</h2>
-      <p>Kits, bulk flowers and garlands for the year ahead. Pre-orders open four to six weeks before each date.</p>
+      <p class="eyebrow">The Studio Experience</p>
+      <h2>Come in. Slow down.<br>Leave with flowers — and the skill.</h2>
+      <p>A studio is a place you return to, not just order from. Three ways to spend an hour with us.</p>
+    </div>
+    <div class="exp-grid">
+      <div class="exp rv"><div class="no">Experience I</div><h3>Bouquet Studio</h3><p>Monthly workshop evenings: seasonal stems, technique, tea. You arrange, we guide, you take it home. Beginners welcome, always.</p><div class="price">$75 · per seat</div></div>
+      <div class="exp rv d1"><div class="no">Experience II</div><h3>Consultations</h3><p>An unhurried sit-down for weddings and ceremonies. Bring photographs and family customs; leave with a plan, a palette and a quote.</p><div class="price">Complimentary</div></div>
+      <div class="exp rv d2"><div class="no">Experience III</div><h3>Subscriptions</h3><p>Weekly flowers for home or office, paused whenever life asks. The quietest luxury there is — a table that is never bare.</p><div class="price">From $120 · month</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CALENDAR -->
+<section id="calendar">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">The Calendar</p>
+      <h2>Ready for every festival —<br>and every ordinary Tuesday.</h2>
+      <p>Pre-orders open four to six weeks before each date. The atelier, of course, never closes.</p>
     </div>
     <div class="fest-list">
       <div class="fest-row rv"><div class="fno">01</div><h3>Diwali</h3><p>Torans, diya kits, rangoli</p><div class="fcta">Pre-order</div></div>
-      <div class="fest-row rv"><div class="fno">02</div><h3>Ganesh Chaturthi</h3><p>Clay murti kits, garlands</p><div class="fcta">Pre-order</div></div>
-      <div class="fest-row rv"><div class="fno">03</div><h3>Navratri</h3><p>Garba decor, fresh flowers</p><div class="fcta">Pre-order</div></div>
-      <div class="fest-row rv"><div class="fno">04</div><h3>Pongal · Sankranti</h3><p>Sugarcane, marigold decor</p><div class="fcta">Pre-order</div></div>
-      <div class="fest-row rv"><div class="fno">05</div><h3>Varalakshmi Vratam</h3><p>Complete puja kits &amp; decor</p><div class="fcta">Pre-order</div></div>
-      <div class="fest-row rv"><div class="fno">06</div><h3>Valentine's Day</h3><p>Rose arrangements, gifting</p><div class="fcta">Pre-order</div></div>
-      <div class="fest-row rv"><div class="fno">07</div><h3>Karthigai Deepam</h3><p>Lamps, garlands, samagri</p><div class="fcta">Pre-order</div></div>
-      <div class="fest-row rv"><div class="fno">08</div><h3>Onam · Ugadi · more</h3><p>Custom regional orders</p><div class="fcta">Enquire</div></div>
+      <div class="fest-row rv"><div class="fno">02</div><h3>Eid al-Fitr &amp; al-Adha</h3><p>Majlis tables, gifting baskets</p><div class="fcta">Pre-order</div></div>
+      <div class="fest-row rv"><div class="fno">03</div><h3>Nowruz</h3><p>Haft-sin tables, hyacinth &amp; tulip</p><div class="fcta">Pre-order</div></div>
+      <div class="fest-row rv"><div class="fno">04</div><h3>Kwanzaa &amp; Christmas</h3><p>Kinara tables, evergreen &amp; red</p><div class="fcta">Pre-order</div></div>
+      <div class="fest-row rv"><div class="fno">05</div><h3>Navratri &amp; Pongal</h3><p>Garba décor, marigold by the kilo</p><div class="fcta">Pre-order</div></div>
+      <div class="fest-row rv"><div class="fno">06</div><h3>Valentine's Day</h3><p>Roses, doorstep gestures</p><div class="fcta">Pre-order</div></div>
+      <div class="fest-row rv"><div class="fno">07</div><h3>Wedding season</h3><p>February &amp; May — all faiths</p><div class="fcta">Enquire</div></div>
+      <div class="fest-row rv"><div class="fno">08</div><h3>Every ordinary Tuesday</h3><p>The bouquet atelier, open</p><div class="fcta">Walk in</div></div>
     </div>
   </div>
 </section>
 
 <!-- CORPORATE -->
-<section id="corporate">
+<section id="corporate" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head rv">
       <p class="eyebrow">For Business</p>
       <h2>A quiet weekly ritual<br>for your reception.</h2>
-      <p>Fresh floral subscriptions for offices across the Ashburn–Dulles corridor. Delivered on schedule, invoiced monthly.</p>
+      <p>Fresh floral subscriptions for offices, clinics, hotels and places of worship across the Ashburn–Dulles corridor. Delivered on schedule, invoiced monthly.</p>
     </div>
     <div class="corp-grid">
       <div class="corp rv"><div class="iconline"></div><h3>Lobby &amp; Reception</h3><p>Fresh weekly arrangements from $400 / month — every first impression, considered.</p></div>
-      <div class="corp rv d1"><div class="iconline"></div><h3>Office Celebrations</h3><p>Holiday decor, Diwali setup and milestone flowers, planned across the year.</p></div>
-      <div class="corp rv d2"><div class="iconline"></div><h3>Client Gifting</h3><p>Curated floral gifts and favour sets for clients and partners, delivered locally.</p></div>
+      <div class="corp rv d1"><div class="iconline"></div><h3>Celebrations &amp; Festivals</h3><p>Holiday décor, Diwali and Eid setups, milestone flowers — planned across the year.</p></div>
+      <div class="corp rv d2"><div class="iconline"></div><h3>Gifting &amp; Baskets</h3><p>Floral gifts and fruit baskets for clients and partners, delivered locally.</p></div>
     </div>
   </div>
 </section>
@@ -391,23 +396,24 @@ td.num,th.num{font-weight:500}
         <div class="sec-head rv" style="margin-bottom:48px">
           <p class="eyebrow">Enquiries</p>
           <h2>Begin a conversation.</h2>
-          <p>Daily flowers, a festival pre-order, a wedding, or a corporate subscription — we reply within one business day.</p>
+          <p>A Tuesday bouquet, a festival pre-order, a wedding in any tradition, a workshop seat — we reply within one business day.</p>
         </div>
         <form action="https://formspree.io/f/your-form-id" method="POST" class="rv d1">
           <div class="f"><label for="name">Name</label><input id="name" name="name" required placeholder="Your full name"></div>
           <div class="f"><label for="email">Email</label><input id="email" type="email" name="email" required placeholder="you@example.com"></div>
           <div class="f"><label for="interest">Interest</label>
             <select id="interest" name="interest">
-              <option>Daily / weekly puja flowers</option>
-              <option>Festival pre-order</option>
-              <option>Wedding or event decor</option>
-              <option>Home puja setup</option>
-              <option>Temple or community order</option>
+              <option>Everyday or weekly bouquets</option>
+              <option>Ritual &amp; puja order</option>
+              <option>Wedding or ceremony — any faith</option>
+              <option>Half-saree or home event</option>
+              <option>Eid · Nowruz · Kwanzaa order</option>
+              <option>Vessels, baskets &amp; gifting</option>
+              <option>Bouquet studio workshop seat</option>
               <option>Corporate subscription</option>
-              <option>Return gifts &amp; favours</option>
             </select>
           </div>
-          <div class="f"><label for="message">Details &amp; dates</label><textarea id="message" name="message" rows="3" placeholder="Event date, venue, approximate budget…"></textarea></div>
+          <div class="f"><label for="message">Details &amp; dates</label><textarea id="message" name="message" rows="3" placeholder="Date, venue, tradition, approximate budget…"></textarea></div>
           <button class="btn-ivory" type="submit">Send enquiry</button>
         </form>
       </div>
@@ -415,7 +421,7 @@ td.num,th.num{font-weight:500}
         <div class="ci"><div class="cl">Studio</div><div class="cv">Loudoun County, Virginia<small>Address announced Spring 2027</small></div></div>
         <div class="ci"><div class="cl">Email</div><div class="cv">hello@lotusandmarigold.com<small>Update to your real address</small></div></div>
         <div class="ci"><div class="cl">Telephone</div><div class="cv">(000) 000-0000<small>Update to your real number</small></div></div>
-        <div class="ci"><div class="cl">Hours</div><div class="cv">Tue — Sun · 10 – 7<small>Monday closed · restock day</small></div></div>
+        <div class="ci"><div class="cl">Hours</div><div class="cv">Tue — Sun · 10 – 7<small>Monday closed · restock &amp; quiet day</small></div></div>
       </aside>
     </div>
   </div>
@@ -428,9 +434,9 @@ td.num,th.num{font-weight:500}
     <span class="wordmark">Lotus &amp; Marigold</span>
     <nav>
       <a href="#collections">Collections</a>
-      <a href="#weddings">Weddings</a>
-      <a href="#festivals">Festivals</a>
-      <a href="#corporate">Corporate</a>
+      <a href="#occasions">Occasions</a>
+      <a href="#experience">The Studio</a>
+      <a href="#calendar">Calendar</a>
     </nav>
     <span class="fine">© 2026 · Loudoun County, VA</span>
   </div>

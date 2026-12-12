@@ -143,7 +143,7 @@ td.num,th.num{font-weight:500}
   <div class="tabs" id="tabs">
    <button class="tab active" data-view="base">Base</button>
    <button class="tab" data-view="drivers">Drivers</button>
-   <button class="tab" data-view="products">Products</button>
+   <button class="tab" data-view="products">Collections</button>
    <button class="tab" data-view="labor">Labor &amp; Fixed</button>
    <button class="tab" data-view="cashflow">Cash Flow</button>
    <button class="tab" data-view="funding">Funding</button>
@@ -184,18 +184,29 @@ function defaultState(){return{
    payrollBurden:.10,tempCost:2500,tempMonths:[1,4,11],partnerPay:0,
    cashReserve:10000},
  products:[
+  {name:"Signature & seasonal bouquets",price:85,qty:60,cogs:.35,start:1},
+  {name:"Date-night & gesture bouquets",price:65,qty:25,cogs:.35,start:1},
+  {name:"Bouquet subscriptions (home & office)",price:120,qty:20,cogs:.32,start:1},
   {name:"Puja flowers",price:25,qty:40,cogs:.40,start:1},
   {name:"Garlands (haar, mala)",price:45,qty:30,cogs:.35,start:1},
   {name:"Murtis (idols)",price:60,qty:15,cogs:.50,start:1},
   {name:"Festival kits",price:50,qty:10,cogs:.45,start:1},
   {name:"Puja samagri",price:20,qty:50,cogs:.50,start:1},
+  {name:"Specialty vases & vessels",price:90,qty:12,cogs:.45,start:1},
+  {name:"Fruit & gourmet baskets",price:110,qty:10,cogs:.40,start:1},
+  {name:"African-diaspora celebration florals",price:150,qty:8,cogs:.40,start:2},
+  {name:"Middle Eastern & Persian arrangements",price:175,qty:8,cogs:.40,start:2},
   {name:"Return gifts & favors",price:150,qty:6,cogs:.55,start:1},
   {name:"Rangoli & torans",price:35,qty:15,cogs:.45,start:1},
   {name:"Home puja decor",price:600,qty:2,cogs:.40,start:4},
+  {name:"Half-saree & coming-of-age packages",price:950,qty:2,cogs:.40,start:4},
+  {name:"Home gathering & table florals",price:140,qty:10,cogs:.38,start:4},
   {name:"Puja packages",price:350,qty:2,cogs:.45,start:4},
   {name:"Temple & community orders",price:800,qty:1,cogs:.40,start:4},
   {name:"Wedding mandap & stage decor",price:3500,qty:.5,cogs:.40,start:7},
-  {name:"Decor rentals",price:250,qty:3,cogs:.10,start:7}],
+  {name:"Weddings — nikah, church & civil",price:2800,qty:.5,cogs:.40,start:7},
+  {name:"Decor rentals",price:250,qty:3,cogs:.10,start:7},
+  {name:"Bouquet studio workshop seats",price:75,qty:12,cogs:.15,start:7}],
  startup:[
   {name:"Business setup (LLC, license, insurance, partnership agreement)",low:1500,high:3000,used:2300},
   {name:"Floral design course",low:1000,high:3000,used:2000},
@@ -361,7 +372,7 @@ const DRV=[["Capital & timeline",[["a.budget","Starting budget (3 partners)","$ 
 ["Corporate accounts",[["a.corpStart","Start (month #)","#"],["a.corpNew","New accounts / month","#"],["a.corpCap","Max accounts","#"],["a.corpFee","Monthly fee per account","$ weekly lobby flowers"]]],
 ["Events & weddings",[["a.eventStart","Start (month #)","#"],["a.eventCount0","Events/mo at start","#"],["a.eventAdd","Events added / month","#"],["a.eventCap","Max events / month","#"],["a.eventTicket","Average ticket","$"]]],
 ["Costs & fees",[["a.cogsRetail","Flower/materials — retail & corp","25–35% of price"],["a.waste","Waste allowance","on top of flower cost"],["a.cogsEvents","Flower/materials — events","decimal"],["a.cardFee","Card fees","decimal"],["a.deliveryCost","Delivery cost / retail order","$ blended w/ pickup"]],],
-["Puja products ramp",[["a.hinduRampMonths","Months to full volume","# linear ramp"],["a.payrollBurden","Payroll burden","taxes + workers' comp"],["a.tempCost","Temp help, peak months","$"],["a.partnerPay","Partner pay / month","$ — year 1: 0"]]]];
+["Collections ramp",[["a.hinduRampMonths","Months to full collections volume","# linear ramp"],["a.payrollBurden","Payroll burden","taxes + workers' comp"],["a.tempCost","Temp help, peak months","$"],["a.partnerPay","Partner pay / month","$ — year 1: 0"]]]];
 function renderDrivers(){
  let h=`<h2 class="vt">Drivers — assumptions</h2><p class="lede">Yellow cells feed every tab. Seasonal factors below use calendar months starting from your opening month.</p><div class="grid2">`;
  for(const[g,rows]of DRV){h+=`<div class="panel"><h3>${g}</h3>`;
@@ -371,7 +382,7 @@ function renderDrivers(){
   for(let i=0;i<12;i++){const[y0,m0]=S.a.firstMonth.split("-").map(Number);const cal=(m0-1+i)%12;
    x+=`<div style="display:flex;justify-content:space-between;padding:3px 0"><label>${MN[cal]}</label>${inp(key+"."+i,getPath(key)[i],"sm","number","0.05")}</div>`;}
   return x+`</div>`;};
- h+=seasBox("a.seasonal","Retail seasonal factors")+seasBox("a.hinduSeasonal","Puja-product festival factors");
+ h+=seasBox("a.seasonal","Retail seasonal factors")+seasBox("a.hinduSeasonal","Collections seasonality &amp; gifting peaks (all cultures)");
  h+=`<div class="panel"><h3>Temp-help months</h3><div style="display:flex;flex-wrap:wrap;gap:6px">
   ${MN.map((m,i)=>`<label style="display:flex;gap:4px;align-items:center;background:var(--cream);border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:.78rem;cursor:pointer"><input type="checkbox" data-temp="${i}" ${S.a.tempMonths.includes(i)?"checked":""}>${m}</label>`).join("")}</div>
   <p class="note">Peak months add ${fmt$(S.a.tempCost)} of temp labor.</p></div>`;
@@ -381,8 +392,8 @@ function renderDrivers(){
 function renderProducts(){
  const tot=S.products.reduce((s,p)=>s+p.price*p.qty,0);
  const bl=tot?S.products.reduce((s,p)=>s+p.price*p.qty*p.cogs,0)/tot:0;
- el("view-products").innerHTML=`<h2 class="vt">Products &amp; services — puja line</h2>
- <p class="lede">Bottom-up menu for the Hindu events &amp; products revenue line. Revenue ramps over <span class="dyn">${S.a.hinduRampMonths} months</span> × festival factors × scenario demand. COGS is per-line; the model uses the blended rate of active lines.</p>
+ el("view-products").innerHTML=`<h2 class="vt">Studio collections — every culture, every occasion</h2>
+ <p class="lede">Bottom-up menu for the Studio collections revenue line — South Asian ritual, Western bouquets, African-diaspora &amp; Middle Eastern celebrations, vessels, baskets, workshops. <span class="dyn">${S.a.hinduRampMonths} months</span> × festival factors × scenario demand. COGS is per-line; the model uses the blended rate of active lines.</p>
  <div class="panel"><div class="tscroll"><table><thead><tr><th>Product / service</th><th class="num">Sell price $</th><th class="num">Units / normal mo</th><th class="num">Product cost %</th><th class="num">Starts month #</th><th class="num">Monthly rev</th><th class="num">Monthly COGS</th><th></th></tr></thead><tbody>
  ${S.products.map((p,i)=>`<tr><td>${tinp("products."+i+".name",p.name,"wide")}</td><td class="num">${inp("products."+i+".price",p.price)}</td><td class="num">${inp("products."+i+".qty",p.qty,"sm")}</td><td class="num">${inp("products."+i+".cogs",p.cogs,"sm","number","0.01")}</td><td class="num">${inp("products."+i+".start",p.start,"sm","number","1")}</td><td class="num">${fmt$(p.price*p.qty)}</td><td class="num">${fmt$(p.price*p.qty*p.cogs)}</td><td><button class="delrow" data-del="products.${i}">✕</button></td></tr>`).join("")}
  </tbody><tfoot><tr><td><b>Total</b></td><td></td><td></td><td class="num"><b>${fmtP(bl)}</b></td><td></td><td class="num"><b>${fmt$(tot)}</b></td><td class="num"><b>${fmt$(tot*bl)}</b></td><td></td></tr></tfoot></table></div>
@@ -407,7 +418,7 @@ function renderLabor(){
 /* ---------- CASH FLOW ---------- */
 function renderCashFlow(){
  const R=current();
- const cols=[["Month",r=>r.label,0],["#",r=>r.m,1],["Seas",r=>r.seas.toFixed(2),1],["Orders",r=>fmtN(r.orders),1],["Retail rev",r=>fmt$(r.retailRev),1],["Corp",r=>r.corpCount,1],["Corp rev",r=>fmt$(r.corpRev),1],["Events",r=>r.evCount.toFixed(2),1],["Events rev",r=>fmt$(r.evRev),1],["Puja rev",r=>fmt$(r.hinduRev),1],["Money in",r=>fmt$(r.totalIn),1],["Flowers & mat.",r=>fmt$(r.flowerMat),1],["Puja COGS",r=>fmt$(r.hinduCost),1],["Fees & deliv.",r=>fmt$(r.fees),1],["Wages",r=>fmt$(r.wages),1],["Overhead",r=>fmt$(r.oh),1],["Money out",r=>fmt$(r.totalOut),1],["P/L",r=>fmt$(r.pl),1],["Bank",r=>fmt$(r.cash),1]];
+ const cols=[["Month",r=>r.label,0],["#",r=>r.m,1],["Seas",r=>r.seas.toFixed(2),1],["Orders",r=>fmtN(r.orders),1],["Retail rev",r=>fmt$(r.retailRev),1],["Corp",r=>r.corpCount,1],["Corp rev",r=>fmt$(r.corpRev),1],["Events",r=>r.evCount.toFixed(2),1],["Events rev",r=>fmt$(r.evRev),1],["Collections rev",r=>fmt$(r.hinduRev),1],["Money in",r=>fmt$(r.totalIn),1],["Flowers & mat.",r=>fmt$(r.flowerMat),1],["Collections COGS",r=>fmt$(r.hinduCost),1],["Fees & deliv.",r=>fmt$(r.fees),1],["Wages",r=>fmt$(r.wages),1],["Overhead",r=>fmt$(r.oh),1],["Money out",r=>fmt$(r.totalOut),1],["P/L",r=>fmt$(r.pl),1],["Bank",r=>fmt$(r.cash),1]];
  el("view-cashflow").innerHTML=`<h2 class="vt">Monthly cash flow — ${S.a.numMonths} months</h2>
  <p class="lede">Scenario: <b>${SCEN[S.scen].label}</b>. Opening cash ${fmt$(R.openingCash)} (budget ${fmt$(S.a.budget)} − startup ${fmt$(R.startupTotal)}). Trough <b>${fmt$(R.minRow.cash)}</b> in ${R.minRow.label}.</p>
  <div class="panel"><div class="tscroll"><table><thead><tr>${cols.map(c=>`<th${c[2]?' class="num"':""}>${c[0]}</th>`).join("")}</tr></thead>

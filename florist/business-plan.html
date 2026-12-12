@@ -149,7 +149,7 @@ td.num,th.num{font-weight:500}
       <button class="tab active" data-view="summary">Summary</button>
       <button class="tab" data-view="plan">Business Plan</button>
       <button class="tab" data-view="assumptions">Assumptions</button>
-      <button class="tab" data-view="products">Products &amp; Services</button>
+      <button class="tab" data-view="products">Collections &amp; Services</button>
       <button class="tab" data-view="startup">Startup Costs</button>
       <button class="tab" data-view="cashflow">Cash Flow (24 mo)</button>
     </div>
@@ -186,7 +186,7 @@ td.num,th.num{font-weight:500}
 <!-- ============ PRODUCTS ============ -->
 <section class="view" id="view-products">
   <h2 class="view-title">Products &amp; Services</h2>
-  <p class="view-lede">Hindu events &amp; products revenue line. Edit prices, volumes, COGS%, and the month each line starts. Add or delete rows.</p>
+  <p class="view-lede">Studio collections revenue line — South Asian ritual, Western bouquets, African-diaspora &amp; Middle Eastern celebrations, vessels, baskets, workshops. </p>
   <div class="panel">
     <div class="table-scroll">
       <table id="productsTable">
@@ -263,18 +263,29 @@ function defaultState(){ return {
     phone: 150, accounting: 200, marketing: 1200, repairs: 300
   },
   products: [
+    {name:"Signature & seasonal bouquets", desc:"Garden roses, ranunculus, eucalyptus — Western idiom, doorstep delivery", price:85, qty:60, cogs:0.35, start:1},
+    {name:"Date-night & gesture bouquets", desc:"Doorstep flowers for dates, anniversaries, just-because", price:65, qty:25, cogs:0.35, start:1},
+    {name:"Bouquet subscriptions (home & office)", desc:"Weekly fresh arrangements, pause anytime", price:120, qty:20, cogs:0.32, start:1},
     {name:"Puja flowers", desc:"Marigold, jasmine, roses, lotus, tulsi, loose flowers for daily and temple puja", price:25, qty:40, cogs:0.40, start:1},
     {name:"Garlands (haar, mala)", desc:"Deity garlands, wedding varmala, welcome and puja garlands", price:45, qty:30, cogs:0.35, start:1},
     {name:"Murtis (idols)", desc:"Ganesh, Lakshmi, Krishna, Shiva, Durga in brass, marble finish and resin", price:60, qty:15, cogs:0.50, start:1},
     {name:"Festival kits", desc:"Clay Ganesh murti kits, Diwali diya kits, Navratri and Varalakshmi kits", price:50, qty:10, cogs:0.45, start:1},
-    {name:"Puja items (samagri)", desc:"Incense, diyas, kumkum, haldi, camphor, kalash, puja thalis, bells", price:20, qty:50, cogs:0.50, start:1},
-    {name:"Return gifts and favors", desc:"Gift bags for pujas, weddings, baby showers, housewarmings", price:150, qty:6, cogs:0.55, start:1},
-    {name:"Rangoli and torans", desc:"Door torans, rangoli kits and stencils, hanging decor", price:35, qty:15, cogs:0.45, start:1},
+    {name:"Puja samagri", desc:"Incense, diyas, kumkum, haldi, camphor, kalash, puja thalis, bells", price:20, qty:50, cogs:0.50, start:1},
+    {name:"Specialty vases & vessels", desc:"Curated ceramics, hand-blown glass and brass", price:90, qty:12, cogs:0.45, start:1},
+    {name:"Fruit & gourmet baskets", desc:"Sculptural edible gifting — seasonal fruit, dried fruits, sweets", price:110, qty:10, cogs:0.40, start:1},
+    {name:"African-diaspora celebration florals", desc:"Kwanzaa, church & wedding florals, graduation crowns", price:150, qty:8, cogs:0.40, start:2},
+    {name:"Middle Eastern & Persian arrangements", desc:"Eid, Nowruz, majlis & henna tables", price:175, qty:8, cogs:0.40, start:2},
+    {name:"Return gifts & favors", desc:"Gift bags for pujas, weddings, baby showers, housewarmings", price:150, qty:6, cogs:0.55, start:1},
+    {name:"Rangoli & torans", desc:"Door torans, rangoli kits and stencils, hanging decor", price:35, qty:15, cogs:0.45, start:1},
     {name:"Home puja decor", desc:"Griha pravesh, Satyanarayan puja, seemantham, naming ceremony, Varalakshmi Vratam", price:600, qty:2, cogs:0.40, start:4},
+    {name:"Half-saree & coming-of-age packages", desc:"Half-saree function, graduation & milestone ceremony florals", price:950, qty:2, cogs:0.40, start:4},
+    {name:"Home gathering & table florals", desc:"Dinner parties, housewarmings, baby showers, weekly home tables", price:140, qty:10, cogs:0.38, start:4},
     {name:"Puja packages", desc:"Flowers, samagri and garlands in one box, plus a referral to a local priest", price:350, qty:2, cogs:0.45, start:4},
-    {name:"Temple and community orders", desc:"Festival bulk flowers and garlands for temples and community associations", price:800, qty:1, cogs:0.40, start:4},
-    {name:"Wedding mandap and stage decor", desc:"Mandap, sangeet, mehndi and haldi stages, entrance and aisle flowers", price:3500, qty:0.5, cogs:0.40, start:7},
-    {name:"Decor rentals", desc:"Brass lamps, urli bowls, backdrops, mandap pieces", price:250, qty:3, cogs:0.10, start:7}
+    {name:"Temple & community orders", desc:"Festival bulk flowers and garlands for temples and community associations", price:800, qty:1, cogs:0.40, start:4},
+    {name:"Wedding mandap & stage decor", desc:"Mandap, sangeet, mehndi and haldi stages, entrance and aisle flowers", price:3500, qty:0.5, cogs:0.40, start:7},
+    {name:"Weddings — nikah, church & civil", desc:"Cross-faith wedding florals beyond the mandap", price:2800, qty:0.5, cogs:0.40, start:7},
+    {name:"Decor rentals", desc:"Brass lamps, urli bowls, backdrops, mandap pieces", price:250, qty:3, cogs:0.10, start:7},
+    {name:"Bouquet studio workshop seats", desc:"Monthly workshop evenings — stems, technique, tea", price:75, qty:12, cogs:0.15, start:7}
   ],
   startup: [
     {name:"Business setup (LLC, license, insurance, partnership agreement)", low:1500, high:3000, used:2300, basis:"Plan estimate"},
@@ -398,7 +409,7 @@ function renderPlan(R){
   const d = S.a;
   el("narrative").innerHTML = `
   <h3>1. Executive Summary</h3>
-  <p>Lotus &amp; Marigold is a specialty floral studio serving the large and growing South Asian community of Loudoun County, Virginia. We combine a retail flower shop (fresh puja flowers, hand-strung garlands, murtis, festival kits, samagri) with full-service event decor (wedding mandaps, home puja setups, temple bulk orders) and corporate floral subscriptions.</p>
+  <p>Lotus &amp; Marigold is a multi-cultural floral studio and experience brand for Loudoun County, Virginia. One roof holds the bouquet atelier (Western idiom), South Asian ritual lines (puja flowers, garlands, murtis, festival kits), African-diaspora and Middle Eastern &amp; Persian celebration florals, specialty vessels and fruit baskets, half-saree and home-event packages, cross-faith wedding decor and corporate subscriptions — plus a working bouquet studio.</p>
   <p><b>The opportunity:</b> families currently piece together puja and wedding floral needs from Indian grocery stores (limited selection, inconsistent freshness), general florists (no ritual knowledge), or imports ordered blind online. No dedicated studio in the area offers ritual-accurate, daily-fresh flowers plus full-service decor under one roof.</p>
   <p><b>Key numbers (live from your assumptions):</b> startup investment <span class="dyn">${fmt$(R.startupTotal)}</span>; partner capital <span class="dyn">${fmt$(d.budget)}</span>; cash low point <span class="dyn">${fmt$(R.minRow.cash)}</span> in <span class="dyn">${R.minRow.label}</span>; first profitable month <span class="dyn">${R.firstPositive?R.firstPositive.label:"—"}</span>; year-1 P&amp;L <span class="dyn">${fmt$(R.y1)}</span>; year-2 P&amp;L <span class="dyn">${fmt$(R.y2)}</span>.</p>
   ${R.fundingNeed>0.5 ? `<p><b>Bridge funding required: <span class="dyn">${fmt$(R.fundingNeed)}</span></b> — options ranked in Section 8.</p>` : `<p><b>The plan is fully funded</b> at the current capital level.</p>`}
@@ -408,7 +419,7 @@ function renderPlan(R){
     <li><b>Legal form:</b> LLC (three equal partners), formed before opening</li>
     <li><b>Opening:</b> <span class="dyn">${monthLabel(1)}</span>, small retail storefront in Loudoun County, VA with walk-in cooler, murti gallery, and design studio</li>
     <li><b>Hours:</b> Tue–Sun 10am–7pm — partners plus one shop assistant cover 55–70 hrs/week</li>
-    <li><b>Mission:</b> fresh flowers and ritual-accurate decor for every puja, wedding, and celebration</li>
+    <li><b>Mission:</b> serene, ritual-fluent flowers and decor for every culture's ceremonies — and for ordinary Tuesdays</li>
   </ul>
 
   <h3>3. Market Analysis</h3>
@@ -418,15 +429,15 @@ function renderPlan(R){
     <li><b>Weddings &amp; events</b> — mandap, sangeet, mehndi, haldi decor at <span class="dyn">${fmt$(d.eventTicket)}</span> average ticket, from month <span class="dyn">${d.eventStart}</span>, capped at <span class="dyn">${d.eventCap}/month</span>. Peak months: Feb &amp; May.</li>
     <li><b>Temples &amp; community associations</b> — festival bulk orders on a predictable annual calendar (Diwali, Navratri, Ganesh Chaturthi, Pongal, Karthigai).</li>
     <li><b>Corporate accounts</b> — weekly lobby florals at <span class="dyn">${fmt$(d.corpFee)}/month</span>, from month <span class="dyn">${d.corpStart}</span>, capped at <span class="dyn">${d.corpCap}</span> accounts (<span class="dyn">${fmt$(d.corpCap*d.corpFee)}/mo</span> at cap).</li>
-    <li><b>General retail</b> — Valentine's Day (biggest single month), Mother's Day, sympathy, everyday arrangements.</li>
+    <li><b>Everyday &amp; gifting retail</b> — Valentine's Day (biggest single month), Mother's Day, date-night bouquets, sympathy, fruit &amp; gourmet baskets, everyday atelier walk-ins.</li>
   </ul>
-  <p><b>Competition &amp; moat:</b> grocery stores (no custom work), mainstream florists (no ritual knowledge), online importers (quality risk). Our moat: ritual knowledge + daily freshness + one-stop shop + community relationships.</p>
+  <p><b>Competition &amp; moat:</b> grocery stores (no custom work), mainstream florists (no ritual knowledge across four cultures), online importers (quality risk). Our moat: multi-cultural ritual fluency + daily freshness + one-stop studio (flowers, vessels, baskets, decor, rentals, workshops) + community relationships.</p>
 
   <h3>4. Products &amp; Services</h3>
-  <p>Normal-month revenue at full ramp: <span class="dyn">${fmt$(R.fullProductRev)}</span> across <span class="dyn">${S.products.length}</span> lines at a blended product cost of <span class="dyn">${fmtPct(R.hCogs)}</span>. Full detail and editing on the <b>Products &amp; Services</b> tab. Margin strategy: decor rentals (~90% gross margin) and corporate subscriptions carry the mix upward; retail flowers drive foot traffic.</p>
+  <p>Normal-month revenue at full ramp: <span class="dyn">${fmt$(R.fullProductRev)}</span> across <span class="dyn">${S.products.length}</span> lines at a blended product cost of <span class="dyn">${fmtPct(R.hCogs)}</span>. Full detail and editing on the <b>Collections &amp; Services</b> tab. The catalog spans South Asian ritual, Western bouquet culture, African-diaspora and Middle Eastern celebrations, vessels, baskets and studio workshops. Margin strategy: workshop seats and decor rentals (85–90% gross) plus subscriptions carry the mix; everyday bouquets drive foot traffic.</p>
 
   <h3>5. Revenue Model &amp; Seasonality</h3>
-  <p>Retail seasonality peaks in <span class="dyn">Feb (1.9×)</span> and <span class="dyn">May (1.7×)</span>; troughs in Jan (0.7×) and summer (0.75×). The Hindu festival calendar (Diwali 2.0×, Navratri season 1.8× in Sep) fills the summer trough. All factors are editable on the Assumptions tab.</p>
+  <p>Retail seasonality peaks in <span class="dyn">Feb (1.9×)</span> and <span class="dyn">May (1.7×)</span>; troughs in Jan (0.7×) and summer (0.75×). The festival &amp; gifting calendar across cultures — Diwali, Eid, Nowruz, Kwanzaa–Christmas, Navratri, Valentine's — fills the troughs. All factors are editable on the Assumptions tab.</p>
 
   <h3>6. Operations Plan</h3>
   <ul>
@@ -511,8 +522,8 @@ const ASSUMP_GROUPS = [
     ["cardFee","Card payment fees","decimal","Plan"],
     ["deliveryCost","Delivery cost per retail order","$","Fuel + time, blended with pickup"]
   ]],
-  ["Puja products ramp", [
-    ["hinduRampMonths","Months to reach full puja-product volume","#","Revenue ramps linearly to the Products-tab total"]
+  ["Collections ramp", [
+    ["hinduRampMonths","Months to full collections volume","#","Revenue ramps linearly to the Products-tab total"]
   ]],
   ["Staff", [
     ["designerHrs","Lead designer — hours/week","#","Day 1: no partner has floral experience"],
@@ -551,7 +562,7 @@ function renderAssumptions(){
   // seasonality editors
   html += `<div class="assump-group"><h3>Retail seasonal factors (opening month first)</h3>` +
     seasonInputs("seasonal") + `</div>`;
-  html += `<div class="assump-group"><h3>Puja-product festival factors (opening month first)</h3>` +
+  html += `<div class="assump-group"><h3>Collections seasonality &amp; gifting peaks (all cultures)</h3>` +
     seasonInputs("hinduSeasonal") + `</div>`;
   // temp months
   html += `<div class="assump-group"><h3>Temp-help months (peak months)</h3><div class="chk">` +
@@ -640,9 +651,9 @@ function renderCashFlow(R){
     ["Retail orders", r=>fmtN(r.orders)], ["Retail revenue", r=>fmt$(r.retailRev)],
     ["Corp accts", r=>r.corpCount], ["Corp revenue", r=>fmt$(r.corpRev)],
     ["Events", r=>r.evCount.toFixed(2)], ["Events revenue", r=>fmt$(r.evRev)],
-    ["Puja products revenue", r=>fmt$(r.hinduRev)],
+    ["Collections revenue", r=>fmt$(r.hinduRev)],
     ["Money in", r=>fmt$(r.totalIn)],
-    ["Flowers & materials", r=>fmt$(r.flowerMaterials)], ["Puja products cost", r=>fmt$(r.hinduCost)],
+    ["Flowers & materials", r=>fmt$(r.flowerMaterials)], ["Collections cost", r=>fmt$(r.hinduCost)],
     ["Fees & delivery", r=>fmt$(r.fees)], ["Staff wages", r=>fmt$(r.wages)], ["Rent & overhead", r=>fmt$(r.overhead)],
     ["Money out", r=>fmt$(r.totalOut)],
     ["Profit / loss", r=>fmt$(r.pl)], ["Money in the bank", r=>fmt$(r.cash)]
