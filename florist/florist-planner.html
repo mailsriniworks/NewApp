@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600&display=swap"
     rel="stylesheet">
   <style>
     :root {
@@ -747,6 +747,363 @@
     th.num {
       font-weight: 500
     }
+
+    /* ----- Lotus & Marigold planner: refined working desk UI ----- */
+    :root {
+      --ivory: #f3ebe1;
+      --paper: #fffaf4;
+      --plum: #301e2e;
+      --wine: #5a253b;
+      --mauve: #9e7e82;
+      --taupe: #8a7662;
+      --green: #354638;
+      --ink: #2f2929
+    }
+
+    body {
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: "DM Sans", "Outfit", system-ui, sans-serif
+    }
+
+    h1,
+    h2,
+    h3,
+    h2.vt {
+      color: var(--plum);
+      font-family: "Cormorant Garamond", Georgia, serif
+    }
+
+    header {
+      background: rgba(243, 235, 225, .96);
+      border-bottom: 1px solid rgba(48, 30, 46, .12)
+    }
+
+    .head-row {
+      min-height: 78px
+    }
+
+    .brand {
+      color: var(--plum);
+      font-size: 1.7rem
+    }
+
+    .brand small {
+      display: block;
+      color: var(--mauve);
+      font-family: "DM Sans", sans-serif;
+      font-size: .68rem;
+      letter-spacing: .08em
+    }
+
+    .toolbar {
+      gap: 7px
+    }
+
+    .btn {
+      min-height: 36px;
+      border-radius: 2px;
+      background: var(--plum);
+      font-size: .68rem;
+      letter-spacing: .08em;
+      text-transform: uppercase
+    }
+
+    .btn.ghost {
+      border: 1px solid rgba(48, 30, 46, .16);
+      background: rgba(255, 250, 244, .72);
+      color: var(--plum)
+    }
+
+    .btn.ghost.on,
+    .btn.ghost:hover {
+      border-color: var(--plum);
+      background: var(--plum);
+      color: var(--paper)
+    }
+
+    .tabs {
+      gap: 26px;
+      padding: 0 0 14px
+    }
+
+    .tab {
+      position: relative;
+      border-radius: 0;
+      padding: 9px 0;
+      color: #756c64;
+      font-size: .76rem;
+      font-weight: 500
+    }
+
+    .tab.active {
+      background: transparent;
+      color: var(--plum)
+    }
+
+    .tab.active::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 1px;
+      left: 0;
+      height: 2px;
+      background: var(--wine)
+    }
+
+    main.wrap {
+      max-width: 1320px;
+      padding: 34px 22px 100px
+    }
+
+    h2.vt {
+      margin-bottom: 8px;
+      font-size: 3rem;
+      letter-spacing: -.025em
+    }
+
+    .lede {
+      max-width: 760px;
+      color: #777066;
+      font-size: .9rem
+    }
+
+    .panel,
+    .kpi,
+    .assump-group,
+    .loc {
+      border: 1px solid rgba(48, 30, 46, .12);
+      border-radius: 3px;
+      background: rgba(255, 250, 244, .82);
+      box-shadow: none
+    }
+
+    .panel {
+      margin-bottom: 16px;
+      padding: 26px
+    }
+
+    .panel h3 {
+      font-size: 1.55rem
+    }
+
+    .kpis {
+      grid-template-columns: repeat(4, minmax(150px, 1fr));
+      gap: 10px
+    }
+
+    .kpi {
+      min-height: 118px;
+      border-radius: 3px;
+      padding: 19px
+    }
+
+    .kpi .l {
+      color: var(--mauve)
+    }
+
+    .kpi .v {
+      color: var(--plum);
+      font-size: 2rem
+    }
+
+    table {
+      font-size: .82rem
+    }
+
+    th {
+      border-bottom: 1px solid rgba(48, 30, 46, .16);
+      color: var(--mauve);
+      font-size: .62rem
+    }
+
+    td {
+      border-bottom: 1px solid rgba(48, 30, 46, .08)
+    }
+
+    input.cell,
+    select.cell {
+      border: 0;
+      border-bottom: 1px solid rgba(48, 30, 46, .22);
+      border-radius: 0;
+      background: transparent;
+      color: var(--plum)
+    }
+
+    input.cell:focus,
+    select.cell:focus {
+      outline: 0;
+      border-bottom-color: var(--wine)
+    }
+
+    .concept-hero {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      min-height: 430px;
+      margin-bottom: 24px;
+      overflow: hidden;
+      background: var(--paper);
+      border: 1px solid rgba(48, 30, 46, .12)
+    }
+
+    .concept-copy {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 52px
+    }
+
+    .concept-copy .concept-kicker {
+      color: var(--mauve);
+      font-size: .68rem;
+      letter-spacing: .16em;
+      text-transform: uppercase
+    }
+
+    .concept-copy h2 {
+      max-width: 570px;
+      margin: 14px 0 20px;
+      font-size: 4.6rem;
+      line-height: .82;
+      letter-spacing: -.04em
+    }
+
+    .concept-copy h2 em {
+      color: var(--wine);
+      font-weight: 400
+    }
+
+    .concept-copy p {
+      max-width: 520px;
+      color: #756c64
+    }
+
+    .concept-hero > img {
+      width: 100%;
+      height: 100%;
+      min-height: 430px;
+      object-fit: cover;
+      object-position: center 62%
+    }
+
+    .idea-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px
+    }
+
+    .idea-card {
+      display: grid;
+      grid-template-columns: 210px 1fr;
+      min-height: 220px;
+      border: 1px solid rgba(48, 30, 46, .12);
+      background: rgba(255, 250, 244, .82)
+    }
+
+    .idea-card.featured {
+      grid-column: 1 / -1;
+      grid-template-columns: 1fr 1fr
+    }
+
+    .idea-card img {
+      height: 220px;
+      object-fit: cover
+    }
+
+    .idea-card.featured img {
+      height: 300px
+    }
+
+    .idea-copy {
+      padding: 24px
+    }
+
+    .idea-copy .number {
+      color: var(--mauve);
+      font-size: .62rem;
+      letter-spacing: .14em
+    }
+
+    .idea-copy h3 {
+      margin: 10px 0 8px;
+      font-size: 1.8rem
+    }
+
+    .idea-copy p {
+      margin: 0;
+      color: #756c64;
+      font-size: .82rem
+    }
+
+    .idea-copy .phase {
+      display: inline-block;
+      margin-top: 14px;
+      color: var(--wine);
+      font-size: .62rem;
+      letter-spacing: .12em;
+      text-transform: uppercase
+    }
+
+    .recommendation {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-top: 14px;
+      border: 1px solid rgba(48, 30, 46, .12);
+      background: var(--plum);
+      color: var(--paper)
+    }
+
+    .recommendation img {
+      height: 360px;
+      object-fit: cover
+    }
+
+    .recommendation-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 44px
+    }
+
+    .recommendation-copy h3 {
+      margin: 10px 0 18px;
+      color: var(--paper);
+      font-size: 3.2rem;
+      line-height: .9
+    }
+
+    .recommendation-copy p {
+      color: rgba(255, 250, 244, .72)
+    }
+
+    @media (max-width: 980px) {
+      .kpis { grid-template-columns: repeat(2, 1fr) }
+      .concept-hero { grid-template-columns: 1fr }
+      .concept-hero > img { height: 330px; min-height: 330px }
+      .idea-card { grid-template-columns: 180px 1fr }
+    }
+
+    @media (max-width: 680px) {
+      .head-row { align-items: flex-start; padding: 16px 0 }
+      .brand { font-size: 1.35rem }
+      .toolbar { width: 100%; overflow-x: auto; flex-wrap: nowrap }
+      .tabs { gap: 20px }
+      main.wrap { padding-inline: 14px }
+      h2.vt { font-size: 2.35rem }
+      .kpis { grid-template-columns: 1fr }
+      .concept-copy { padding: 34px 24px }
+      .concept-copy h2 { font-size: 3.4rem }
+      .idea-grid { grid-template-columns: 1fr }
+      .idea-card,
+      .idea-card.featured { grid-column: auto; grid-template-columns: 1fr }
+      .idea-card img,
+      .idea-card.featured img { height: 260px }
+      .recommendation { grid-template-columns: 1fr }
+      .recommendation img { height: 280px }
+      .recommendation-copy { padding: 34px 24px }
+      .recommendation-copy h3 { font-size: 2.6rem }
+    }
   </style>
 </head>
 
@@ -765,7 +1122,8 @@
         </div>
       </div>
       <div class="tabs" id="tabs">
-        <button class="tab active" data-view="base">Base</button>
+        <button class="tab active" data-view="concept">Business Ideas</button>
+        <button class="tab" data-view="base">Base</button>
         <button class="tab" data-view="drivers">Drivers</button>
         <button class="tab" data-view="products">Collections</button>
         <button class="tab" data-view="labor">Labor &amp; Fixed</button>
@@ -779,7 +1137,8 @@
     </div>
   </header>
   <main class="wrap">
-    <section class="view active" id="view-base"></section>
+    <section class="view active" id="view-concept"></section>
+    <section class="view" id="view-base"></section>
     <section class="view" id="view-drivers"></section>
     <section class="view" id="view-products"></section>
     <section class="view" id="view-labor"></section>
@@ -1394,7 +1753,45 @@
     }
     /* ---------- wiring ---------- */
     const el = id => document.getElementById(id);
-    function renderAll() {renderBase(); renderDrivers(); renderProducts(); renderLabor(); renderCashFlow(); renderFunding(); renderProjection(); renderSensitivity(); renderRisk(); renderLocations();}
+    function renderConcept() {
+      const ideas = [
+        ["01", "Temple Varamala Subscription", "Confirmed temple pickup and delivery, limited schedules, and recurring devotional garland offerings.", "assets/bundle/temple-varmala-subscription.jpg", "Validate first"],
+        ["02", "Weekly Puja Flowers", "Simple, dependable flower packages for households observing weekly rituals at home.", "assets/bundle/weekly-puja-flowers.jpg", "Paid pilot"],
+        ["03", "Express Bouquet Pickup", "A focused same-day bouquet menu with prepaid ordering and a dedicated pickup handoff.", "assets/bundle/express-bouquet-pickup.jpg", "Launch first"],
+        ["04", "AI Bouquet Design Studio", "A guided configurator for florist-approved bouquets, later supported by visual previews.", "assets/bundle/ai-bouquet-design.jpg", "Later addition"],
+        ["05", "Yoga &amp; Meditation Membership", "A calm wellness partnership or workshop offer, not a first-build commitment.", "assets/bundle/wellness-yoga-meditation.jpg", "Partnership pilot"]
+      ];
+      el("view-concept").innerHTML = `
+        <div class="concept-hero">
+          <div class="concept-copy">
+            <span class="concept-kicker">Five business ideas · 2026</span>
+            <h2>One clear core.<br><em>Room to grow.</em></h2>
+            <p>A premium floral and cultural lifestyle boutique, launched with a focused set of reliable offerings rather than five businesses at once.</p>
+          </div>
+          <img src="assets/redesign/bouquet.jpg" alt="A hand-tied pink and cream bouquet, photographed in soft natural light">
+        </div>
+        <div class="idea-grid">
+          ${ideas.map((x, i) => `
+            <article class="idea-card ${i === 0 ? "featured" : ""}">
+              <img src="${x[3]}" alt="${x[1]} concept">
+              <div class="idea-copy">
+                <span class="number">${x[0]} / 05</span>
+                <h3>${x[1]}</h3>
+                <p>${x[2]}</p>
+                <span class="phase">${x[4]}</span>
+              </div>
+            </article>`).join("")}
+        </div>
+        <div class="recommendation">
+          <img src="assets/bundle/recommended-floral-boutique.jpg" alt="Recommended premium floral boutique concept">
+          <div class="recommendation-copy">
+            <span class="concept-kicker">Recommended starting model</span>
+            <h3>Flagship Floral &amp; Cultural Boutique</h3>
+            <p>Begin with everyday and premium bouquets, weekly puja flowers, an authorized temple varmala pilot, and express pickup. Test customers, suppliers, fulfillment, and margins before opening the next chapter.</p>
+          </div>
+        </div>`;
+    }
+    function renderAll() {renderConcept(); renderBase(); renderDrivers(); renderProducts(); renderLabor(); renderCashFlow(); renderFunding(); renderProjection(); renderSensitivity(); renderRisk(); renderLocations();}
     function refresh() {renderAll();}
     el("tabs").addEventListener("click", e => {
       const t = e.target.closest(".tab"); if (!t) return;

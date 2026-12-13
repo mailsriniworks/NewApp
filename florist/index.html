@@ -1,525 +1,435 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lotus &amp; Marigold — A Floral Studio · Loudoun County, VA</title>
-<meta name="description" content="Lotus & Marigold is a floral studio and sanctuary in Loudoun County, Virginia — bouquets and ceremony flowers for South Asian, Western, African-diaspora and Middle Eastern cultures, specialty vessels and fruit baskets, home events, and a working bouquet studio.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --canvas:#f3e3dc;
-  --canvas-deep:#ecd6cd;
-  --cream:#fbf6f1;
-  --plum:#4b2135;
-  --plum-ink:#3a1a2a;
-  --wine:#7a1230;
-  --magenta:#b0164f;
-  --sage:#7d8a6e;
-  --sage-deep:#5c6a4e;
-  --muted:#8a7079;
-  --faint:#b39aa2;
-  --line:rgba(75,33,53,.16);
-  --kraft:#c9a97e;
-  --serif:'Cormorant Garamond',Georgia,serif;
-  --sans:'Inter',system-ui,sans-serif;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:var(--sans);background:#9aa78b;color:var(--plum-ink);line-height:1.6;font-weight:300;font-size:15.5px;-webkit-font-smoothing:antialiased;padding:26px}
-::selection{background:var(--plum);color:var(--cream)}
-img,svg{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-.caps{font-size:10px;font-weight:500;letter-spacing:.3em;text-transform:uppercase}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lotus &amp; Marigold | Luxury Floral Design &amp; Wedding Flowers in Loudoun County, Virginia</title>
+  <meta name="description" content="Thoughtfully designed floral arrangements, wedding flowers, cultural celebrations, custom bouquets, and botanical experiences in Loudoun County, Virginia.">
+  <meta property="og:title" content="Lotus &amp; Marigold | Floral Atelier">
+  <meta property="og:description" content="One of a kind, just for you.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/reference/florist-hero.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=DM+Sans:wght@300;400;500&amp;family=Outfit:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ivory: #f3ebe1;
+      --paper: #fffaf4;
+      --plum: #301e2e;
+      --wine: #5a253b;
+      --mauve: #9e7e82;
+      --taupe: #8a7662;
+      --green: #354638;
+      --ink: #2f2929;
+      --line: rgba(48,30,46,.16);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Outfit", "DM Sans", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--ivory); color: var(--ink); font: 300 16px/1.7 var(--sans); -webkit-font-smoothing: antialiased; }
+    body.menu-open { overflow: hidden; }
+    img { display: block; width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; }
+    .container { width: min(1240px, calc(100% - 80px)); margin-inline: auto; }
+    .eyebrow { display: flex; align-items: center; gap: 18px; margin: 0 0 22px; color: var(--mauve); font-size: 11px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 54px; height: 1px; background: var(--mauve); }
 
-/* ============ THE CANVAS ============ */
-.canvas{position:relative;max-width:1480px;margin:0 auto;background:var(--canvas);border-radius:26px;overflow:hidden;box-shadow:0 40px 90px rgba(40,25,20,.35)}
-.wrap{max-width:1280px;margin:0 auto;padding:0 44px;position:relative;z-index:2}
+    header { position: absolute; z-index: 20; top: 0; left: 0; width: 100%; height: 112px; }
+    .nav { height: 112px; display: grid; grid-template-columns: 230px 1fr 230px; align-items: center; border-bottom: 1px solid transparent; }
+    .brand { justify-self: start; color: var(--plum); }
+    .brand strong { display: block; font: italic 500 43px/.72 var(--serif); letter-spacing: -.02em; }
+    .brand small { display: block; margin-top: 11px; color: var(--mauve); font-size: 9px; letter-spacing: .28em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; justify-content: center; gap: 42px; color: var(--plum); }
+    .nav-links a { position: relative; font-size: 13px; }
+    .nav-links a.active::after { content: ""; position: absolute; bottom: -11px; left: 50%; width: 5px; height: 5px; border-radius: 50%; background: var(--plum); transform: translateX(-50%); }
+    .nav-action { justify-self: end; color: var(--plum); font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+    .nav-action span { display: inline-block; margin-left: 7px; transition: transform .3s; }
+    .nav-action:hover span { transform: translateX(5px); }
+    .menu-toggle { display: none; }
 
-/* dappled light + grain over everything */
-.light{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:multiply;opacity:.5;
- background:
-  radial-gradient(38% 30% at 12% 6%, rgba(122,63,52,.16), transparent 70%),
-  radial-gradient(30% 40% at 88% 12%, rgba(122,63,52,.12), transparent 70%),
-  radial-gradient(45% 34% at 70% 78%, rgba(122,63,52,.10), transparent 70%),
-  radial-gradient(26% 22% at 30% 55%, rgba(122,63,52,.08), transparent 70%);}
+    .hero { min-height: 760px; height: 100svh; max-height: 920px; display: grid; grid-template-columns: 43% 57%; background: var(--ivory); }
+    .hero-copy { display: flex; align-items: center; padding: 112px 52px 42px max(48px, calc((100vw - 1240px)/2)); }
+    .hero-copy-inner { max-width: 590px; }
+    .hero h1 { margin: 0; color: var(--plum); font: 500 clamp(72px,7.2vw,118px)/.79 var(--serif); letter-spacing: -.055em; }
+    .hero h1 em { display: block; margin-top: 18px; color: var(--wine); font-weight: 400; }
+    .hero-sub { max-width: 480px; margin: 44px 0 34px; color: #70645d; font-size: 17px; }
+    .hero-actions { display: flex; align-items: center; gap: 34px; }
+    .button { display: inline-flex; min-height: 54px; align-items: center; justify-content: center; border: 1px solid var(--plum); border-radius: 999px; padding: 0 30px; background: var(--plum); color: var(--paper); font-size: 11px; font-weight: 500; letter-spacing: .15em; text-transform: uppercase; transition: background .35s, transform .35s; }
+    .button:hover { background: var(--wine); transform: translateY(-2px); }
+    .text-link { border-bottom: 1px solid var(--plum); padding: 7px 0 5px; color: var(--plum); font-size: 13px; }
+    .hero-note { display: flex; gap: 10px; margin-top: 62px; color: #81746b; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
+    .hero-note i { color: var(--mauve); font-style: normal; }
 
-/* reveal */
-.rv{opacity:0;transform:translateY(30px);transition:opacity 1.1s cubic-bezier(.2,.6,.2,1),transform 1.1s cubic-bezier(.2,.6,.2,1)}
-.rv.in{opacity:1;transform:none}
-.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}.rv.d4{transition-delay:.4s}
+    .hero-media { position: relative; margin-top: 112px; margin-right: 44px; margin-bottom: 44px; overflow: hidden; background: #ddd2c4; }
+    .hero-media img { height: 100%; object-fit: cover; object-position: center 58%; filter: saturate(.82) contrast(.96); }
+    .hero-quote { position: absolute; top: 48px; left: 0; width: 370px; padding: 18px 28px 20px 54px; background: rgba(48,30,46,.74); color: var(--paper); backdrop-filter: blur(8px); }
+    .hero-quote p { margin: 0 0 12px; font: italic 400 20px/1.35 var(--serif); }
+    .hero-quote strong { display: block; font-size: 9px; letter-spacing: .15em; text-transform: uppercase; }
+    .hero-quote small { display: block; margin-top: 3px; color: rgba(255,255,255,.58); font-size: 8px; letter-spacing: .08em; text-transform: uppercase; }
+    .featured { position: absolute; right: 28px; bottom: 32px; width: 330px; min-height: 145px; display: grid; grid-template-columns: 118px 1fr; background: var(--paper); color: var(--plum); box-shadow: 0 18px 50px rgba(48,30,46,.12); }
+    .featured img { height: 145px; object-fit: cover; }
+    .featured-copy { padding: 20px 18px 14px; }
+    .featured-copy span { color: var(--mauve); font-size: 8px; letter-spacing: .16em; text-transform: uppercase; }
+    .featured-copy h2 { margin: 9px 0 3px; font: 500 24px/1 var(--serif); }
+    .featured-copy p { margin: 0 0 8px; color: #82756d; font-size: 12px; }
+    .featured-copy strong { color: var(--wine); font: 500 21px/1 var(--serif); }
 
-/* ============ HEADER ============ */
-header{position:relative;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:34px 44px 10px}
-.wordmark{font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.42em;text-transform:uppercase;color:var(--plum)}
-nav{display:flex;gap:40px;align-items:center}
-nav a{font-size:10px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--plum);opacity:.75;transition:opacity .3s}
-nav a:hover{opacity:1}
-.nav-cta{border:1px solid var(--plum);border-radius:999px;padding:11px 26px;opacity:1!important;transition:background .3s,color .3s}
-.nav-cta:hover{background:var(--plum);color:var(--cream)}
-.burger{display:none;background:none;border:none;cursor:pointer;padding:8px}
-.burger span{display:block;width:22px;height:1.5px;background:var(--plum);margin:5px 0}
+    .collection { padding: 150px 0 130px; background: var(--paper); }
+    .collection-head { display: grid; grid-template-columns: 1fr 1fr; align-items: end; margin-bottom: 68px; }
+    .collection-head h2 { max-width: 700px; margin: 0; color: var(--plum); font: 500 82px/.86 var(--serif); letter-spacing: -.04em; }
+    .collection-head h2 em { color: var(--wine); font-weight: 400; }
+    .collection-head p { max-width: 420px; justify-self: end; margin: 0 0 6px; color: #756c64; }
+    .collection-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 24px; }
+    .collection-main { position: relative; min-height: 610px; overflow: hidden; }
+    .collection-main img { height: 610px; object-fit: cover; object-position: center; }
+    .image-caption { position: absolute; right: 0; bottom: 0; width: 360px; padding: 24px 28px; background: rgba(255,250,244,.94); }
+    .image-caption span { color: var(--mauve); font-size: 9px; letter-spacing: .16em; text-transform: uppercase; }
+    .image-caption h3 { margin: 6px 0 2px; color: var(--plum); font: 500 31px/1 var(--serif); }
+    .collection-side { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 24px; }
+    .mini-card { position: relative; min-height: 293px; overflow: hidden; }
+    .mini-card img { height: 293px; object-fit: cover; filter: saturate(.82); }
+    .mini-card h3 { position: absolute; right: 16px; bottom: 16px; left: 16px; margin: 0; padding: 14px 16px; background: rgba(255,250,244,.92); color: var(--plum); font: 500 21px/1 var(--serif); }
+    .mini-card h3 small { display: block; margin-top: 5px; color: #877a70; font: 300 10px/1.2 var(--sans); }
 
-/* ============ HERO ============ */
-.hero{position:relative;padding:56px 0 70px}
-.hero-grid{display:grid;grid-template-columns:.82fr 1.18fr .95fr;gap:52px;align-items:center;position:relative;z-index:2}
-.lily{aspect-ratio:.78;border-radius:999px 999px 18px 18px;overflow:hidden;box-shadow:22px 30px 54px rgba(90,40,50,.26)}
-.lily img{width:100%;height:100%;object-fit:cover}
-.hero-copy{position:relative;z-index:3}
-.hero-copy h1{font-family:var(--serif);font-weight:500;font-size:clamp(46px,5.4vw,88px);line-height:1;letter-spacing:-.02em;color:var(--plum);margin:22px 0 24px}
-.hero-copy h1 em{font-style:italic;font-weight:400}
-.hero-sub{font-size:15.5px;font-weight:300;color:var(--muted);max-width:440px;line-height:1.7}
-.hero-cta{display:flex;align-items:center;gap:20px;margin-top:40px}
-.arrow-btn{width:56px;height:56px;border-radius:50%;background:var(--plum);display:flex;align-items:center;justify-content:center;transition:transform .3s,background .3s;flex-shrink:0}
-.arrow-btn:hover{transform:translateX(5px);background:var(--wine)}
-.hero-cta .caps{color:var(--plum)}
-/* order panel — in flow */
-.order-panel{background:rgba(251,246,241,.92);border:1px solid var(--line);border-radius:14px;padding:28px 24px;box-shadow:0 24px 60px rgba(90,40,50,.14)}
-.order-panel h3{font-family:var(--serif);font-size:27px;font-weight:600;color:var(--plum);line-height:1.15;margin-bottom:16px}
-.op-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);cursor:pointer;transition:padding-left .3s}
-.op-row:hover{padding-left:6px}
-.op-row .thumb{width:46px;height:46px;border-radius:8px;overflow:hidden;flex-shrink:0;background:var(--canvas-deep)}
-.op-row .thumb img{width:100%;height:100%;object-fit:cover}
-.op-row .nm{flex:1;font-size:12.5px;font-weight:400;color:var(--plum-ink)}
-.op-row svg.chev{width:10px;height:10px;stroke:var(--plum);opacity:.6}
-.op-btn{display:block;width:100%;margin-top:16px;background:var(--plum);color:var(--cream);border:none;border-radius:999px;padding:14px 0;font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;cursor:pointer;transition:background .3s;text-align:center}
-.op-btn:hover{background:var(--wine)}
-.op-foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:500}
-/* trust band */
-.checks{display:flex;align-items:center;justify-content:center;gap:56px;margin-top:64px;padding-top:30px;border-top:1px solid var(--line)}
-.checks .ck{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--muted);font-weight:400}
-.checks svg{width:16px;height:16px;stroke:var(--sage-deep);stroke-width:2.4;fill:none;stroke-linecap:round}
+    .occasion { display: grid; grid-template-columns: 56% 44%; min-height: 680px; background: var(--plum); color: var(--paper); }
+    .occasion-image { min-height: 680px; overflow: hidden; }
+    .occasion-image img { height: 100%; object-fit: cover; filter: saturate(.76); }
+    .occasion-copy { display: flex; align-items: center; padding: 80px 8vw 80px 68px; }
+    .occasion-copy .eyebrow { color: #c7abae; }
+    .occasion-copy .eyebrow::before { background: #c7abae; }
+    .occasion-copy h2 { margin: 0 0 26px; font: 500 74px/.88 var(--serif); letter-spacing: -.04em; }
+    .occasion-copy h2 em { color: #cfa7a6; font-weight: 400; }
+    .occasion-copy p { max-width: 480px; color: rgba(255,250,244,.72); }
+    .occasion-list { margin: 34px 0 36px; border-top: 1px solid rgba(255,250,244,.18); }
+    .occasion-list div { display: flex; justify-content: space-between; gap: 20px; border-bottom: 1px solid rgba(255,250,244,.18); padding: 14px 0; font-size: 13px; }
+    .occasion-list span { color: #c7abae; }
+    .button.light { border-color: var(--paper); background: var(--paper); color: var(--plum); }
 
-/* ============ MARQUEE ============ */
-.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(251,246,241,.5);overflow:hidden;padding:15px 0;position:relative;z-index:2}
-.strip-track{display:flex;gap:60px;white-space:nowrap;animation:slide 46s linear infinite;width:max-content}
-.strip span{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);font-weight:500;display:flex;align-items:center;gap:60px}
-.strip span::after{content:"✳";color:var(--sage);font-size:10px}
-@keyframes slide{to{transform:translateX(-50%)}}
+    .story { padding: 150px 0; background: var(--ivory); }
+    .story-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 90px; align-items: center; }
+    .story h2 { margin: 0 0 24px; color: var(--plum); font: 500 82px/.86 var(--serif); letter-spacing: -.04em; }
+    .story h2 em { color: var(--wine); font-weight: 400; }
+    .story-copy p { max-width: 500px; color: #736a62; }
+    .story-image { position: relative; height: 580px; }
+    .story-image img { height: 100%; object-fit: cover; filter: saturate(.72); }
+    .story-quote { position: absolute; left: -54px; bottom: 48px; max-width: 330px; padding: 30px 34px; background: var(--paper); color: var(--plum); font: italic 400 29px/1.14 var(--serif); }
 
-/* ============ SECTIONS ============ */
-section{padding:120px 0;position:relative;z-index:2}
-.sec-head{max-width:720px;margin-bottom:64px}
-.sec-head .caps{color:var(--sage-deep)}
-.sec-head h2{font-family:var(--serif);font-weight:500;font-size:clamp(44px,5.4vw,84px);line-height:1.0;letter-spacing:-.015em;color:var(--plum);margin:20px 0 22px}
-.sec-head h2 em{font-style:italic;font-weight:400}
-.sec-head p{color:var(--muted);max-width:560px}
+    .experiences { padding: 140px 0; background: var(--paper); }
+    .experience-grid { display: grid; grid-template-columns: repeat(3,1fr); margin-top: 64px; border-top: 1px solid var(--line); }
+    .experience { min-height: 250px; padding: 34px 38px 20px 0; }
+    .experience + .experience { border-left: 1px solid var(--line); padding-left: 38px; }
+    .experience span { color: var(--mauve); font-size: 9px; letter-spacing: .16em; }
+    .experience h3 { margin: 38px 0 12px; color: var(--plum); font: 500 34px/1 var(--serif); }
+    .experience p { max-width: 290px; margin: 0 0 20px; color: #777066; font-size: 14px; }
+    .experience strong { color: var(--wine); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
 
-/* collections — asymmetric */
-.coll-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
-.tile{background:rgba(251,246,241,.66);border:1px solid var(--line);border-radius:14px;padding:34px 30px;position:relative;overflow:hidden;transition:transform .4s,box-shadow .4s,background .4s;display:flex;flex-direction:column;min-height:230px}
-.tile:hover{transform:translateY(-6px);box-shadow:0 26px 60px rgba(90,40,50,.16);background:rgba(251,246,241,.95)}
-.tile .no{font-size:9.5px;letter-spacing:.3em;color:var(--faint);font-weight:600}
-.tile h3{font-family:var(--serif);font-size:27px;font-weight:600;color:var(--plum);margin:14px 0 8px;line-height:1.1}
-.tile p{font-size:13px;color:var(--muted);flex:1}
-.tile .price{margin-top:18px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--sage-deep);font-weight:600;font-variant-numeric:lining-nums tabular-nums}
-.tile .bloom{position:absolute;right:-24px;bottom:-24px;width:130px;opacity:.5;transition:transform .5s,opacity .5s}
-.tile:hover .bloom{transform:scale(1.12) rotate(8deg);opacity:.85}
-.tile.w3{grid-column:span 3}.tile.w2{grid-column:span 2}
-.tile.feat{background:linear-gradient(150deg,rgba(122,18,48,.92),rgba(74,13,32,.95));border:none}
-.tile.feat h3,.tile.feat .price{color:var(--cream)}
-.tile.feat p{color:rgba(251,246,241,.75)}
-.tile.feat .no{color:rgba(251,246,241,.5)}
-.tile.sage{background:linear-gradient(150deg,rgba(125,138,110,.9),rgba(92,106,78,.94));border:none}
-.tile.sage h3,.tile.sage .price{color:var(--cream)}
-.tile.sage p{color:rgba(251,246,241,.8)}
-.tile.sage .no{color:rgba(251,246,241,.55)}
+    .calendar { padding: 140px 0; background: var(--ivory); }
+    .calendar-grid { margin-top: 58px; border-top: 1px solid var(--line); }
+    .calendar-row { display: grid; grid-template-columns: 64px 1fr 1.3fr auto; align-items: center; min-height: 92px; border-bottom: 1px solid var(--line); transition: background .3s, padding .3s; }
+    .calendar-row:hover { padding-inline: 18px; background: rgba(255,250,244,.65); }
+    .calendar-row .number { color: var(--mauve); font-size: 9px; letter-spacing: .15em; }
+    .calendar-row h3 { margin: 0; color: var(--plum); font: 500 29px/1 var(--serif); }
+    .calendar-row p { margin: 0; color: #797168; font-size: 13px; }
+    .calendar-row a { color: var(--plum); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
 
-/* ============ SILK STATEMENT ============ */
-.silk{background:#160509;color:var(--cream);padding:170px 0;overflow:hidden;position:relative}
-.silk .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55}
-.silk .b1{width:70vw;height:44vw;left:-18vw;bottom:-24vw;background:radial-gradient(circle at 40% 40%,#8d1738,#4a0d1e 70%)}
-.silk .b2{width:60vw;height:40vw;right:-16vw;top:-18vw;background:radial-gradient(circle at 60% 40%,#6d1029,#38091a 70%)}
-.silk .b3{width:34vw;height:22vw;left:30vw;top:40%;background:radial-gradient(circle at 50% 50%,#a31c44,transparent 70%);opacity:.35}
-.silk-inner{position:relative;z-index:2;text-align:center}
-.silk .caps{color:#c98fa2}
-.silk blockquote{font-family:var(--serif);font-weight:400;font-style:italic;font-size:clamp(40px,6vw,96px);line-height:1.06;letter-spacing:-.015em;max-width:1000px;margin:34px auto 0}
-.silk blockquote span{color:#e8b7c6}
-.silk .inset{display:inline-block;vertical-align:middle;width:120px;height:150px;margin:0 10px -30px;background:#2a0a14;border:1px solid rgba(232,183,198,.25);overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.5)}
-.silk .inset img{width:100%;height:100%;object-fit:cover}
-.silk .cta{display:inline-flex;align-items:center;gap:12px;margin-top:56px;background:var(--magenta);color:#fff;border-radius:4px;padding:18px 34px;font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;transition:background .3s,transform .3s}
-.silk .cta:hover{background:#d0195d;transform:translateY(-3px)}
+    .contact { display: grid; grid-template-columns: 58% 42%; background: var(--paper); }
+    .contact-copy { padding: 130px 8vw 130px max(48px, calc((100vw - 1240px)/2)); }
+    .contact-copy h2 { margin: 0 0 22px; color: var(--plum); font: 500 78px/.86 var(--serif); letter-spacing: -.04em; }
+    .contact-copy h2 em { color: var(--wine); font-weight: 400; }
+    .contact-copy > p { max-width: 530px; color: #756c64; }
+    form { max-width: 650px; margin-top: 38px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .field { margin-bottom: 20px; }
+    label { display: block; margin-bottom: 7px; color: var(--mauve); font-size: 9px; letter-spacing: .16em; text-transform: uppercase; }
+    input, select, textarea { width: 100%; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 10px 0; outline: 0; background: transparent; color: var(--plum); }
+    input:focus, select:focus, textarea:focus { border-color: var(--plum); }
+    textarea { resize: vertical; }
+    .form-status { min-height: 22px; margin-top: 12px; color: var(--mauve); font-size: 12px; }
+    .contact-image { min-height: 760px; overflow: hidden; }
+    .contact-image img { height: 100%; object-fit: cover; filter: saturate(.72); }
 
-/* ============ OCCASIONS ============ */
-.occ-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px;align-items:center}
-.occ-visual{position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:linear-gradient(165deg,var(--canvas-deep),#dfc2b6);box-shadow:0 30px 70px rgba(90,40,50,.22)}
-.occ-visual img.obg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.occ-visual .floatcard{position:absolute;left:22px;bottom:22px;right:22px;background:rgba(251,246,241,.85);backdrop-filter:blur(10px);border-radius:10px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
-.occ-visual .floatcard .caps{color:var(--plum)}
-.occ-visual .floatcard strong{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--plum)}
-.occ-list{list-style:none;margin:36px 0 42px}
-.occ-list li{padding:18px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:20px;font-size:14px;color:var(--muted);transition:padding-left .3s}
-.occ-list li:hover{padding-left:10px}
-.occ-list li strong{color:var(--plum-ink);font-weight:500;font-size:16px;font-family:var(--serif);font-size:20px}
-.occ-list li span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);white-space:nowrap;font-weight:500}
+    footer { min-height: 120px; background: var(--plum); color: rgba(255,250,244,.68); }
+    .footer-grid { min-height: 120px; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+    footer nav { display: flex; gap: 24px; }
+    footer nav a { font-size: 11px; }
+    footer .brand { color: var(--paper); }
+    footer .brand strong { font-size: 32px; }
+    footer .brand small { color: #c7abae; }
+    .fine { font-size: 10px; letter-spacing: .08em; }
 
-/* ============ EXPERIENCE ============ */
-.experience{background:rgba(251,246,241,.55);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.exp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.exp{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:46px 38px;position:relative;overflow:hidden;transition:transform .4s,box-shadow .4s}
-.exp:hover{transform:translateY(-6px);box-shadow:0 26px 60px rgba(90,40,50,.14)}
-.exp .no{font-size:9.5px;letter-spacing:.3em;color:var(--faint);font-weight:600}
-.exp h3{font-family:var(--serif);font-size:31px;font-weight:600;color:var(--plum);margin:16px 0 12px}
-.exp p{font-size:14px;color:var(--muted)}
-.exp .price{margin-top:22px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--sage-deep);font-weight:600;font-variant-numeric:lining-nums tabular-nums}
-.exp .bloom{position:absolute;right:-30px;top:-30px;width:150px;opacity:.14}
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    .delay-1 { transition-delay: .10s; }
+    .delay-2 { transition-delay: .20s; }
 
-/* ============ CALENDAR ============ */
-.fest-list{border-top:1px solid var(--line)}
-.fest-row{display:grid;grid-template-columns:64px 1fr 1.2fr auto;gap:28px;align-items:center;padding:26px 10px;border-bottom:1px solid var(--line);transition:background .35s,padding-left .35s}
-.fest-row:hover{background:rgba(251,246,241,.8);padding-left:26px}
-.fest-row .fno{font-size:10px;letter-spacing:.26em;color:var(--faint);font-weight:600;font-variant-numeric:lining-nums tabular-nums}
-.fest-row h3{font-family:var(--serif);font-size:27px;font-weight:600;color:var(--plum)}
-.fest-row p{font-size:13px;color:var(--muted)}
-.fest-row .fcta{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--sage-deep);font-weight:600;white-space:nowrap}
-
-/* ============ CORPORATE ============ */
-.corp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:44px}
-.corp h3{font-family:var(--serif);font-size:27px;font-weight:600;color:var(--plum);margin:16px 0 10px}
-.corp p{font-size:13.5px;color:var(--muted)}
-.corp .iconline{width:46px;height:1px;background:var(--sage-deep)}
-
-/* ============ CONTACT ============ */
-.contact{background:#1b0d13;color:var(--cream)}
-.contact .sec-head h2{color:var(--cream)}
-.contact .sec-head p{color:#b79aa6}
-.contact .caps{color:#c98fa2}
-.cgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:88px;align-items:start}
-form .f{margin-bottom:28px}
-form label{display:block;font-size:9.5px;letter-spacing:.28em;text-transform:uppercase;color:#b79aa6;font-weight:500;margin-bottom:10px}
-form input,form select,form textarea{width:100%;background:transparent;border:none;border-bottom:1px solid #46242f;color:var(--cream);font-family:var(--sans);font-size:15px;font-weight:300;padding:10px 0;transition:border-color .3s;border-radius:0}
-form input:focus,form select:focus,form textarea:focus{outline:none;border-color:#c98fa2}
-form select option{color:var(--plum-ink)}
-form ::placeholder{color:#7c5a67}
-.btn-cream{display:inline-block;background:var(--cream);color:var(--plum);padding:17px 44px;border-radius:999px;border:none;font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;transition:background .3s,color .3s}
-.btn-cream:hover{background:var(--magenta);color:#fff}
-.cinfo{border-left:1px solid #46242f;padding-left:44px}
-.cinfo .ci{padding:22px 0;border-bottom:1px solid #46242f}
-.cinfo .ci:first-child{padding-top:0}
-.cinfo .cl{font-size:9.5px;letter-spacing:.28em;text-transform:uppercase;color:#8d6b78;font-weight:500;margin-bottom:6px}
-.cinfo .cv{font-family:var(--serif);font-size:22px;color:var(--cream);font-weight:500}
-.cinfo .cv small{display:block;font-family:var(--sans);font-size:12px;color:#8d6b78;margin-top:4px;font-style:normal}
-
-footer{background:#1b0d13;color:#8d6b78;border-top:1px solid #46242f;padding:40px 0}
-.frow{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
-.frow .wordmark{color:var(--cream);font-size:11px}
-.frow nav{gap:28px}
-.frow nav a{font-size:9.5px;letter-spacing:.24em;color:#8d6b78}
-.frow nav a:hover{color:var(--cream)}
-.fine{font-size:10.5px;letter-spacing:.08em}
-
-@media(max-width:1120px){
-  .hero-grid{grid-template-columns:1fr 1fr;gap:44px}
-  .order-panel{grid-column:span 2;max-width:440px;margin:8px auto 0;width:100%}
-  .coll-grid{grid-template-columns:repeat(2,1fr)}
-  .tile.w3,.tile.w2{grid-column:span 1}
-  .occ-grid,.cgrid{grid-template-columns:1fr;gap:56px}
-  .exp-grid{grid-template-columns:1fr}
-  .cinfo{border-left:none;padding-left:0;border-top:1px solid #46242f;padding-top:20px}
-}
-@media(max-width:680px){
-  body{padding:12px}
-  .wrap{padding:0 22px}
-  header{padding:24px 22px 6px}
-  nav{display:none;position:absolute;top:70px;left:0;right:0;background:var(--canvas);flex-direction:column;padding:30px;gap:22px;border-bottom:1px solid var(--line);z-index:40}
-  nav.open{display:flex}
-  .burger{display:block}
-  .coll-grid{grid-template-columns:1fr}
-  .checks{flex-wrap:wrap;gap:22px}
-  .fest-row{grid-template-columns:1fr;gap:6px;padding:20px 8px}
-  .fest-row .fcta{display:none}
-  .hero-grid{grid-template-columns:1fr}
-  .order-panel{grid-column:auto;max-width:none}
-}
-</style>
+    @media (max-width: 980px) {
+      .container { width: calc(100% - 48px); }
+      header { height: 92px; }
+      .nav { height: 92px; grid-template-columns: 1fr auto; }
+      .nav-links { position: fixed; z-index: 30; inset: 92px 0 0; display: none; flex-direction: column; align-items: flex-start; gap: 0; padding: 40px 24px; background: var(--ivory); }
+      .nav-links.open { display: flex; }
+      .nav-links a { width: 100%; border-bottom: 1px solid var(--line); padding: 16px 0; font: 500 30px/1.2 var(--serif); }
+      .nav-action { display: none; }
+      .menu-toggle { display: block; width: 44px; height: 44px; border: 0; background: transparent; }
+      .menu-toggle span { display: block; width: 24px; height: 1px; margin: 6px auto; background: var(--plum); }
+      .hero { grid-template-columns: 46% 54%; min-height: 700px; height: 88svh; }
+      .hero-copy { padding-left: 24px; }
+      .hero h1 { font-size: 70px; }
+      .hero-media { margin-top: 92px; margin-right: 24px; }
+      .hero-quote { width: 300px; }
+      .featured { width: 300px; }
+      .collection-grid { grid-template-columns: 1fr; }
+      .collection-side { min-height: 320px; }
+      .occasion { grid-template-columns: 52% 48%; }
+      .occasion-copy { padding-inline: 44px; }
+      .story-grid { gap: 48px; }
+      .contact { grid-template-columns: 1fr 42%; }
+    }
+    @media (max-width: 680px) {
+      .container { width: calc(100% - 40px); }
+      header { height: 78px; }
+      .nav { height: 78px; }
+      .brand strong { font-size: 34px; }
+      .brand small { font-size: 8px; }
+      .nav-links { inset: 78px 0 0; }
+      .hero { display: block; height: auto; max-height: none; min-height: 820px; }
+      .hero-copy { min-height: 430px; align-items: flex-end; padding: 120px 20px 42px; }
+      .hero h1 { font-size: 58px; }
+      .hero-sub { margin: 28px 0 24px; font-size: 15px; }
+      .hero-actions { gap: 18px; }
+      .hero-actions .button { min-height: 48px; padding-inline: 20px; }
+      .hero-note { display: none; }
+      .hero-media { height: 390px; margin: 0; }
+      .hero-quote { top: 18px; width: calc(100% - 36px); padding: 14px 20px; }
+      .hero-quote p { font-size: 17px; }
+      .featured { right: 12px; bottom: 12px; width: 280px; min-height: 120px; grid-template-columns: 104px 1fr; }
+      .featured img { height: 120px; }
+      .collection, .story, .experiences, .calendar { padding: 90px 0; }
+      .collection-head { grid-template-columns: 1fr; gap: 24px; }
+      .collection-head h2, .story h2 { font-size: 58px; }
+      .collection-head p { justify-self: start; }
+      .collection-main { min-height: 430px; }
+      .collection-main img { height: 430px; }
+      .image-caption { width: calc(100% - 24px); right: 12px; bottom: 12px; }
+      .collection-side { grid-template-columns: 1fr 1fr; }
+      .mini-card, .mini-card img { min-height: 240px; height: 240px; }
+      .occasion { grid-template-columns: 1fr; }
+      .occasion-image { min-height: 420px; }
+      .occasion-copy { padding: 78px 20px; }
+      .occasion-copy h2 { font-size: 58px; }
+      .story-grid { grid-template-columns: 1fr; }
+      .story-image { height: 430px; }
+      .story-quote { left: 12px; bottom: 12px; max-width: calc(100% - 24px); }
+      .experience-grid { grid-template-columns: 1fr; }
+      .experience { border-bottom: 1px solid var(--line); }
+      .experience + .experience { border-left: 0; padding-left: 0; }
+      .calendar-row { grid-template-columns: 44px 1fr auto; }
+      .calendar-row p { display: none; }
+      .contact { grid-template-columns: 1fr; }
+      .contact-copy { padding: 90px 20px 70px; }
+      .contact-copy h2 { font-size: 58px; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .contact-image { min-height: 420px; }
+      .footer-grid { min-height: 170px; flex-direction: column; justify-content: center; text-align: center; }
+      footer nav { flex-wrap: wrap; justify-content: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
 </head>
 <body>
-
-<!-- shared SVG art -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<defs>
-  <linearGradient id="gPetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e3da"/><stop offset=".55" stop-color="#c96f8b"/><stop offset="1" stop-color="#5e2340"/></linearGradient>
-  <linearGradient id="gPetal2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdf1e8"/><stop offset=".6" stop-color="#e5a8b4"/><stop offset="1" stop-color="#8a3a58"/></linearGradient>
-  <linearGradient id="gStem" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9bd8b"/><stop offset="1" stop-color="#5c6a4e"/></linearGradient>
-  <linearGradient id="gMari" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd76a"/><stop offset="1" stop-color="#e08a1e"/></linearGradient>
-  <linearGradient id="gKraft" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8b98c"/><stop offset="1" stop-color="#b98f5f"/></linearGradient>
-  <symbol id="calla" viewBox="0 0 300 520">
-    <path d="M150,510 C146,430 140,380 118,330 C86,258 92,150 150,84 C208,150 214,258 182,330 C160,380 154,430 150,510 Z" fill="url(#gStem)" opacity=".9"/>
-    <path d="M150,330 C96,300 58,236 66,160 C74,84 118,30 168,26 C228,22 268,74 268,146 C268,222 220,292 150,330 Z" fill="url(#gPetal)"/>
-    <path d="M168,26 C210,52 236,96 236,148 C236,208 200,262 150,296 C188,240 206,186 202,132 C198,84 186,50 168,26 Z" fill="url(#gPetal2)" opacity=".85"/>
-    <path d="M150,120 C158,96 158,70 150,48 C142,70 142,96 150,120 Z" fill="#f8e9b8"/>
-  </symbol>
-  <symbol id="bloom" viewBox="0 0 200 200">
-    <g>
-      <ellipse cx="100" cy="52" rx="26" ry="40" fill="url(#gPetal2)"/>
-      <ellipse cx="100" cy="148" rx="26" ry="40" fill="url(#gPetal)"/>
-      <ellipse cx="52" cy="100" rx="40" ry="26" fill="url(#gPetal)"/>
-      <ellipse cx="148" cy="100" rx="40" ry="26" fill="url(#gPetal2)"/>
-      <ellipse cx="66" cy="66" rx="30" ry="22" fill="url(#gPetal2)" transform="rotate(-45 66 66)"/>
-      <ellipse cx="134" cy="66" rx="30" ry="22" fill="url(#gPetal)" transform="rotate(45 134 66)"/>
-      <ellipse cx="66" cy="134" rx="30" ry="22" fill="url(#gPetal)" transform="rotate(45 66 134)"/>
-      <ellipse cx="134" cy="134" rx="30" ry="22" fill="url(#gPetal2)" transform="rotate(-45 134 134)"/>
-      <circle cx="100" cy="100" r="20" fill="url(#gMari)"/>
-    </g>
-  </symbol>
-  <symbol id="bqm" viewBox="0 0 120 140">
-    <path d="M38,86 L82,86 L74,132 L46,132 Z" fill="#f0e2d6"/>
-    <path d="M46,132 L74,132 L72,140 L48,140 Z" fill="#d9c3ae"/>
-    <circle cx="46" cy="62" r="17" fill="url(#gPetal2)"/><circle cx="74" cy="60" r="18" fill="url(#gPetal)"/>
-    <circle cx="60" cy="44" r="16" fill="url(#gMari)"/><circle cx="60" cy="74" r="15" fill="url(#gPetal2)"/>
-    <circle cx="38" cy="44" r="10" fill="url(#gPetal)"/><circle cx="82" cy="42" r="10" fill="url(#gPetal2)"/>
-    <path d="M30,70 C22,58 22,46 30,38 M90,70 C98,58 98,46 90,38" stroke="#7d8a6e" stroke-width="3" fill="none" stroke-linecap="round"/>
-  </symbol>
-  <symbol id="bqr" viewBox="0 0 120 140">
-    <path d="M38,86 L82,86 L74,132 L46,132 Z" fill="#e8d3bd"/>
-    <circle cx="46" cy="60" r="16" fill="url(#gMari)"/><circle cx="74" cy="58" r="17" fill="url(#gMari)"/>
-    <circle cx="60" cy="42" r="15" fill="#ffd76a"/><circle cx="60" cy="74" r="14" fill="url(#gMari)"/>
-    <circle cx="36" cy="44" r="9" fill="#ffd76a"/><circle cx="84" cy="42" r="9" fill="url(#gMari)"/>
-    <path d="M28,72 C20,60 20,46 28,38 M92,72 C100,60 100,46 92,38" stroke="#5c6a4e" stroke-width="3" fill="none" stroke-linecap="round"/>
-  </symbol>
-  <symbol id="bqc" viewBox="0 0 120 140">
-    <path d="M38,86 L82,86 L74,132 L46,132 Z" fill="#f4ece4"/>
-    <circle cx="46" cy="60" r="16" fill="#fdf6ef"/><circle cx="74" cy="58" r="17" fill="#f2ddd3"/>
-    <circle cx="60" cy="42" r="15" fill="#fdf6ef"/><circle cx="60" cy="74" r="14" fill="#e9cfc4"/>
-    <circle cx="36" cy="44" r="9" fill="#f2ddd3"/><circle cx="84" cy="42" r="9" fill="#fdf6ef"/>
-    <path d="M28,72 C20,60 20,46 28,38 M92,72 C100,60 100,46 92,38" stroke="#8a9a76" stroke-width="3" fill="none" stroke-linecap="round"/>
-  </symbol>
-  <symbol id="daff" viewBox="0 0 300 300">
-    <g stroke="#4c6b34" stroke-width="7" fill="none" stroke-linecap="round">
-      <path d="M70,300 C74,230 78,190 84,150"/><path d="M150,300 C150,240 150,200 152,160"/><path d="M230,300 C224,240 218,200 212,160"/>
-      <path d="M60,300 C40,250 34,220 40,190 M240,300 C260,250 266,220 260,190"/>
-    </g>
-    <g>
-      <g transform="translate(84,120)"><g fill="#ffd23e"><ellipse rx="14" ry="34" transform="rotate(0)"/><ellipse rx="14" ry="34" transform="rotate(60)"/><ellipse rx="14" ry="34" transform="rotate(120)"/></g><circle r="13" fill="#f59e0b"/><circle r="7" fill="#d97706"/></g>
-      <g transform="translate(152,128)"><g fill="#ffdd55"><ellipse rx="15" ry="36" transform="rotate(20)"/><ellipse rx="15" ry="36" transform="rotate(80)"/><ellipse rx="15" ry="36" transform="rotate(140)"/></g><circle r="14" fill="#f59e0b"/><circle r="7" fill="#d97706"/></g>
-      <g transform="translate(212,124)"><g fill="#ffd23e"><ellipse rx="13" ry="32" transform="rotate(40)"/><ellipse rx="13" ry="32" transform="rotate(100)"/><ellipse rx="13" ry="32" transform="rotate(160)"/></g><circle r="12" fill="#f59e0b"/><circle r="6" fill="#d97706"/></g>
-    </g>
-  </symbol>
-</defs>
-</svg>
-
-<div class="canvas">
-<div class="light"></div>
-
-<header>
-  <a href="#top" class="wordmark">Lotus &amp; Marigold</a>
-  <button class="burger" aria-label="Menu" onclick="document.querySelector('nav').classList.toggle('open')"><span></span><span></span><span></span></button>
-  <nav>
-    <a href="#collections">Flowers</a>
-    <a href="#occasions">Occasions</a>
-    <a href="#experience">Studio</a>
-    <a href="#calendar">Calendar</a>
-    <a href="#contact" class="nav-cta">Enquire</a>
-  </nav>
-</header>
-
-<main id="top">
-
-<!-- ============ HERO ============ -->
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div class="lily rv" aria-hidden="true"><img src="assets/hero-lily.jpg" alt="Calla lily, the studio signature stem"></div>
-    <div class="hero-copy">
-      <p class="caps rv" style="color:var(--sage-deep)">A floral house · Loudoun County, Virginia</p>
-      <h1 class="rv d1">Stillness,<br>in every<br><em>tradition.</em></h1>
-      <p class="hero-sub rv d2">Fresh flowers for every culture’s ceremonies — and for ordinary Tuesdays. South Asian, Western, African-diaspora and Middle Eastern traditions, composed by one studio.</p>
-      <div class="hero-cta rv d3">
-        <a class="arrow-btn" href="#collections" aria-label="Explore collections"><svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="#fbf6f1" stroke-width="1.6" stroke-linecap="round"><path d="M0 7h17M12 1l6 6-6 6"/></svg></a>
-        <span class="caps">Explore the collections</span>
-      </div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Lotus and Marigold home"><strong>Lotus &amp; Marigold</strong><small>Loudoun County · Virginia</small></a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a class="active" href="#collections">Florals</a>
+        <a href="#occasion">Weddings</a>
+        <a href="#occasion">Events</a>
+        <a href="#experiences">Classes</a>
+        <a href="#story">Journal</a>
+      </nav>
+      <a class="nav-action" href="#contact">Shop Now <span>→</span></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-controls="navLinks" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
     </div>
-    <aside class="order-panel rv d2">
-      <h3>Order flowers</h3>
-      <div class="op-row"><span class="thumb"><img src="assets/thumb-classic.jpg" alt=""></span><span class="nm">The Atelier — everyday</span><svg class="chev" viewBox="0 0 10 10" fill="none" stroke-width="1.4"><path d="M2 3l3 3 3-3"/></svg></div>
-      <div class="op-row"><span class="thumb"><img src="assets/thumb-ritual.jpg" alt=""></span><span class="nm">Ritual &amp; ceremony</span><svg class="chev" viewBox="0 0 10 10" fill="none" stroke-width="1.4"><path d="M2 3l3 3 3-3"/></svg></div>
-      <div class="op-row"><span class="thumb"><img src="assets/thumb-celebration.jpg" alt=""></span><span class="nm">Celebration &amp; gifting</span><svg class="chev" viewBox="0 0 10 10" fill="none" stroke-width="1.4"><path d="M2 3l3 3 3-3"/></svg></div>
-      <a class="op-btn" href="#contact">Add to enquiry</a>
-      <div class="op-foot"><span>Delivery across Loudoun</span><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="var(--muted)" stroke-width="1.2"><path d="M0 9h11V2H0zM11 5h4l3 3v1h-7z"/><circle cx="4" cy="10.5" r="1.5"/><circle cx="14" cy="10.5" r="1.5"/></svg></div>
-    </aside>
-  </div>
-  <div class="wrap checks rv d2">
-    <span class="ck"><svg viewBox="0 0 20 20"><path d="M3 11l5 5L17 4"/></svg>Import-fresh stems, daily</span>
-    <span class="ck"><svg viewBox="0 0 20 20"><path d="M3 11l5 5L17 4"/></svg>Hand-composed in studio</span>
-    <span class="ck"><svg viewBox="0 0 20 20"><path d="M3 11l5 5L17 4"/></svg>Local delivery &amp; pickup</span>
-  </div>
-</section>
+  </header>
 
-<!-- ============ MARQUEE ============ -->
-<div class="strip" aria-hidden="true">
-  <div class="strip-track">
-    <span>Everyday bouquets</span><span>Ritual &amp; ceremony</span><span>Half-saree celebrations</span><span>Weddings across faiths</span><span>Specialty vessels</span><span>Fruit &amp; gourmet baskets</span><span>Bouquet studio workshops</span><span>Home gatherings &amp; tables</span>
-    <span>Everyday bouquets</span><span>Ritual &amp; ceremony</span><span>Half-saree celebrations</span><span>Weddings across faiths</span><span>Specialty vessels</span><span>Fruit &amp; gourmet baskets</span><span>Bouquet studio workshops</span><span>Home gatherings &amp; tables</span>
-  </div>
-</div>
-
-<!-- ============ COLLECTIONS ============ -->
-<section id="collections">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <p class="caps">The Collections</p>
-      <h2>Every culture’s flowers,<br>and the quiet ones <em>in between.</em></h2>
-      <p>Nine houses of work under one roof — ritual, bouquet, vessel, basket and table. Sourced fresh, composed by hand.</p>
-    </div>
-    <div class="coll-grid">
-      <div class="tile feat w3 rv"><div class="no">No. 01</div><h3>The Bouquet Atelier</h3><p>Signature and seasonal bouquets in the Western idiom — garden roses, ranunculus, eucalyptus. Composed each morning, delivered by evening.</p><div class="price">From $65</div></div>
-      <div class="tile w3 rv d1"><div class="no">No. 02</div><h3>Ritual &amp; Puja Flowers</h3><p>Marigold, jasmine, roses, lotus, tulsi and loose flowers for daily and temple puja.</p><div class="price">From $25</div></div>
-      <div class="tile w2 rv"><div class="no">No. 03</div><h3>Garlands &amp; Varmala</h3><p>Hand-strung to order, never pre-made.</p><div class="price">From $45</div></div>
-      <div class="tile w2 rv d1"><div class="no">No. 04</div><h3>African-Diaspora</h3><p>Kwanzaa, church &amp; wedding florals, graduation crowns.</p><div class="price">From $150</div></div>
-      <div class="tile w2 rv d2"><div class="no">No. 05</div><h3>Middle Eastern &amp; Persian</h3><p>Eid &amp; Nowruz tables, majlis and henna arrangements.</p><div class="price">From $175</div></div>
-      <div class="tile w3 rv"><div class="no">No. 06</div><h3>Specialty Vases &amp; Vessels</h3><p>Curated ceramics, hand-blown glass and brass — chosen to hold a stem, or to stand alone.</p><div class="price">From $90</div></div>
-      <div class="tile w3 rv d1"><div class="no">No. 07</div><h3>Fruit &amp; Gourmet Baskets</h3><p>Sculptural, edible gifting — seasonal fruit and sweets, arranged like flowers.</p><div class="price">From $110</div></div>
-      <div class="tile sage w3 rv"><div class="no">No. 08</div><h3>Home &amp; Table Florals</h3><p>Dinner parties, housewarmings, showers and weekly home subscriptions. The everyday, elevated.</p><div class="price">From $140</div></div>
-      <div class="tile w3 rv d1"><div class="no">No. 09</div><h3>The Ritual Shelf</h3><p>Murtis, samagri, festival kits, rangoli and torans — the complete shelf for ceremony at home.</p><div class="price">From $20</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ SILK STATEMENT ============ -->
-<section class="silk">
-  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
-  <div class="wrap silk-inner">
-    <p class="caps rv">Occasions, composed</p>
-    <blockquote class="rv d1">Every culture keeps its flowers.<span class="inset"><img src="assets/silk-inset.jpg" alt="Deep red rose"></span><br><span>We keep them all — beautifully.</span></blockquote>
-    <a class="cta rv d2" href="#contact">Compose a bouquet <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"><path d="M2 10L10 2M4 2h6v6"/></svg></a>
-  </div>
-</section>
-
-<!-- ============ OCCASIONS ============ -->
-<section id="occasions">
-  <div class="wrap occ-grid">
-    <div class="occ-visual rv">
-      <img class="obg" src="assets/occ.jpg" alt="Wedding florals composed in studio">
-      <div class="floatcard"><span class="caps">Wedding season</span><strong>Feb &amp; May — book early</strong></div>
-    </div>
-    <div>
-      <p class="caps rv" style="color:var(--sage-deep)">One studio, every ceremony</p>
-      <h2 style="font-family:var(--serif);font-weight:500;font-size:clamp(40px,4.6vw,68px);line-height:1.02;letter-spacing:-.015em;color:var(--plum);margin:18px 0 20px" class="rv d1">From mandap<br>to <em style="font-style:italic">mantelpiece.</em></h2>
-      <p class="rv d2" style="color:var(--muted);max-width:480px">Consultation through teardown, handled by one studio — floral design, hard goods, vessels and rentals included, in any tradition you celebrate.</p>
-      <ul class="occ-list rv d2">
-        <li><strong>Weddings across faiths &amp; cultures</strong><span>Mandap · Nikah · Church · Civil</span></li>
-        <li><strong>Half-saree &amp; coming-of-age</strong><span>From $950</span></li>
-        <li><strong>Home events &amp; gatherings</strong><span>Housewarming · Shower · Dinner</span></li>
-        <li><strong>Date nights &amp; gestures</strong><span>Doorstep, from $65</span></li>
-        <li><strong>Corporate &amp; hospitality</strong><span>Weekly, from $400</span></li>
-      </ul>
-      <a class="arrow-btn rv d3" href="#contact" aria-label="Plan an occasion" style="background:var(--plum)"><svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="#fbf6f1" stroke-width="1.6" stroke-linecap="round"><path d="M0 7h17M12 1l6 6-6 6"/></svg></a>
-    </div>
-  </div>
-</section>
-
-<!-- ============ EXPERIENCE ============ -->
-<section id="experience" class="experience">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <p class="caps">The Studio Experience</p>
-      <h2>Come in. Slow down.<br>Leave with the <em>skill.</em></h2>
-      <p>A studio is a place you return to, not just order from. Three ways to spend an hour among the stems.</p>
-    </div>
-    <div class="exp-grid">
-      <div class="exp rv"><div class="no">Experience I</div><h3>Bouquet Studio</h3><p>Monthly workshop evenings — seasonal stems, technique, tea. You arrange, we guide, you take it home.</p><div class="price">$75 · per seat</div></div>
-      <div class="exp rv d1"><div class="no">Experience II</div><h3>Consultations</h3><p>An unhurried sit-down for weddings and ceremonies. Bring photographs and family customs; leave with a plan and a palette.</p><div class="price">Complimentary</div></div>
-      <div class="exp rv d2"><div class="no">Experience III</div><h3>Subscriptions</h3><p>Weekly flowers for home or office, paused whenever life asks. A table that is never bare.</p><div class="price">From $120 · month</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ CALENDAR ============ -->
-<section id="calendar">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <p class="caps">The Calendar</p>
-      <h2>Ready for every festival —<br>and every <em>ordinary Tuesday.</em></h2>
-      <p>Pre-orders open four to six weeks before each date. The atelier, of course, never closes.</p>
-    </div>
-    <div class="fest-list">
-      <div class="fest-row rv"><div class="fno">01</div><h3>Diwali</h3><p>Torans, diya kits, rangoli</p><div class="fcta">Pre-order</div></div>
-      <div class="fest-row rv"><div class="fno">02</div><h3>Eid al-Fitr &amp; al-Adha</h3><p>Majlis tables, gifting baskets</p><div class="fcta">Pre-order</div></div>
-      <div class="fest-row rv"><div class="fno">03</div><h3>Nowruz</h3><p>Haft-sin tables, hyacinth &amp; tulip</p><div class="fcta">Pre-order</div></div>
-      <div class="fest-row rv"><div class="fno">04</div><h3>Kwanzaa &amp; Christmas</h3><p>Kinara tables, evergreen &amp; red</p><div class="fcta">Pre-order</div></div>
-      <div class="fest-row rv"><div class="fno">05</div><h3>Navratri &amp; Pongal</h3><p>Garba décor, marigold by the kilo</p><div class="fcta">Pre-order</div></div>
-      <div class="fest-row rv"><div class="fno">06</div><h3>Valentine’s Day</h3><p>Roses, doorstep gestures</p><div class="fcta">Pre-order</div></div>
-      <div class="fest-row rv"><div class="fno">07</div><h3>Wedding season</h3><p>February &amp; May — all faiths</p><div class="fcta">Enquire</div></div>
-      <div class="fest-row rv"><div class="fno">08</div><h3>Every ordinary Tuesday</h3><p>The bouquet atelier, open</p><div class="fcta">Walk in</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ CORPORATE ============ -->
-<section id="corporate" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <p class="caps">For Business</p>
-      <h2>A quiet weekly ritual<br>for your <em>reception.</em></h2>
-      <p>Fresh floral subscriptions for offices, clinics, hotels and places of worship across the Ashburn–Dulles corridor.</p>
-    </div>
-    <div class="corp-grid">
-      <div class="corp rv"><div class="iconline"></div><h3>Lobby &amp; Reception</h3><p>Fresh weekly arrangements from $400 / month — every first impression, considered.</p></div>
-      <div class="corp rv d1"><div class="iconline"></div><h3>Celebrations &amp; Festivals</h3><p>Holiday décor, Diwali and Eid setups, milestone flowers — planned across the year.</p></div>
-      <div class="corp rv d2"><div class="iconline"></div><h3>Gifting &amp; Baskets</h3><p>Floral gifts and fruit baskets for clients and partners, delivered locally.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ CONTACT ============ -->
-<section id="contact" class="contact">
-  <div class="wrap">
-    <div class="cgrid">
-      <div>
-        <div class="sec-head rv" style="margin-bottom:48px">
-          <p class="caps">Enquiries</p>
-          <h2>Begin a <em>conversation.</em></h2>
-          <p>A Tuesday bouquet, a festival pre-order, a wedding in any tradition, a workshop seat — we reply within one business day.</p>
-        </div>
-        <form action="https://formspree.io/f/your-form-id" method="POST" class="rv d1">
-          <div class="f"><label for="name">Name</label><input id="name" name="name" required placeholder="Your full name"></div>
-          <div class="f"><label for="email">Email</label><input id="email" type="email" name="email" required placeholder="you@example.com"></div>
-          <div class="f"><label for="interest">Interest</label>
-            <select id="interest" name="interest">
-              <option>Everyday or weekly bouquets</option>
-              <option>Ritual &amp; puja order</option>
-              <option>Wedding or ceremony — any faith</option>
-              <option>Half-saree or home event</option>
-              <option>Eid · Nowruz · Kwanzaa order</option>
-              <option>Vessels, baskets &amp; gifting</option>
-              <option>Bouquet studio workshop seat</option>
-              <option>Corporate subscription</option>
-            </select>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="hero-copy-inner">
+          <p class="eyebrow reveal">Floristry &amp; textile design</p>
+          <h1 class="reveal delay-1">One of a kind,<em>just for you.</em></h1>
+          <p class="hero-sub reveal delay-2">Thoughtfully composed flowers for life’s celebrations, cherished traditions, and everyday moments.</p>
+          <div class="hero-actions reveal delay-2">
+            <a class="button" href="#collections">Get Yours</a>
+            <a class="text-link" href="#occasion">Explore Wedding Florals</a>
           </div>
-          <div class="f"><label for="message">Details &amp; dates</label><textarea id="message" name="message" rows="3" placeholder="Date, venue, tradition, approximate budget…"></textarea></div>
-          <button class="btn-cream" type="submit">Send enquiry</button>
+          <div class="hero-note reveal"><span>Loudoun County</span><i>·</i><span>Open 24/7</span><i>·</i><span>Local delivery</span></div>
+        </div>
+      </div>
+      <div class="hero-media reveal">
+        <img src="assets/reference/florist-hero.jpg" alt="Soft peach, cream and eucalyptus bouquet" fetchpriority="high">
+        <div class="hero-quote">
+          <p>“Flowers should hold the feeling of the person receiving them.”</p>
+          <strong>Lotus &amp; Marigold</strong>
+          <small>Floral atelier · Loudoun County</small>
+        </div>
+        <aside class="featured">
+          <img src="assets/redesign/bouquet.jpg" alt="Pink and cream seasonal bouquet" loading="eager">
+          <div class="featured-copy"><span>Trending now</span><h2>Garden Bouquet</h2><p>Seasonal &amp; hand-tied</p><strong>From $65</strong></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="collection" id="collections">
+      <div class="container">
+        <div class="collection-head">
+          <div>
+            <p class="eyebrow reveal">The collections</p>
+            <h2 class="reveal">Flowers with<br><em>feeling.</em></h2>
+          </div>
+          <p class="reveal delay-1">Signature bouquets, ritual flowers, vessels, gifting, and table florals — sourced fresh and made by hand.</p>
+        </div>
+        <div class="collection-grid">
+          <article class="collection-main reveal">
+            <img src="assets/reference/florist-arrangement.jpg" alt="Modern pink flower arrangement" loading="lazy">
+            <div class="image-caption"><span>The Signature</span><h3>The Bouquet Atelier</h3></div>
+          </article>
+          <div class="collection-side">
+            <article class="mini-card reveal delay-1"><img src="assets/thumb-ritual.jpg" alt="Ritual flowers arranged with ceremony flowers" loading="lazy"><h3>Ritual &amp; Puja<small>Daily and temple flowers · from $25</small></h3></article>
+            <article class="mini-card reveal delay-2"><img src="assets/occ.jpg" alt="Ceremonial flower arrangement" loading="lazy"><h3>Garlands<small>Hand-strung to order · from $45</small></h3></article>
+            <article class="mini-card reveal"><img src="assets/redesign/wedding.jpg" alt="Floral storefront with bouquets" loading="lazy"><h3>Gifting<small>Baskets and vessels · from $90</small></h3></article>
+            <article class="mini-card reveal delay-1"><img src="assets/pol-b.jpg" alt="Seasonal flowers in warm light" loading="lazy"><h3>For the Home<small>Subscriptions · from $120</small></h3></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="occasion" id="occasion">
+      <div class="occasion-image reveal"><img src="assets/occ.jpg" alt="Elegant floral arrangement for an occasion" loading="lazy"></div>
+      <div class="occasion-copy">
+        <div>
+          <p class="eyebrow reveal">Weddings &amp; events</p>
+          <h2 class="reveal delay-1">From mandap<br>to <em>mantelpiece.</em></h2>
+          <p class="reveal delay-2">Consultation through setup, handled by one studio — floral design, vessels, and ceremony details considered together.</p>
+          <div class="occasion-list reveal delay-2">
+            <div>Weddings across faiths &amp; cultures <span>Mandap · Nikah · Church</span></div>
+            <div>Half-saree &amp; coming-of-age <span>From $950</span></div>
+            <div>Corporate &amp; hospitality <span>From $400</span></div>
+          </div>
+          <a class="button light reveal" href="#contact">Plan an Occasion</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="story" id="story">
+      <div class="container story-grid">
+        <div class="story-copy">
+          <p class="eyebrow reveal">Our philosophy</p>
+          <h2 class="reveal delay-1">Rooted in tradition.<br><em>Made for today.</em></h2>
+          <p class="reveal delay-2">A thoughtful floral house should know both the language of ceremony and the intimacy of an ordinary table. Every stem is selected for meaning, season, and feeling.</p>
+        </div>
+        <div class="story-image reveal delay-1">
+          <img src="assets/reference/florist-hero.jpg" alt="A hand-tied arrangement of peach roses and eucalyptus" loading="lazy">
+          <div class="story-quote">“Beauty does not need to be loud. It only needs to be true to the moment.”</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="experiences" id="experiences">
+      <div class="container">
+        <p class="eyebrow reveal">The studio experience</p>
+        <div class="collection-head">
+          <h2 class="reveal">Come in.<br><em>Slow down.</em></h2>
+          <p class="reveal delay-1">Spend time among the stems through a consultation, workshop, or seasonal flower subscription.</p>
+        </div>
+        <div class="experience-grid">
+          <article class="experience reveal"><span>01 / 03</span><h3>Bouquet Studio</h3><p>Monthly workshop evenings — seasonal stems, technique, and tea.</p><strong>$75 per seat</strong></article>
+          <article class="experience reveal delay-1"><span>02 / 03</span><h3>Consultations</h3><p>Wedding and ceremony planning with family customs and a shared palette.</p><strong>Complimentary</strong></article>
+          <article class="experience reveal delay-2"><span>03 / 03</span><h3>Subscriptions</h3><p>A considered table for home or office, with weekly fresh arrangements.</p><strong>From $120 per month</strong></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="calendar">
+      <div class="container">
+        <p class="eyebrow reveal">The calendar</p>
+        <div class="collection-head"><h2 class="reveal">Ready for<br><em>every occasion.</em></h2><p class="reveal delay-1">Pre-orders open four to six weeks before each occasion.</p></div>
+        <div class="calendar-grid">
+          <div class="calendar-row reveal"><span class="number">01</span><h3>Diwali</h3><p>Torans, diya arrangements, and festival florals</p><a href="#contact">Pre-order</a></div>
+          <div class="calendar-row reveal"><span class="number">02</span><h3>Eid</h3><p>Majlis tables and thoughtful gifting baskets</p><a href="#contact">Pre-order</a></div>
+          <div class="calendar-row reveal"><span class="number">03</span><h3>Nowruz</h3><p>Haft-sin tables, hyacinth, tulip, and seasonal stems</p><a href="#contact">Pre-order</a></div>
+          <div class="calendar-row reveal"><span class="number">04</span><h3>Kwanzaa &amp; Christmas</h3><p>Kinara tables, evergreen, and warm red accents</p><a href="#contact">Pre-order</a></div>
+          <div class="calendar-row reveal"><span class="number">05</span><h3>Wedding Season</h3><p>All faiths and traditions, planned around your day</p><a href="#contact">Enquire</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="contact-copy">
+        <p class="eyebrow reveal">Enquiries</p>
+        <h2 class="reveal delay-1">Begin a<br><em>conversation.</em></h2>
+        <p class="reveal delay-2">A Tuesday bouquet, a festival pre-order, a wedding in any tradition, or a workshop seat — tell us what you are imagining.</p>
+        <form id="enquiryForm" class="reveal delay-2">
+          <div class="form-row">
+            <div class="field"><label for="name">Name</label><input id="name" name="name" required autocomplete="name" placeholder="Your name"></div>
+            <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+          </div>
+          <div class="field"><label for="interest">Interest</label><select id="interest" name="interest"><option>Everyday or weekly bouquets</option><option>Ritual &amp; puja order</option><option>Wedding or ceremony</option><option>Festival or cultural celebration</option><option>Vessels, baskets &amp; gifting</option><option>Bouquet studio workshop</option><option>Corporate subscription</option></select></div>
+          <div class="field"><label for="message">Details &amp; dates</label><textarea id="message" name="message" rows="3" placeholder="Date, venue, tradition, approximate budget…"></textarea></div>
+          <button class="button" type="submit">Send Enquiry</button>
+          <div class="form-status" id="formStatus" role="status"></div>
         </form>
       </div>
-      <aside class="cinfo rv d2">
-        <div class="ci"><div class="cl">Studio</div><div class="cv">Loudoun County, Virginia<small>Address announced Spring 2027</small></div></div>
-        <div class="ci"><div class="cl">Email</div><div class="cv">hello@lotusandmarigold.com<small>Update to your real address</small></div></div>
-        <div class="ci"><div class="cl">Telephone</div><div class="cv">(000) 000-0000<small>Update to your real number</small></div></div>
-        <div class="ci"><div class="cl">Hours</div><div class="cv">Tue — Sun · 10 – 7<small>Monday closed · restock &amp; quiet day</small></div></div>
-      </aside>
+      <div class="contact-image"><img src="assets/reference/florist-arrangement.jpg" alt="Soft pink seasonal floral arrangement" loading="lazy"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <a class="brand" href="#top"><strong>Lotus &amp; Marigold</strong><small>Floral Atelier</small></a>
+      <nav aria-label="Footer navigation"><a href="#collections">Florals</a><a href="#occasion">Weddings</a><a href="#experiences">Classes</a><a href="#story">Journal</a></nav>
+      <span class="fine">© 2026 · Loudoun County, VA</span>
     </div>
-  </div>
-</section>
+  </footer>
 
-</main>
-
-<footer>
-  <div class="wrap frow">
-    <span class="wordmark">Lotus &amp; Marigold</span>
-    <nav>
-      <a href="#collections">Flowers</a>
-      <a href="#occasions">Occasions</a>
-      <a href="#experience">Studio</a>
-      <a href="#calendar">Calendar</a>
-    </nav>
-    <span class="fine">© 2026 · Loudoun County, VA</span>
-  </div>
-</footer>
-</div><!-- /canvas -->
-
-<script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.1,rootMargin:'0px 0px -40px 0px'});
-document.querySelectorAll('.rv').forEach(n=>io.observe(n));
-</script>
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    menuToggle.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      document.body.classList.toggle("menu-open", open);
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    });
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      document.body.classList.remove("menu-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    }));
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .12, rootMargin: "0px 0px -40px" });
+    document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
+    document.getElementById("enquiryForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const data = new FormData(event.currentTarget);
+      const subject = encodeURIComponent("Website enquiry — " + data.get("interest"));
+      const body = encodeURIComponent("Name: " + data.get("name") + "\nEmail: " + data.get("email") + "\n\n" + data.get("message"));
+      document.getElementById("formStatus").textContent = "Opening your email application…";
+      window.location.href = "mailto:hello@lotusandmarigold.com?subject=" + subject + "&body=" + body;
+    });
+  </script>
 </body>
 </html>
