@@ -1,360 +1,995 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lotus &amp; Marigold | Advanced Business Planner</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--saffron:#6f7d63;--marigold:#8a9779;--deep-green:#1c1b19;--leaf:#5f6b55;--cream:#faf8f4;--ink:#1c1b19;--muted:#6e6a62;--line:#e4dfd6;--rose:#a02c2c;--yellow:#f7f3e7;--yb:#d8cfb8;--good:#4d6b3f;--bad:#a02c2c}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55;font-size:15px}
-h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.2}
-.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
-header{position:sticky;top:0;z-index:50;background:rgba(250,248,244,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.head-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0;flex-wrap:wrap}
-.brand{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:1.45rem;letter-spacing:.01em;color:var(--deep-green)}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap}
-.btn{background:var(--saffron);color:#fff;padding:7px 16px;border-radius:999px;border:none;font-weight:600;font-size:.82rem;cursor:pointer;font-family:inherit}
-.btn:hover{filter:brightness(1.07)}
-.btn.ghost{background:#fffefb;color:var(--deep-green);border:1.5px solid var(--line)}
-.btn.ghost.on{background:var(--deep-green);color:#fff;border-color:var(--deep-green)}
-.tabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:8px}
-.tab{padding:8px 16px;border-radius:999px;border:none;background:transparent;font-family:inherit;font-weight:600;font-size:.86rem;color:var(--muted);cursor:pointer;white-space:nowrap}
-.tab.active{background:var(--deep-green);color:#fff}
-main{padding:26px 0 90px}
-.view{display:none}.view.active{display:block}
-h2.vt{font-size:2.1rem;font-weight:500;color:var(--deep-green);margin-bottom:4px}
-.lede{color:var(--muted);margin-bottom:22px;max-width:820px;font-size:.92rem}
-.panel{background:#fffefb;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:20px}
-.panel h3{color:var(--deep-green);font-size:1.35rem;font-weight:600;margin-bottom:12px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-bottom:20px}
-.kpi{background:#fffefb;border:1px solid var(--line);border-radius:14px;padding:16px}
-.kpi .l{font-size:.68rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:700}
-.kpi .v{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:1.75rem;margin-top:4px;color:var(--deep-green)}
-.kpi .v.bad{color:var(--bad)}.kpi .v.good{color:var(--good)}
-.kpi .s{font-size:.72rem;color:var(--muted);margin-top:3px}
-table{width:100%;border-collapse:collapse;font-size:.84rem}
-th{text-align:left;padding:8px 9px;border-bottom:2px solid var(--line);color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
-td{padding:6px 9px;border-bottom:1px solid var(--line);white-space:nowrap}
-td.num,th.num{text-align:right}
-.tscroll{overflow-x:auto}
-input.cell{width:88px;padding:4px 7px;border:1px solid var(--yb);background:var(--yellow);border-radius:7px;font-family:inherit;font-size:.82rem;text-align:right}
-input.cell:focus{outline:2px solid var(--saffron)}
-input.cell.wide{width:100%;min-width:160px;text-align:left}
-input.cell.mid{width:120px;text-align:left}
-input.cell.sm{width:58px}
-tr.neg td{color:var(--bad)}tr.pos td{color:var(--good)}
-select.cell{padding:4px 6px;border:1px solid var(--yb);background:var(--yellow);border-radius:7px;font-family:inherit;font-size:.8rem}
-.scenbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
-.scenbar .lab{font-size:.8rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
-.wb{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
-.wbcard{border-radius:14px;padding:18px;color:#fff}
-.wbcard.worst{background:linear-gradient(150deg,#4a3532,#2a1e1c)}
-.wbcard.best{background:linear-gradient(150deg,#37442f,#20281b)}
-.wbcard h3{font-size:1.25rem;font-weight:600;margin-bottom:8px}
-.wbcard .big{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:2.1rem}
-.wbcard .row{display:flex;justify-content:space-between;font-size:.82rem;padding:3px 0;opacity:.94}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:18px}
-.note{font-size:.75rem;color:var(--muted);margin-top:8px}
-.dyn{font-weight:700;color:var(--saffron)}
-.delrow{background:none;border:none;color:var(--rose);cursor:pointer;font-size:.95rem}
-.loc{border-left:4px solid var(--saffron)}
-.loc h3{margin-bottom:6px}
-.pill{display:inline-block;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;background:rgba(110,106,98,.12);color:var(--leaf);padding:3px 10px;border-radius:999px;margin-left:8px}
-svg text{font-family:'Inter',sans-serif}
-@media(max-width:800px){.wb{grid-template-columns:1fr}}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lotus &amp; Marigold | Advanced Business Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --saffron: #6f7d63;
+      --marigold: #8a9779;
+      --deep-green: #1c1b19;
+      --leaf: #5f6b55;
+      --cream: #faf8f4;
+      --ink: #1c1b19;
+      --muted: #6e6a62;
+      --line: #e4dfd6;
+      --rose: #a02c2c;
+      --yellow: #f7f3e7;
+      --yb: #d8cfb8;
+      --good: #4d6b3f;
+      --bad: #a02c2c
+    }
 
-/* ---- EDITORIAL LUXE OVERRIDE (Salt+Less layout language) ---- */
-:root{--radius:2px}
-header{background:rgba(250,248,244,.95);box-shadow:none}
-.head-row{height:auto;padding:30px 0 16px;flex-direction:column;align-items:flex-start;gap:16px}
-.brand{font-size:2rem;font-weight:500;letter-spacing:.01em}
-.toolbar{gap:10px}
-.btn{border-radius:999px;padding:10px 24px;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:500}
-.btn:not(.ghost){background:var(--ink,#1c1b19);color:var(--cream,#faf8f4)}
-.btn.ghost{background:transparent;border:1px solid var(--line,#e4dfd6);color:var(--ink,#1c1b19)}
-.btn.ghost:hover,.btn.ghost.on{background:var(--ink,#1c1b19);color:var(--cream,#faf8f4);border-color:var(--ink,#1c1b19)}
-.tabs{gap:30px;border-bottom:1px solid var(--line,#e4dfd6);padding-bottom:0}
-.tab{background:transparent!important;color:var(--muted,#6e6a62);border-radius:0;padding:13px 2px 12px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;border-bottom:2px solid transparent;transition:color .3s,border-color .3s}
-.tab:hover{color:var(--ink,#1c1b19)}
-.tab.active{background:transparent!important;color:var(--ink,#1c1b19);border-bottom-color:var(--saffron,#6f7d63)}
-main{padding-top:52px}
-h1{font-size:clamp(2rem,4vw,2.8rem);font-weight:500;letter-spacing:-.01em}
-h2,.view-title,h2.vt{font-size:clamp(2.2rem,4.4vw,3.2rem);font-weight:500;letter-spacing:-.012em}
-h3{font-weight:600}
-.lede,.view-lede{font-size:.95rem;font-weight:300}
-.kpis,.cards{gap:1px;background:var(--line,#e4dfd6);border:1px solid var(--line,#e4dfd6);border-radius:var(--radius)}
-.kpi{background:var(--cream,#faf8f4);border:none;border-radius:0;padding:28px 24px}
-.kpi .l,.kpi .label{font-size:9.5px;letter-spacing:.26em;font-weight:500}
-.kpi .v,.kpi .value{font-size:2.3rem;font-weight:500;letter-spacing:-.01em}
-.kpi .s,.kpi .sub{font-size:.72rem}
-.panel,.assump-group,.loc{background:transparent;border:1px solid var(--line,#e4dfd6);border-radius:var(--radius);padding:32px 30px}
-.panel h3{font-size:1.55rem;font-weight:500;margin-bottom:16px}
-table{font-size:.86rem}
-th{font-size:9.5px;letter-spacing:.22em;font-weight:500;padding:10px}
-td{padding:10px;border-bottom:1px solid var(--line,#e4dfd6)}
-td.num,th.num{font-variant-numeric:tabular-nums}
-tbody tr:hover{background:#f7f3e7}
-input.cell,select.cell{background:transparent;border:none;border-bottom:1px solid var(--yb,#d8cfb8);border-radius:0;padding:4px 2px;transition:border-color .3s}
-input.cell:hover{border-bottom-color:var(--saffron,#6f7d63)}
-input.cell:focus,select.cell:focus{outline:none;border-bottom-color:var(--saffron,#6f7d63)}
-.verdict{border-radius:var(--radius);padding:32px 36px}
-.verdict strong{font-size:1.85rem;font-weight:500;font-style:italic;letter-spacing:-.01em}
-.wbcard{border-radius:var(--radius)}
-.wbcard .big{font-size:2.5rem;font-weight:500}
-.wbcard h3{font-size:1.2rem;font-weight:500}
-.scenbar{gap:10px}
-.chk label{border-radius:999px;background:transparent;border:1px solid var(--line,#e4dfd6)}
-pre{border-radius:var(--radius);border:1px solid var(--line,#e4dfd6);background:#f7f3e7}
-.ph{background:#eef0ea;color:#3d4a35;border-radius:2px}
-.pill{background:#eef0ea;color:#3d4a35}
-.note,.hint,.footnote{font-size:.72rem}
-.tscroll{border:1px solid var(--line,#e4dfd6);border-radius:var(--radius)}
-svg polyline{stroke:var(--saffron,#6f7d63)}
-@media(max-width:760px){.head-row{padding:20px 0 12px}.tabs{gap:18px;overflow-x:auto}}
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
 
-/* ---- NUMERAL FIX: lining tabular Inter for all data figures ---- */
-.kpi .v,.kpi .value,.wbcard .big,td.num,th.num,.num,input.cell,select.cell,pre,.fest-row .fno,.coll .price,.price{
-  font-family:'Inter',system-ui,sans-serif;
-  font-variant-numeric:lining-nums tabular-nums;
-  font-feature-settings:"lnum" 1,"tnum" 1;
-}
-.kpi .v,.kpi .value{font-weight:600;font-size:1.85rem;letter-spacing:-.02em;line-height:1.15;overflow-wrap:break-word}
-.kpi .v.vtxt,.kpi .value.vtxt{font-size:1.02rem;font-weight:500;letter-spacing:0;line-height:1.4}
-.wbcard .big{font-weight:600;font-size:2.05rem;letter-spacing:-.02em}
-td.num,th.num{font-weight:500}
-</style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.55;
+      font-size: 15px
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+      line-height: 1.2
+    }
+
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 22px
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 248, 244, .96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line)
+    }
+
+    .head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 10px 0;
+      flex-wrap: wrap
+    }
+
+    .brand {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: 1.45rem;
+      letter-spacing: .01em;
+      color: var(--deep-green)
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .btn {
+      background: var(--saffron);
+      color: #fff;
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: none;
+      font-weight: 600;
+      font-size: .82rem;
+      cursor: pointer;
+      font-family: inherit
+    }
+
+    .btn:hover {
+      filter: brightness(1.07)
+    }
+
+    .btn.ghost {
+      background: #fffefb;
+      color: var(--deep-green);
+      border: 1.5px solid var(--line)
+    }
+
+    .btn.ghost.on {
+      background: var(--deep-green);
+      color: #fff;
+      border-color: var(--deep-green)
+    }
+
+    .tabs {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      padding-bottom: 8px
+    }
+
+    .tab {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: .86rem;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap
+    }
+
+    .tab.active {
+      background: var(--deep-green);
+      color: #fff
+    }
+
+    main {
+      padding: 26px 0 90px
+    }
+
+    .view {
+      display: none
+    }
+
+    .view.active {
+      display: block
+    }
+
+    h2.vt {
+      font-size: 2.1rem;
+      font-weight: 500;
+      color: var(--deep-green);
+      margin-bottom: 4px
+    }
+
+    .lede {
+      color: var(--muted);
+      margin-bottom: 22px;
+      max-width: 820px;
+      font-size: .92rem
+    }
+
+    .panel {
+      background: #fffefb;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 20px
+    }
+
+    .panel h3 {
+      color: var(--deep-green);
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin-bottom: 12px
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px
+    }
+
+    .kpi {
+      background: #fffefb;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px
+    }
+
+    .kpi .l {
+      font-size: .68rem;
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      color: var(--muted);
+      font-weight: 700
+    }
+
+    .kpi .v {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: 1.75rem;
+      margin-top: 4px;
+      color: var(--deep-green)
+    }
+
+    .kpi .v.bad {
+      color: var(--bad)
+    }
+
+    .kpi .v.good {
+      color: var(--good)
+    }
+
+    .kpi .s {
+      font-size: .72rem;
+      color: var(--muted);
+      margin-top: 3px
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .84rem
+    }
+
+    th {
+      text-align: left;
+      padding: 8px 9px;
+      border-bottom: 2px solid var(--line);
+      color: var(--muted);
+      font-size: .68rem;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      white-space: nowrap
+    }
+
+    td {
+      padding: 6px 9px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap
+    }
+
+    td.num,
+    th.num {
+      text-align: right
+    }
+
+    .tscroll {
+      overflow-x: auto
+    }
+
+    input.cell {
+      width: 88px;
+      padding: 4px 7px;
+      border: 1px solid var(--yb);
+      background: var(--yellow);
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: .82rem;
+      text-align: right
+    }
+
+    input.cell:focus {
+      outline: 2px solid var(--saffron)
+    }
+
+    input.cell.wide {
+      width: 100%;
+      min-width: 160px;
+      text-align: left
+    }
+
+    input.cell.mid {
+      width: 120px;
+      text-align: left
+    }
+
+    input.cell.sm {
+      width: 58px
+    }
+
+    tr.neg td {
+      color: var(--bad)
+    }
+
+    tr.pos td {
+      color: var(--good)
+    }
+
+    select.cell {
+      padding: 4px 6px;
+      border: 1px solid var(--yb);
+      background: var(--yellow);
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: .8rem
+    }
+
+    .scenbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      align-items: center
+    }
+
+    .scenbar .lab {
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .08em
+    }
+
+    .wb {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px
+    }
+
+    .wbcard {
+      border-radius: 14px;
+      padding: 18px;
+      color: #fff
+    }
+
+    .wbcard.worst {
+      background: linear-gradient(150deg, #4a3532, #2a1e1c)
+    }
+
+    .wbcard.best {
+      background: linear-gradient(150deg, #37442f, #20281b)
+    }
+
+    .wbcard h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 8px
+    }
+
+    .wbcard .big {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: 2.1rem
+    }
+
+    .wbcard .row {
+      display: flex;
+      justify-content: space-between;
+      font-size: .82rem;
+      padding: 3px 0;
+      opacity: .94
+    }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 18px
+    }
+
+    .note {
+      font-size: .75rem;
+      color: var(--muted);
+      margin-top: 8px
+    }
+
+    .dyn {
+      font-weight: 700;
+      color: var(--saffron)
+    }
+
+    .delrow {
+      background: none;
+      border: none;
+      color: var(--rose);
+      cursor: pointer;
+      font-size: .95rem
+    }
+
+    .loc {
+      border-left: 4px solid var(--saffron)
+    }
+
+    .loc h3 {
+      margin-bottom: 6px
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: .68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      background: rgba(110, 106, 98, .12);
+      color: var(--leaf);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-left: 8px
+    }
+
+    svg text {
+      font-family: 'Inter', sans-serif
+    }
+
+    @media(max-width:800px) {
+      .wb {
+        grid-template-columns: 1fr
+      }
+    }
+
+    /* ---- EDITORIAL LUXE OVERRIDE (Salt+Less layout language) ---- */
+    :root {
+      --radius: 2px
+    }
+
+    header {
+      background: rgba(250, 248, 244, .95);
+      box-shadow: none
+    }
+
+    .head-row {
+      height: auto;
+      padding: 30px 0 16px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px
+    }
+
+    .brand {
+      font-size: 2rem;
+      font-weight: 500;
+      letter-spacing: .01em
+    }
+
+    .toolbar {
+      gap: 10px
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 10px 24px;
+      font-size: 10.5px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      font-weight: 500
+    }
+
+    .btn:not(.ghost) {
+      background: var(--ink, #1c1b19);
+      color: var(--cream, #faf8f4)
+    }
+
+    .btn.ghost {
+      background: transparent;
+      border: 1px solid var(--line, #e4dfd6);
+      color: var(--ink, #1c1b19)
+    }
+
+    .btn.ghost:hover,
+    .btn.ghost.on {
+      background: var(--ink, #1c1b19);
+      color: var(--cream, #faf8f4);
+      border-color: var(--ink, #1c1b19)
+    }
+
+    .tabs {
+      gap: 30px;
+      border-bottom: 1px solid var(--line, #e4dfd6);
+      padding-bottom: 0
+    }
+
+    .tab {
+      background: transparent !important;
+      color: var(--muted, #6e6a62);
+      border-radius: 0;
+      padding: 13px 2px 12px;
+      font-size: 10.5px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      font-weight: 500;
+      border-bottom: 2px solid transparent;
+      transition: color .3s, border-color .3s
+    }
+
+    .tab:hover {
+      color: var(--ink, #1c1b19)
+    }
+
+    .tab.active {
+      background: transparent !important;
+      color: var(--ink, #1c1b19);
+      border-bottom-color: var(--saffron, #6f7d63)
+    }
+
+    main {
+      padding-top: 52px
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 500;
+      letter-spacing: -.01em
+    }
+
+    h2,
+    .view-title,
+    h2.vt {
+      font-size: clamp(2.2rem, 4.4vw, 3.2rem);
+      font-weight: 500;
+      letter-spacing: -.012em
+    }
+
+    h3 {
+      font-weight: 600
+    }
+
+    .lede,
+    .view-lede {
+      font-size: .95rem;
+      font-weight: 300
+    }
+
+    .kpis,
+    .cards {
+      gap: 1px;
+      background: var(--line, #e4dfd6);
+      border: 1px solid var(--line, #e4dfd6);
+      border-radius: var(--radius)
+    }
+
+    .kpi {
+      background: var(--cream, #faf8f4);
+      border: none;
+      border-radius: 0;
+      padding: 28px 24px
+    }
+
+    .kpi .l,
+    .kpi .label {
+      font-size: 9.5px;
+      letter-spacing: .26em;
+      font-weight: 500
+    }
+
+    .kpi .v,
+    .kpi .value {
+      font-size: 2.3rem;
+      font-weight: 500;
+      letter-spacing: -.01em
+    }
+
+    .kpi .s,
+    .kpi .sub {
+      font-size: .72rem
+    }
+
+    .panel,
+    .assump-group,
+    .loc {
+      background: transparent;
+      border: 1px solid var(--line, #e4dfd6);
+      border-radius: var(--radius);
+      padding: 32px 30px
+    }
+
+    .panel h3 {
+      font-size: 1.55rem;
+      font-weight: 500;
+      margin-bottom: 16px
+    }
+
+    table {
+      font-size: .86rem
+    }
+
+    th {
+      font-size: 9.5px;
+      letter-spacing: .22em;
+      font-weight: 500;
+      padding: 10px
+    }
+
+    td {
+      padding: 10px;
+      border-bottom: 1px solid var(--line, #e4dfd6)
+    }
+
+    td.num,
+    th.num {
+      font-variant-numeric: tabular-nums
+    }
+
+    tbody tr:hover {
+      background: #f7f3e7
+    }
+
+    input.cell,
+    select.cell {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--yb, #d8cfb8);
+      border-radius: 0;
+      padding: 4px 2px;
+      transition: border-color .3s
+    }
+
+    input.cell:hover {
+      border-bottom-color: var(--saffron, #6f7d63)
+    }
+
+    input.cell:focus,
+    select.cell:focus {
+      outline: none;
+      border-bottom-color: var(--saffron, #6f7d63)
+    }
+
+    .verdict {
+      border-radius: var(--radius);
+      padding: 32px 36px
+    }
+
+    .verdict strong {
+      font-size: 1.85rem;
+      font-weight: 500;
+      font-style: italic;
+      letter-spacing: -.01em
+    }
+
+    .wbcard {
+      border-radius: var(--radius)
+    }
+
+    .wbcard .big {
+      font-size: 2.5rem;
+      font-weight: 500
+    }
+
+    .wbcard h3 {
+      font-size: 1.2rem;
+      font-weight: 500
+    }
+
+    .scenbar {
+      gap: 10px
+    }
+
+    .chk label {
+      border-radius: 999px;
+      background: transparent;
+      border: 1px solid var(--line, #e4dfd6)
+    }
+
+    pre {
+      border-radius: var(--radius);
+      border: 1px solid var(--line, #e4dfd6);
+      background: #f7f3e7
+    }
+
+    .ph {
+      background: #eef0ea;
+      color: #3d4a35;
+      border-radius: 2px
+    }
+
+    .pill {
+      background: #eef0ea;
+      color: #3d4a35
+    }
+
+    .note,
+    .hint,
+    .footnote {
+      font-size: .72rem
+    }
+
+    .tscroll {
+      border: 1px solid var(--line, #e4dfd6);
+      border-radius: var(--radius)
+    }
+
+    svg polyline {
+      stroke: var(--saffron, #6f7d63)
+    }
+
+    @media(max-width:760px) {
+      .head-row {
+        padding: 20px 0 12px
+      }
+
+      .tabs {
+        gap: 18px;
+        overflow-x: auto
+      }
+    }
+
+    /* ---- NUMERAL FIX: lining tabular Inter for all data figures ---- */
+    .kpi .v,
+    .kpi .value,
+    .wbcard .big,
+    td.num,
+    th.num,
+    .num,
+    input.cell,
+    select.cell,
+    pre,
+    .fest-row .fno,
+    .coll .price,
+    .price {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1;
+    }
+
+    .kpi .v,
+    .kpi .value {
+      font-weight: 600;
+      font-size: 1.85rem;
+      letter-spacing: -.02em;
+      line-height: 1.15;
+      overflow-wrap: break-word
+    }
+
+    .kpi .v.vtxt,
+    .kpi .value.vtxt {
+      font-size: 1.02rem;
+      font-weight: 500;
+      letter-spacing: 0;
+      line-height: 1.4
+    }
+
+    .wbcard .big {
+      font-weight: 600;
+      font-size: 2.05rem;
+      letter-spacing: -.02em
+    }
+
+    td.num,
+    th.num {
+      font-weight: 500
+    }
+  </style>
 </head>
+
 <body>
-<header>
- <div class="wrap">
-  <div class="head-row">
-   <div class="brand">Lotus &amp; Marigold — Advanced Business Planner <span style="font-family:Inter;font-size:.7rem;color:var(--muted);font-weight:500">Loudoun County, VA · florist + puja studio</span></div>
-   <div class="toolbar">
-    <button class="btn ghost" id="btnSave">Save</button>
-    <button class="btn ghost" id="btnJSON">Backup JSON</button>
-    <button class="btn ghost" id="btnCSV">Cash-flow CSV</button>
-    <button class="btn ghost" id="btnReset">Reset</button>
-   </div>
-  </div>
-  <div class="tabs" id="tabs">
-   <button class="tab active" data-view="base">Base</button>
-   <button class="tab" data-view="drivers">Drivers</button>
-   <button class="tab" data-view="products">Collections</button>
-   <button class="tab" data-view="labor">Labor &amp; Fixed</button>
-   <button class="tab" data-view="cashflow">Cash Flow</button>
-   <button class="tab" data-view="funding">Funding</button>
-   <button class="tab" data-view="projection">Projection</button>
-   <button class="tab" data-view="sensitivity">Sensitivity</button>
-   <button class="tab" data-view="risk">Risk</button>
-   <button class="tab" data-view="locations">Locations</button>
-  </div>
- </div>
-</header>
-<main class="wrap">
- <section class="view active" id="view-base"></section>
- <section class="view" id="view-drivers"></section>
- <section class="view" id="view-products"></section>
- <section class="view" id="view-labor"></section>
- <section class="view" id="view-cashflow"></section>
- <section class="view" id="view-funding"></section>
- <section class="view" id="view-projection"></section>
- <section class="view" id="view-sensitivity"></section>
- <section class="view" id="view-risk"></section>
- <section class="view" id="view-locations"></section>
-</main>
-<script>
-"use strict";
-const MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-const fmt$=n=>(n<0?"-$":"$")+Math.abs(Math.round(n)).toLocaleString("en-US");
-const fmtP=n=>(n*100).toFixed(1).replace(/\.0$/,"")+"%";
-const fmtN=n=>Math.round(n).toLocaleString("en-US");
-function defaultState(){return{
- scen:"base",
- a:{budget:65000,firstMonth:"2027-04",numMonths:24,
-   retailOrders1:120,retailGrowth:.05,retailCap:450,avgOrder:65,
-   seasonal:[1,1.7,1,.75,.75,.9,1,1.1,1.4,.7,1.9,.9],
-   corpStart:4,corpNew:1,corpCap:12,corpFee:400,
-   eventStart:7,eventCount0:1,eventAdd:.25,eventCap:4,eventTicket:2500,
-   cogsRetail:.32,waste:.12,cogsEvents:.35,cardFee:.03,deliveryCost:5,
-   hinduRampMonths:9,hinduSeasonal:[1.2,.9,.7,.7,1.3,1.8,2,1.6,1.1,1.2,1,1.2],
-   payrollBurden:.10,tempCost:2500,tempMonths:[1,4,11],partnerPay:0,
-   cashReserve:10000},
- products:[
-  {name:"Signature & seasonal bouquets",price:85,qty:60,cogs:.35,start:1},
-  {name:"Date-night & gesture bouquets",price:65,qty:25,cogs:.35,start:1},
-  {name:"Bouquet subscriptions (home & office)",price:120,qty:20,cogs:.32,start:1},
-  {name:"Puja flowers",price:25,qty:40,cogs:.40,start:1},
-  {name:"Garlands (haar, mala)",price:45,qty:30,cogs:.35,start:1},
-  {name:"Murtis (idols)",price:60,qty:15,cogs:.50,start:1},
-  {name:"Festival kits",price:50,qty:10,cogs:.45,start:1},
-  {name:"Puja samagri",price:20,qty:50,cogs:.50,start:1},
-  {name:"Specialty vases & vessels",price:90,qty:12,cogs:.45,start:1},
-  {name:"Fruit & gourmet baskets",price:110,qty:10,cogs:.40,start:1},
-  {name:"African-diaspora celebration florals",price:150,qty:8,cogs:.40,start:2},
-  {name:"Middle Eastern & Persian arrangements",price:175,qty:8,cogs:.40,start:2},
-  {name:"Return gifts & favors",price:150,qty:6,cogs:.55,start:1},
-  {name:"Rangoli & torans",price:35,qty:15,cogs:.45,start:1},
-  {name:"Home puja decor",price:600,qty:2,cogs:.40,start:4},
-  {name:"Half-saree & coming-of-age packages",price:950,qty:2,cogs:.40,start:4},
-  {name:"Home gathering & table florals",price:140,qty:10,cogs:.38,start:4},
-  {name:"Puja packages",price:350,qty:2,cogs:.45,start:4},
-  {name:"Temple & community orders",price:800,qty:1,cogs:.40,start:4},
-  {name:"Wedding mandap & stage decor",price:3500,qty:.5,cogs:.40,start:7},
-  {name:"Weddings — nikah, church & civil",price:2800,qty:.5,cogs:.40,start:7},
-  {name:"Decor rentals",price:250,qty:3,cogs:.10,start:7},
-  {name:"Bouquet studio workshop seats",price:75,qty:12,cogs:.15,start:7}],
- startup:[
-  {name:"Business setup (LLC, license, insurance, partnership agreement)",low:1500,high:3000,used:2300},
-  {name:"Floral design course",low:1000,high:3000,used:2000},
-  {name:"Cooler, tools, vases, hard goods",low:8000,high:15000,used:11500},
-  {name:"Delivery vehicle (used) and branding",low:1000,high:8000,used:4500},
-  {name:"Website, online ordering, photography",low:2000,high:5000,used:3500},
-  {name:"Storefront deposit, first month's rent, light buildout",low:15000,high:35000,used:25000},
-  {name:"Opening inventory (flowers & hard goods)",low:6000,high:10000,used:8000},
-  {name:"Launch marketing",low:5000,high:8000,used:6500},
-  {name:"Murtis & puja items opening stock",low:4000,high:8000,used:6000},
-  {name:"Display shelves & glass case for murtis",low:1000,high:3000,used:2000},
-  {name:"Mandap, backdrop & brass rental pieces",low:3000,high:8000,used:5500}],
- labor:[
-  {role:"Lead floral designer",people:1,hrsWeek:25,rate:28},
-  {role:"Shop assistant",people:1,hrsWeek:30,rate:18}],
- fixed:[
-  {center:"Rent incl. CAM & taxes",cat:"Occupancy",per:3500},
-  {center:"Utilities (cooler 24/7)",cat:"Occupancy",per:500},
-  {center:"Insurance",cat:"Fixed",per:250},
-  {center:"Software, website, POS",cat:"Fixed",per:250},
-  {center:"Vehicle, fuel, maintenance",cat:"Fixed",per:400},
-  {center:"Phone & internet",cat:"Fixed",per:150},
-  {center:"Accounting & bookkeeping",cat:"Fixed",per:200},
-  {center:"Marketing (ongoing)",cat:"Marketing",per:1200},
-  {center:"Repairs & miscellaneous",cat:"Fixed",per:300}],
- risks:[
-  {factor:"Bridge funding gap unfilled",cat:"Financial",L:4,I:5,type:"cost",mag:.10,mit:"SBA microloan early; lease only after financing committed"},
-  {factor:"Flower spoilage above plan",cat:"Operations",L:3,I:3,type:"cost",mag:.05,mit:"Pre-order-driven purchasing; daily markdowns; cooler discipline"},
-  {factor:"Rent/lease above $3,500 estimate",cat:"Occupancy",L:3,I:4,type:"cost",mag:.15,mit:"3 real Loudoun quotes before committing; buildout cap in LOI"},
-  {factor:"Retail ramp slower than 5%/mo",cat:"Demand",L:3,I:4,type:"demand",mag:.15,mit:"Protect marketing budget; festival pre-orders de-risk volume"},
-  {factor:"Wedding/event ramp delayed",cat:"Demand",L:2,I:4,type:"demand",mag:.10,mit:"Rentals (90% margin) sell standalone; planner partnerships early"},
-  {factor:"Lead designer turnover",cat:"People",L:2,I:4,type:"cost",mag:.08,mit:"Cross-train one partner within 6 months"},
-  {factor:"Import/supply disruption (marigold, jasmine)",cat:"Supply",L:2,I:4,type:"cost",mag:.10,mit:"Two wholesalers minimum; domestic substitutes mapped"},
-  {factor:"Festival demand below plan",cat:"Demand",L:2,I:3,type:"demand",mag:.10,mit:"Temple bulk contracts signed pre-festival"}],
- proj:{years:5,growth:.08,inflation:.03,tax:.25,partners:3}};}
-let S=defaultState();
-try{const sv=localStorage.getItem("lm-florist-planner-v1");if(sv)S=JSON.parse(sv);}catch(e){}
-function getPath(p){return p.split(".").reduce((o,k)=>o[k],S);}
-function setPath(p,v){const ks=p.split(".");const o=ks.slice(0,-1).reduce((x,k)=>x[k],S);o[ks[ks.length-1]]=v;}
-function monthLabel(m){const[y0,m0]=S.a.firstMonth.split("-").map(Number);const d=new Date(y0,m0-1+(m-1),1);return MN[d.getMonth()]+" "+d.getFullYear();}
-function calIdx(m){const[y0,m0]=S.a.firstMonth.split("-").map(Number);return new Date(y0,m0-1+(m-1),1).getMonth();}
-function aprIdx(m){return (calIdx(m)-3+12)%12;}
-const SCEN={base:{d:1,c:1,label:"Base"},downside:{d:.85,c:1.05,label:"Downside — demand −15%, costs +5%"},stress:{d:.70,c:1.10,label:"Stress — demand −30%, costs +10%"},upside:{d:1.15,c:.95,label:"Upside — demand +15%, costs −5%"}};
-function riskMults(){
- let wd=1,wc=1;
- for(const r of S.risks){if(r.type==="demand")wd*=(1-r.mag);else wc*=(1+r.mag);}
- return{wd,wc};
-}
-function compute(dem,cst,noBE){
- const a=S.a;
- const startupTotal=S.startup.reduce((s,r)=>s+(+r.used||0),0);
- const openingCash=a.budget-startupTotal;
- const loadedWk=S.labor.reduce((s,r)=>s+r.people*r.hrsWeek*r.rate,0);
- const baseWages=loadedWk*52/12*(1+a.payrollBurden)+(+a.partnerPay||0);
- const overhead=S.fixed.reduce((s,r)=>s+(+r.per||0),0);
- const occupancy=S.fixed.filter(r=>r.cat==="Occupancy").reduce((s,r)=>s+(+r.per||0),0);
- let cash=openingCash,cumPl=0,minCumPl=0;const rows=[];
- let tSales=0,tCogs=0,tLab=0,tOcc=0,tFix=0,tFees=0;
- for(let m=1;m<=a.numMonths;m++){
-  const seas=a.seasonal[aprIdx(m)];
-  const raw=a.retailOrders1*Math.pow(1+a.retailGrowth,m-1);
-  const orders=Math.round(Math.min(a.retailCap,raw)*seas*dem);
-  const retailRev=orders*a.avgOrder;
-  const cc=m>=a.corpStart?Math.min(a.corpCap,(m-a.corpStart+1)*a.corpNew):0;
-  const corpRev=cc*a.corpFee*dem;
-  const ev=m>=a.eventStart?Math.min(a.eventCap,a.eventCount0+(m-a.eventStart)*a.eventAdd):0;
-  const evRev=ev*a.eventTicket*dem;
-  const act=S.products.filter(p=>m>=p.start);
-  const actRev=act.reduce((s,p)=>s+p.price*p.qty,0);
-  const actCogs=actRev?act.reduce((s,p)=>s+p.price*p.qty*p.cogs,0)/actRev:0;
-  const hinduRev=actRev*Math.min(1,m/a.hinduRampMonths)*a.hinduSeasonal[aprIdx(m)]*dem;
-  const totalIn=retailRev+corpRev+evRev+hinduRev;
-  const flowerMat=((retailRev+corpRev)*a.cogsRetail*(1+a.waste)+evRev*a.cogsEvents)*cst;
-  const hinduCost=hinduRev*actCogs*cst;
-  const fees=totalIn*a.cardFee+orders*a.deliveryCost;
-  const wages=(baseWages+(a.tempMonths.includes(calIdx(m))?+a.tempCost:0))*cst;
-  const oh=overhead*cst;
-  const totalOut=flowerMat+hinduCost+fees+wages+oh;
-  const pl=totalIn-totalOut;cash+=pl;cumPl+=pl;minCumPl=Math.min(minCumPl,cumPl);
-  tSales+=totalIn;tCogs+=flowerMat+hinduCost;tLab+=wages;tOcc+=occupancy*cst;tFix+=(overhead-occupancy)*cst;tFees+=fees;
-  rows.push({m,label:monthLabel(m),seas,orders,retailRev,corpCount:cc,corpRev,evCount:ev,evRev,hinduRev,totalIn,flowerMat,hinduCost,fees,wages,oh,totalOut,pl,cash,cumPl});
- }
- const minRow=rows.reduce((b,r)=>r.cash<b.cash?r:b,rows[0]);
- const y1=rows.slice(0,12).reduce((s,r)=>s+r.pl,0);
- const y2=rows.slice(12,24).reduce((s,r)=>s+r.pl,0);
- const reqCapital=startupTotal+Math.max(0,-minCumPl);
- const riskScore=S.risks.length?Math.round(100*S.risks.reduce((s,r)=>s+r.L*r.I,0)/(S.risks.length*25)):0;
- // break-even: multiplier k on retail volume making 24-mo cumulative P/L = 0
- let beK=null;
- if(!noBE){let lo=.05,hi=6;
-  const f=k=>compute(k,cst,true).totals.pl;
-  if(f(1)<0&&f(hi)>0){for(let i=0;i<40;i++){const mid=(lo+hi)/2;f(mid)<0?lo=mid:hi=mid;}beK=(lo+hi)/2;}
-  else if(f(1)>=0){beK=1;}}
- return{rows,startupTotal,openingCash,baseWages,overhead,occupancy,minRow,minCumPl,y1,y2,reqCapital,riskScore,beK,
-  totals:{sales:tSales,cogs:tCogs,lab:tLab,occ:tOcc,fix:tFix,fees:tFees,pl:tSales-tCogs-tLab-tOcc-tFix-tFees},
-  firstPositive:rows.find(r=>r.pl>0),firstCashPositive:rows.find(r=>r.cash>0),endCash:rows[rows.length-1].cash};
-}
-function current(){const sc=SCEN[S.scen];return compute(sc.d,sc.c);}
-/* ---------- render helpers ---------- */
-function inp(path,val,cls,type,step){return `<input class="cell ${cls||""}" type="${type||"number"}" ${step?`step="${step}"`:"step=any"} data-path="${path}" value="${val}">`;}
-function tinp(path,val,cls){return `<input class="cell ${cls||""}" type="text" data-path="${path}" value="${String(val).replace(/"/g,'&quot;')}">`;}
-function kpi(l,v,cls,s){const t=/[A-Za-z]{2,}/.test(String(v))&&!/\d/.test(String(v))?" vtxt":"";return `<div class="kpi"><div class="l">${l}</div><div class="v ${cls||""}${t}">${v}</div><div class="s">${s||""}</div></div>`;}
-/* ---------- BASE ---------- */
-function renderBase(){
- const R=current(),T=R.totals,sc=SCEN[S.scen];
- const rm=riskMults();
- const W=compute(rm.wd,rm.wc),B=compute(SCEN.upside.d,SCEN.upside.c);
- const chart=(rows)=>{const Wd=1100,H=240,P=38;const cs=rows.map(r=>r.cash);const mn=Math.min(0,...cs),mx=Math.max(0,...cs);
-  const x=i=>P+i*(Wd-2*P)/Math.max(1,rows.length-1),y=c=>H-P-(c-mn)*(H-2*P)/((mx-mn)||1);
-  return `<svg width="100%" height="240" viewBox="0 0 ${Wd} ${H}" preserveAspectRatio="none">
-   <line x1="${P}" y1="${y(0)}" x2="${Wd-P}" y2="${y(0)}" stroke="#a02c2c" stroke-dasharray="6 5" stroke-width="1.5"/>
-   <polyline points="${rows.map((r,i)=>`${x(i).toFixed(1)},${y(r.cash).toFixed(1)}`).join(" ")}" fill="none" stroke="#6f7d63" stroke-width="3" stroke-linejoin="round"/>
-   ${rows.map((r,i)=>i%3===0?`<text x="${x(i)}" y="${H-6}" font-size="11" fill="#6e6a62" text-anchor="middle">${r.label}</text>`:"").join("")}
-   <text x="${P-4}" y="${y(mx)+4}" font-size="11" fill="#6e6a62" text-anchor="end">${fmt$(mx)}</text>
-   <text x="${P-4}" y="${y(mn)+4}" font-size="11" fill="#6e6a62" text-anchor="end">${fmt$(mn)}</text></svg>`;};
- el("view-base").innerHTML=`
+  <header>
+    <div class="wrap">
+      <div class="head-row">
+        <div class="brand">Lotus &amp; Marigold — Advanced Business Planner <span
+            style="font-family:Inter;font-size:.7rem;color:var(--muted);font-weight:500">Loudoun County, VA · florist +
+            puja studio</span></div>
+        <div class="toolbar">
+          <button class="btn ghost" id="btnSave">Save</button>
+          <button class="btn ghost" id="btnJSON">Backup JSON</button>
+          <button class="btn ghost" id="btnCSV">Cash-flow CSV</button>
+          <button class="btn ghost" id="btnReset">Reset</button>
+        </div>
+      </div>
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-view="base">Base</button>
+        <button class="tab" data-view="drivers">Drivers</button>
+        <button class="tab" data-view="products">Collections</button>
+        <button class="tab" data-view="labor">Labor &amp; Fixed</button>
+        <button class="tab" data-view="cashflow">Cash Flow</button>
+        <button class="tab" data-view="funding">Funding</button>
+        <button class="tab" data-view="projection">Projection</button>
+        <button class="tab" data-view="sensitivity">Sensitivity</button>
+        <button class="tab" data-view="risk">Risk</button>
+        <button class="tab" data-view="locations">Locations</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="view active" id="view-base"></section>
+    <section class="view" id="view-drivers"></section>
+    <section class="view" id="view-products"></section>
+    <section class="view" id="view-labor"></section>
+    <section class="view" id="view-cashflow"></section>
+    <section class="view" id="view-funding"></section>
+    <section class="view" id="view-projection"></section>
+    <section class="view" id="view-sensitivity"></section>
+    <section class="view" id="view-risk"></section>
+    <section class="view" id="view-locations"></section>
+  </main>
+  <script>
+    "use strict";
+    const MN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const fmt$ = n => (n < 0 ? "-$" : "$") + Math.abs(Math.round(n)).toLocaleString("en-US");
+    const fmtP = n => (n * 100).toFixed(1).replace(/\.0$/, "") + "%";
+    const fmtN = n => Math.round(n).toLocaleString("en-US");
+    function defaultState() {
+      return {
+        scen: "base",
+        a: {
+          budget: 65000, firstMonth: "2027-04", numMonths: 24,
+          retailOrders1: 120, retailGrowth: .05, retailCap: 450, avgOrder: 65,
+          seasonal: [1, 1.7, 1, .75, .75, .9, 1, 1.1, 1.4, .7, 1.9, .9],
+          corpStart: 4, corpNew: 1, corpCap: 12, corpFee: 400,
+          eventStart: 7, eventCount0: 1, eventAdd: .25, eventCap: 4, eventTicket: 2500,
+          cogsRetail: .32, waste: .12, cogsEvents: .35, cardFee: .03, deliveryCost: 5,
+          hinduRampMonths: 9, hinduSeasonal: [1.2, .9, .7, .7, 1.3, 1.8, 2, 1.6, 1.1, 1.2, 1, 1.2],
+          payrollBurden: .10, tempCost: 2500, tempMonths: [1, 4, 11], partnerPay: 0,
+          cashReserve: 10000
+        },
+        products: [
+          {name: "Signature & seasonal bouquets", price: 85, qty: 60, cogs: .35, start: 1},
+          {name: "Date-night & gesture bouquets", price: 65, qty: 25, cogs: .35, start: 1},
+          {name: "Bouquet subscriptions (home & office)", price: 120, qty: 20, cogs: .32, start: 1},
+          {name: "Puja flowers", price: 25, qty: 40, cogs: .40, start: 1},
+          {name: "Garlands (haar, mala)", price: 45, qty: 30, cogs: .35, start: 1},
+          {name: "Murtis (idols)", price: 60, qty: 15, cogs: .50, start: 1},
+          {name: "Festival kits", price: 50, qty: 10, cogs: .45, start: 1},
+          {name: "Puja samagri", price: 20, qty: 50, cogs: .50, start: 1},
+          {name: "Specialty vases & vessels", price: 90, qty: 12, cogs: .45, start: 1},
+          {name: "Fruit & gourmet baskets", price: 110, qty: 10, cogs: .40, start: 1},
+          {name: "African-diaspora celebration florals", price: 150, qty: 8, cogs: .40, start: 2},
+          {name: "Middle Eastern & Persian arrangements", price: 175, qty: 8, cogs: .40, start: 2},
+          {name: "Return gifts & favors", price: 150, qty: 6, cogs: .55, start: 1},
+          {name: "Rangoli & torans", price: 35, qty: 15, cogs: .45, start: 1},
+          {name: "Home puja decor", price: 600, qty: 2, cogs: .40, start: 4},
+          {name: "Half-saree & coming-of-age packages", price: 950, qty: 2, cogs: .40, start: 4},
+          {name: "Home gathering & table florals", price: 140, qty: 10, cogs: .38, start: 4},
+          {name: "Puja packages", price: 350, qty: 2, cogs: .45, start: 4},
+          {name: "Temple & community orders", price: 800, qty: 1, cogs: .40, start: 4},
+          {name: "Wedding mandap & stage decor", price: 3500, qty: .5, cogs: .40, start: 7},
+          {name: "Weddings — nikah, church & civil", price: 2800, qty: .5, cogs: .40, start: 7},
+          {name: "Decor rentals", price: 250, qty: 3, cogs: .10, start: 7},
+          {name: "Bouquet studio workshop seats", price: 75, qty: 12, cogs: .15, start: 7}],
+        startup: [
+          {name: "Business setup (LLC, license, insurance, partnership agreement)", low: 1500, high: 3000, used: 2300},
+          {name: "Floral design course", low: 1000, high: 3000, used: 2000},
+          {name: "Cooler, tools, vases, hard goods", low: 8000, high: 15000, used: 11500},
+          {name: "Delivery vehicle (used) and branding", low: 1000, high: 8000, used: 4500},
+          {name: "Website, online ordering, photography", low: 2000, high: 5000, used: 3500},
+          {name: "Storefront deposit, first month's rent, light buildout", low: 15000, high: 35000, used: 25000},
+          {name: "Opening inventory (flowers & hard goods)", low: 6000, high: 10000, used: 8000},
+          {name: "Launch marketing", low: 5000, high: 8000, used: 6500},
+          {name: "Murtis & puja items opening stock", low: 4000, high: 8000, used: 6000},
+          {name: "Display shelves & glass case for murtis", low: 1000, high: 3000, used: 2000},
+          {name: "Mandap, backdrop & brass rental pieces", low: 3000, high: 8000, used: 5500}],
+        labor: [
+          {role: "Lead floral designer", people: 1, hrsWeek: 25, rate: 28},
+          {role: "Shop assistant", people: 1, hrsWeek: 30, rate: 18}],
+        fixed: [
+          {center: "Rent incl. CAM & taxes", cat: "Occupancy", per: 3500},
+          {center: "Utilities (cooler 24/7)", cat: "Occupancy", per: 500},
+          {center: "Insurance", cat: "Fixed", per: 250},
+          {center: "Software, website, POS", cat: "Fixed", per: 250},
+          {center: "Vehicle, fuel, maintenance", cat: "Fixed", per: 400},
+          {center: "Phone & internet", cat: "Fixed", per: 150},
+          {center: "Accounting & bookkeeping", cat: "Fixed", per: 200},
+          {center: "Marketing (ongoing)", cat: "Marketing", per: 1200},
+          {center: "Repairs & miscellaneous", cat: "Fixed", per: 300}],
+        risks: [
+          {factor: "Bridge funding gap unfilled", cat: "Financial", L: 4, I: 5, type: "cost", mag: .10, mit: "SBA microloan early; lease only after financing committed"},
+          {factor: "Flower spoilage above plan", cat: "Operations", L: 3, I: 3, type: "cost", mag: .05, mit: "Pre-order-driven purchasing; daily markdowns; cooler discipline"},
+          {factor: "Rent/lease above $3,500 estimate", cat: "Occupancy", L: 3, I: 4, type: "cost", mag: .15, mit: "3 real Loudoun quotes before committing; buildout cap in LOI"},
+          {factor: "Retail ramp slower than 5%/mo", cat: "Demand", L: 3, I: 4, type: "demand", mag: .15, mit: "Protect marketing budget; festival pre-orders de-risk volume"},
+          {factor: "Wedding/event ramp delayed", cat: "Demand", L: 2, I: 4, type: "demand", mag: .10, mit: "Rentals (90% margin) sell standalone; planner partnerships early"},
+          {factor: "Lead designer turnover", cat: "People", L: 2, I: 4, type: "cost", mag: .08, mit: "Cross-train one partner within 6 months"},
+          {factor: "Import/supply disruption (marigold, jasmine)", cat: "Supply", L: 2, I: 4, type: "cost", mag: .10, mit: "Two wholesalers minimum; domestic substitutes mapped"},
+          {factor: "Festival demand below plan", cat: "Demand", L: 2, I: 3, type: "demand", mag: .10, mit: "Temple bulk contracts signed pre-festival"}],
+        proj: {years: 5, growth: .08, inflation: .03, tax: .25, partners: 3}
+      };
+    }
+    let S = defaultState();
+    try {const sv = localStorage.getItem("lm-florist-planner-v1"); if (sv) S = JSON.parse(sv);} catch (e) { }
+    function getPath(p) {return p.split(".").reduce((o, k) => o[k], S);}
+    function setPath(p, v) {const ks = p.split("."); const o = ks.slice(0, -1).reduce((x, k) => x[k], S); o[ks[ks.length - 1]] = v;}
+    function monthLabel(m) {const [y0, m0] = S.a.firstMonth.split("-").map(Number); const d = new Date(y0, m0 - 1 + (m - 1), 1); return MN[d.getMonth()] + " " + d.getFullYear();}
+    function calIdx(m) {const [y0, m0] = S.a.firstMonth.split("-").map(Number); return new Date(y0, m0 - 1 + (m - 1), 1).getMonth();}
+    function aprIdx(m) {return (calIdx(m) - 3 + 12) % 12;}
+    const SCEN = {base: {d: 1, c: 1, label: "Base"}, downside: {d: .85, c: 1.05, label: "Downside — demand −15%, costs +5%"}, stress: {d: .70, c: 1.10, label: "Stress — demand −30%, costs +10%"}, upside: {d: 1.15, c: .95, label: "Upside — demand +15%, costs −5%"}};
+    function riskMults() {
+      let wd = 1, wc = 1;
+      for (const r of S.risks) {if (r.type === "demand") wd *= (1 - r.mag); else wc *= (1 + r.mag);}
+      return {wd, wc};
+    }
+    function compute(dem, cst, noBE) {
+      const a = S.a;
+      const startupTotal = S.startup.reduce((s, r) => s + (+r.used || 0), 0);
+      const openingCash = a.budget - startupTotal;
+      const loadedWk = S.labor.reduce((s, r) => s + r.people * r.hrsWeek * r.rate, 0);
+      const baseWages = loadedWk * 52 / 12 * (1 + a.payrollBurden) + (+a.partnerPay || 0);
+      const overhead = S.fixed.reduce((s, r) => s + (+r.per || 0), 0);
+      const occupancy = S.fixed.filter(r => r.cat === "Occupancy").reduce((s, r) => s + (+r.per || 0), 0);
+      let cash = openingCash, cumPl = 0, minCumPl = 0; const rows = [];
+      let tSales = 0, tCogs = 0, tLab = 0, tOcc = 0, tFix = 0, tFees = 0;
+      for (let m = 1; m <= a.numMonths; m++) {
+        const seas = a.seasonal[aprIdx(m)];
+        const raw = a.retailOrders1 * Math.pow(1 + a.retailGrowth, m - 1);
+        const orders = Math.round(Math.min(a.retailCap, raw) * seas * dem);
+        const retailRev = orders * a.avgOrder;
+        const cc = m >= a.corpStart ? Math.min(a.corpCap, (m - a.corpStart + 1) * a.corpNew) : 0;
+        const corpRev = cc * a.corpFee * dem;
+        const ev = m >= a.eventStart ? Math.min(a.eventCap, a.eventCount0 + (m - a.eventStart) * a.eventAdd) : 0;
+        const evRev = ev * a.eventTicket * dem;
+        const act = S.products.filter(p => m >= p.start);
+        const actRev = act.reduce((s, p) => s + p.price * p.qty, 0);
+        const actCogs = actRev ? act.reduce((s, p) => s + p.price * p.qty * p.cogs, 0) / actRev : 0;
+        const hinduRev = actRev * Math.min(1, m / a.hinduRampMonths) * a.hinduSeasonal[aprIdx(m)] * dem;
+        const totalIn = retailRev + corpRev + evRev + hinduRev;
+        const flowerMat = ((retailRev + corpRev) * a.cogsRetail * (1 + a.waste) + evRev * a.cogsEvents) * cst;
+        const hinduCost = hinduRev * actCogs * cst;
+        const fees = totalIn * a.cardFee + orders * a.deliveryCost;
+        const wages = (baseWages + (a.tempMonths.includes(calIdx(m)) ? +a.tempCost : 0)) * cst;
+        const oh = overhead * cst;
+        const totalOut = flowerMat + hinduCost + fees + wages + oh;
+        const pl = totalIn - totalOut; cash += pl; cumPl += pl; minCumPl = Math.min(minCumPl, cumPl);
+        tSales += totalIn; tCogs += flowerMat + hinduCost; tLab += wages; tOcc += occupancy * cst; tFix += (overhead - occupancy) * cst; tFees += fees;
+        rows.push({m, label: monthLabel(m), seas, orders, retailRev, corpCount: cc, corpRev, evCount: ev, evRev, hinduRev, totalIn, flowerMat, hinduCost, fees, wages, oh, totalOut, pl, cash, cumPl});
+      }
+      const minRow = rows.reduce((b, r) => r.cash < b.cash ? r : b, rows[0]);
+      const y1 = rows.slice(0, 12).reduce((s, r) => s + r.pl, 0);
+      const y2 = rows.slice(12, 24).reduce((s, r) => s + r.pl, 0);
+      const reqCapital = startupTotal + Math.max(0, -minCumPl);
+      const riskScore = S.risks.length ? Math.round(100 * S.risks.reduce((s, r) => s + r.L * r.I, 0) / (S.risks.length * 25)) : 0;
+      // break-even: multiplier k on retail volume making 24-mo cumulative P/L = 0
+      let beK = null;
+      if (!noBE) {
+        let lo = .05, hi = 6;
+        const f = k => compute(k, cst, true).totals.pl;
+        if (f(1) < 0 && f(hi) > 0) {for (let i = 0; i < 40; i++) {const mid = (lo + hi) / 2; f(mid) < 0 ? lo = mid : hi = mid;} beK = (lo + hi) / 2;}
+        else if (f(1) >= 0) {beK = 1;}
+      }
+      return {
+        rows, startupTotal, openingCash, baseWages, overhead, occupancy, minRow, minCumPl, y1, y2, reqCapital, riskScore, beK,
+        totals: {sales: tSales, cogs: tCogs, lab: tLab, occ: tOcc, fix: tFix, fees: tFees, pl: tSales - tCogs - tLab - tOcc - tFix - tFees},
+        firstPositive: rows.find(r => r.pl > 0), firstCashPositive: rows.find(r => r.cash > 0), endCash: rows[rows.length - 1].cash
+      };
+    }
+    function current() {const sc = SCEN[S.scen]; return compute(sc.d, sc.c);}
+    /* ---------- render helpers ---------- */
+    function inp(path, val, cls, type, step) {return `<input class="cell ${cls || ""}" type="${type || "number"}" ${step ? `step="${step}"` : "step=any"} data-path="${path}" value="${val}">`;}
+    function tinp(path, val, cls) {return `<input class="cell ${cls || ""}" type="text" data-path="${path}" value="${String(val).replace(/"/g, '&quot;')}">`;}
+    function kpi(l, v, cls, s) {const t = /[A-Za-z]{2,}/.test(String(v)) && !/\d/.test(String(v)) ? " vtxt" : ""; return `<div class="kpi"><div class="l">${l}</div><div class="v ${cls || ""}${t}">${v}</div><div class="s">${s || ""}</div></div>`;}
+    /* ---------- BASE ---------- */
+    function renderBase() {
+      const R = current(), T = R.totals, sc = SCEN[S.scen];
+      const rm = riskMults();
+      const W = compute(rm.wd, rm.wc), B = compute(SCEN.upside.d, SCEN.upside.c);
+      const chart = (rows) => {
+        const Wd = 1100, H = 240, P = 38; const cs = rows.map(r => r.cash); const mn = Math.min(0, ...cs), mx = Math.max(0, ...cs);
+        const x = i => P + i * (Wd - 2 * P) / Math.max(1, rows.length - 1), y = c => H - P - (c - mn) * (H - 2 * P) / ((mx - mn) || 1);
+        return `<svg width="100%" height="240" viewBox="0 0 ${Wd} ${H}" preserveAspectRatio="none">
+   <line x1="${P}" y1="${y(0)}" x2="${Wd - P}" y2="${y(0)}" stroke="#a02c2c" stroke-dasharray="6 5" stroke-width="1.5"/>
+   <polyline points="${rows.map((r, i) => `${x(i).toFixed(1)},${y(r.cash).toFixed(1)}`).join(" ")}" fill="none" stroke="#6f7d63" stroke-width="3" stroke-linejoin="round"/>
+   ${rows.map((r, i) => i % 3 === 0 ? `<text x="${x(i)}" y="${H - 6}" font-size="11" fill="#6e6a62" text-anchor="middle">${r.label}</text>` : "").join("")}
+   <text x="${P - 4}" y="${y(mx) + 4}" font-size="11" fill="#6e6a62" text-anchor="end">${fmt$(mx)}</text>
+   <text x="${P - 4}" y="${y(mn) + 4}" font-size="11" fill="#6e6a62" text-anchor="end">${fmt$(mn)}</text></svg>`;
+      };
+      el("view-base").innerHTML = `
  <h2 class="vt">Base — live plan overview</h2>
  <p class="lede">Scenario: <b>${sc.label}</b>. All KPIs recompute from your current inputs on every tab.</p>
  <div class="scenbar"><span class="lab">Scenario</span>
-  ${Object.entries(SCEN).map(([k,v])=>`<button class="btn ghost ${S.scen===k?"on":""}" data-scen="${k}">${v.label.split("—")[0].trim()}</button>`).join("")}
+  ${Object.entries(SCEN).map(([k, v]) => `<button class="btn ghost ${S.scen === k ? "on" : ""}" data-scen="${k}">${v.label.split("—")[0].trim()}</button>`).join("")}
  </div>
  <div class="kpis">
-  ${kpi("Sales (24-mo)",fmt$(T.sales),"",`avg ${fmt$(T.sales/S.a.numMonths)}/mo`)}
-  ${kpi("Op. profit (24-mo)",fmt$(T.pl),T.pl<0?"bad":"good","Sales − COGS − labor − occupancy − fixed − fees")}
-  ${kpi("Op. margin",fmtP(T.sales?T.pl/T.sales:0),"","Op. profit ÷ sales")}
-  ${kpi("Labor % of sales",fmtP(T.sales?T.lab/T.sales:0),"","Loaded payroll ÷ sales")}
-  ${kpi("COGS %",fmtP(T.sales?T.cogs/T.sales:0),"","Flowers, materials & puja product costs")}
-  ${kpi("Contribution buffer",fmt$(T.sales-T.cogs-T.lab-T.occ-T.fix),"","Before fees & profit")}
-  ${kpi("Break-even retail volume",R.beK?(R.beK<=1?"at or below plan":(R.beK*S.a.retailOrders1).toFixed(0)+" orders/mo (×"+R.beK.toFixed(2)+")"):"beyond 6× plan",R.beK&&R.beK<=1?"good":"bad","Month-1 orders needed for 24-mo cumulative P/L = 0")}
-  ${kpi("Funding need",fmt$(R.reqCapital+S.a.cashReserve),"",`startup ${fmt$(R.startupTotal)} + early losses + reserve ${fmt$(S.a.cashReserve)}`)}
-  ${kpi("Gap / surplus vs budget",fmt$(S.a.budget-(R.reqCapital+S.a.cashReserve)),S.a.budget-(R.reqCapital+S.a.cashReserve)<0?"bad":"good",`budget ${fmt$(S.a.budget)}`)}
-  ${kpi("Y1 trough (bank)",fmt$(R.minRow.cash),R.minRow.cash<0?"bad":"good",R.minRow.label)}
-  ${kpi("Risk score 0–100",R.riskScore,R.riskScore>50?"bad":"","From Risk tab (likelihood × impact)")}
-  ${kpi("Y1 / Y2 P&L",fmt$(R.y1)+" / "+fmt$(R.y2),R.y1<0?"bad":"good","")}
+  ${kpi("Sales (24-mo)", fmt$(T.sales), "", `avg ${fmt$(T.sales / S.a.numMonths)}/mo`)}
+  ${kpi("Op. profit (24-mo)", fmt$(T.pl), T.pl < 0 ? "bad" : "good", "Sales − COGS − labor − occupancy − fixed − fees")}
+  ${kpi("Op. margin", fmtP(T.sales ? T.pl / T.sales : 0), "", "Op. profit ÷ sales")}
+  ${kpi("Labor % of sales", fmtP(T.sales ? T.lab / T.sales : 0), "", "Loaded payroll ÷ sales")}
+  ${kpi("COGS %", fmtP(T.sales ? T.cogs / T.sales : 0), "", "Flowers, materials & puja product costs")}
+  ${kpi("Contribution buffer", fmt$(T.sales - T.cogs - T.lab - T.occ - T.fix), "", "Before fees & profit")}
+  ${kpi("Break-even retail volume", R.beK ? (R.beK <= 1 ? "at or below plan" : (R.beK * S.a.retailOrders1).toFixed(0) + " orders/mo (×" + R.beK.toFixed(2) + ")") : "beyond 6× plan", R.beK && R.beK <= 1 ? "good" : "bad", "Month-1 orders needed for 24-mo cumulative P/L = 0")}
+  ${kpi("Funding need", fmt$(R.reqCapital + S.a.cashReserve), "", `startup ${fmt$(R.startupTotal)} + early losses + reserve ${fmt$(S.a.cashReserve)}`)}
+  ${kpi("Gap / surplus vs budget", fmt$(S.a.budget - (R.reqCapital + S.a.cashReserve)), S.a.budget - (R.reqCapital + S.a.cashReserve) < 0 ? "bad" : "good", `budget ${fmt$(S.a.budget)}`)}
+  ${kpi("Y1 trough (bank)", fmt$(R.minRow.cash), R.minRow.cash < 0 ? "bad" : "good", R.minRow.label)}
+  ${kpi("Risk score 0–100", R.riskScore, R.riskScore > 50 ? "bad" : "", "From Risk tab (likelihood × impact)")}
+  ${kpi("Y1 / Y2 P&L", fmt$(R.y1) + " / " + fmt$(R.y2), R.y1 < 0 ? "bad" : "good", "")}
  </div>
  <div class="wb">
   <div class="wbcard worst"><h3>Worst case — all registered risks hit</h3>
    <div class="big">${fmt$(W.minRow.cash)} <span style="font-size:.8rem;font-weight:400">trough (${W.minRow.label})</span></div>
    <div class="row"><span>24-mo op. profit</span><b>${fmt$(W.totals.pl)}</b></div>
-   <div class="row"><span>Funding need incl. reserve</span><b>${fmt$(W.reqCapital+S.a.cashReserve)}</b></div>
-   <div class="row"><span>Gap vs budget</span><b>${fmt$(S.a.budget-(W.reqCapital+S.a.cashReserve))}</b></div>
-   <div class="row"><span>Bank turns positive</span><b>${W.firstCashPositive?W.firstCashPositive.label:"not in horizon"}</b></div>
+   <div class="row"><span>Funding need incl. reserve</span><b>${fmt$(W.reqCapital + S.a.cashReserve)}</b></div>
+   <div class="row"><span>Gap vs budget</span><b>${fmt$(S.a.budget - (W.reqCapital + S.a.cashReserve))}</b></div>
+   <div class="row"><span>Bank turns positive</span><b>${W.firstCashPositive ? W.firstCashPositive.label : "not in horizon"}</b></div>
   </div>
   <div class="wbcard best"><h3>Best case — upside scenario</h3>
    <div class="big">${fmt$(B.endCash)} <span style="font-size:.8rem;font-weight:400">ending bank (${monthLabel(S.a.numMonths)})</span></div>
    <div class="row"><span>24-mo op. profit</span><b>${fmt$(B.totals.pl)}</b></div>
    <div class="row"><span>Trough</span><b>${fmt$(B.minRow.cash)} (${B.minRow.label})</b></div>
-   <div class="row"><span>Bank turns positive</span><b>${B.firstCashPositive?B.firstCashPositive.label:"not in horizon"}</b></div>
+   <div class="row"><span>Bank turns positive</span><b>${B.firstCashPositive ? B.firstCashPositive.label : "not in horizon"}</b></div>
    <div class="row"><span>Y2 P&L</span><b>${fmt$(B.y2)}</b></div>
   </div>
  </div>
@@ -362,182 +997,190 @@ function renderBase(){
   <p class="note">Orange = money in bank; red dashed = zero. Worst/best cards above are independent of the scenario buttons.</p></div>
  <div class="panel"><h3>Monthly cash flow (compact)</h3><div class="tscroll"><table>
   <thead><tr><th>Mo</th><th class="num">Rev</th><th class="num">Cost</th><th class="num">Net</th><th class="num">Cum bank</th></tr></thead>
-  <tbody>${R.rows.map(r=>`<tr class="${r.pl<0?"neg":"pos"}"><td>${r.label}</td><td class="num">${fmt$(r.totalIn)}</td><td class="num">${fmt$(r.totalOut)}</td><td class="num">${fmt$(r.pl)}</td><td class="num">${fmt$(r.cash)}</td></tr>`).join("")}</tbody>
+  <tbody>${R.rows.map(r => `<tr class="${r.pl < 0 ? "neg" : "pos"}"><td>${r.label}</td><td class="num">${fmt$(r.totalIn)}</td><td class="num">${fmt$(r.totalOut)}</td><td class="num">${fmt$(r.pl)}</td><td class="num">${fmt$(r.cash)}</td></tr>`).join("")}</tbody>
  </table></div></div>`;
- bindScen();
-}
-/* ---------- DRIVERS ---------- */
-const DRV=[["Capital & timeline",[["a.budget","Starting budget (3 partners)","$ — top of $40–65k range"],["a.firstMonth","First month open","yyyy-mm"],["a.numMonths","Months to model","#"],["a.cashReserve","Cash reserve (funding tab)","$ buffer on top of need"]]],
-["Retail",[["a.retailOrders1","Retail orders, month 1","# walk-in + online"],["a.retailGrowth","Monthly order growth","0.05 = 5%"],["a.retailCap","Max orders/mo pre-seasonality","#"],["a.avgOrder","Average retail order","$ — plan break-even example"]]],
-["Corporate accounts",[["a.corpStart","Start (month #)","#"],["a.corpNew","New accounts / month","#"],["a.corpCap","Max accounts","#"],["a.corpFee","Monthly fee per account","$ weekly lobby flowers"]]],
-["Events & weddings",[["a.eventStart","Start (month #)","#"],["a.eventCount0","Events/mo at start","#"],["a.eventAdd","Events added / month","#"],["a.eventCap","Max events / month","#"],["a.eventTicket","Average ticket","$"]]],
-["Costs & fees",[["a.cogsRetail","Flower/materials — retail & corp","25–35% of price"],["a.waste","Waste allowance","on top of flower cost"],["a.cogsEvents","Flower/materials — events","decimal"],["a.cardFee","Card fees","decimal"],["a.deliveryCost","Delivery cost / retail order","$ blended w/ pickup"]],],
-["Collections ramp",[["a.hinduRampMonths","Months to full collections volume","# linear ramp"],["a.payrollBurden","Payroll burden","taxes + workers' comp"],["a.tempCost","Temp help, peak months","$"],["a.partnerPay","Partner pay / month","$ — year 1: 0"]]]];
-function renderDrivers(){
- let h=`<h2 class="vt">Drivers — assumptions</h2><p class="lede">Yellow cells feed every tab. Seasonal factors below use calendar months starting from your opening month.</p><div class="grid2">`;
- for(const[g,rows]of DRV){h+=`<div class="panel"><h3>${g}</h3>`;
-  for(const[p,l,b]of rows){h+=`<div style="display:flex;justify-content:space-between;gap:10px;padding:5px 0;align-items:center"><label style="flex:1" title="${b}">${l}<span class="note" style="display:block">${b}</span></label>${p==="a.firstMonth"?`<input class="cell mid" type="month" data-path="${p}" value="${getPath(p)}">`:inp(p,getPath(p))}</div>`;}
-  h+=`</div>`;}
- const seasBox=(key,title)=>{let x=`<div class="panel"><h3>${title}</h3>`;
-  for(let i=0;i<12;i++){const[y0,m0]=S.a.firstMonth.split("-").map(Number);const cal=(m0-1+i)%12;
-   x+=`<div style="display:flex;justify-content:space-between;padding:3px 0"><label>${MN[cal]}</label>${inp(key+"."+i,getPath(key)[i],"sm","number","0.05")}</div>`;}
-  return x+`</div>`;};
- h+=seasBox("a.seasonal","Retail seasonal factors")+seasBox("a.hinduSeasonal","Collections seasonality &amp; gifting peaks (all cultures)");
- h+=`<div class="panel"><h3>Temp-help months</h3><div style="display:flex;flex-wrap:wrap;gap:6px">
-  ${MN.map((m,i)=>`<label style="display:flex;gap:4px;align-items:center;background:var(--cream);border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:.78rem;cursor:pointer"><input type="checkbox" data-temp="${i}" ${S.a.tempMonths.includes(i)?"checked":""}>${m}</label>`).join("")}</div>
+      bindScen();
+    }
+    /* ---------- DRIVERS ---------- */
+    const DRV = [["Capital & timeline", [["a.budget", "Starting budget (3 partners)", "$ — top of $40–65k range"], ["a.firstMonth", "First month open", "yyyy-mm"], ["a.numMonths", "Months to model", "#"], ["a.cashReserve", "Cash reserve (funding tab)", "$ buffer on top of need"]]],
+    ["Retail", [["a.retailOrders1", "Retail orders, month 1", "# walk-in + online"], ["a.retailGrowth", "Monthly order growth", "0.05 = 5%"], ["a.retailCap", "Max orders/mo pre-seasonality", "#"], ["a.avgOrder", "Average retail order", "$ — plan break-even example"]]],
+    ["Corporate accounts", [["a.corpStart", "Start (month #)", "#"], ["a.corpNew", "New accounts / month", "#"], ["a.corpCap", "Max accounts", "#"], ["a.corpFee", "Monthly fee per account", "$ weekly lobby flowers"]]],
+    ["Events & weddings", [["a.eventStart", "Start (month #)", "#"], ["a.eventCount0", "Events/mo at start", "#"], ["a.eventAdd", "Events added / month", "#"], ["a.eventCap", "Max events / month", "#"], ["a.eventTicket", "Average ticket", "$"]]],
+    ["Costs & fees", [["a.cogsRetail", "Flower/materials — retail & corp", "25–35% of price"], ["a.waste", "Waste allowance", "on top of flower cost"], ["a.cogsEvents", "Flower/materials — events", "decimal"], ["a.cardFee", "Card fees", "decimal"], ["a.deliveryCost", "Delivery cost / retail order", "$ blended w/ pickup"]],],
+    ["Collections ramp", [["a.hinduRampMonths", "Months to full collections volume", "# linear ramp"], ["a.payrollBurden", "Payroll burden", "taxes + workers' comp"], ["a.tempCost", "Temp help, peak months", "$"], ["a.partnerPay", "Partner pay / month", "$ — year 1: 0"]]]];
+    function renderDrivers() {
+      let h = `<h2 class="vt">Drivers — assumptions</h2><p class="lede">Yellow cells feed every tab. Seasonal factors below use calendar months starting from your opening month.</p><div class="grid2">`;
+      for (const [g, rows] of DRV) {
+        h += `<div class="panel"><h3>${g}</h3>`;
+        for (const [p, l, b] of rows) {h += `<div style="display:flex;justify-content:space-between;gap:10px;padding:5px 0;align-items:center"><label style="flex:1" title="${b}">${l}<span class="note" style="display:block">${b}</span></label>${p === "a.firstMonth" ? `<input class="cell mid" type="month" data-path="${p}" value="${getPath(p)}">` : inp(p, getPath(p))}</div>`;}
+        h += `</div>`;
+      }
+      const seasBox = (key, title) => {
+        let x = `<div class="panel"><h3>${title}</h3>`;
+        for (let i = 0; i < 12; i++) {
+          const [y0, m0] = S.a.firstMonth.split("-").map(Number); const cal = (m0 - 1 + i) % 12;
+          x += `<div style="display:flex;justify-content:space-between;padding:3px 0"><label>${MN[cal]}</label>${inp(key + "." + i, getPath(key)[i], "sm", "number", "0.05")}</div>`;
+        }
+        return x + `</div>`;
+      };
+      h += seasBox("a.seasonal", "Retail seasonal factors") + seasBox("a.hinduSeasonal", "Collections seasonality &amp; gifting peaks (all cultures)");
+      h += `<div class="panel"><h3>Temp-help months</h3><div style="display:flex;flex-wrap:wrap;gap:6px">
+  ${MN.map((m, i) => `<label style="display:flex;gap:4px;align-items:center;background:var(--cream);border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:.78rem;cursor:pointer"><input type="checkbox" data-temp="${i}" ${S.a.tempMonths.includes(i) ? "checked" : ""}>${m}</label>`).join("")}</div>
   <p class="note">Peak months add ${fmt$(S.a.tempCost)} of temp labor.</p></div>`;
- el("view-drivers").innerHTML=h+`</div>`;
-}
-/* ---------- PRODUCTS ---------- */
-function renderProducts(){
- const tot=S.products.reduce((s,p)=>s+p.price*p.qty,0);
- const bl=tot?S.products.reduce((s,p)=>s+p.price*p.qty*p.cogs,0)/tot:0;
- el("view-products").innerHTML=`<h2 class="vt">Studio collections — every culture, every occasion</h2>
+      el("view-drivers").innerHTML = h + `</div>`;
+    }
+    /* ---------- PRODUCTS ---------- */
+    function renderProducts() {
+      const tot = S.products.reduce((s, p) => s + p.price * p.qty, 0);
+      const bl = tot ? S.products.reduce((s, p) => s + p.price * p.qty * p.cogs, 0) / tot : 0;
+      el("view-products").innerHTML = `<h2 class="vt">Studio collections — every culture, every occasion</h2>
  <p class="lede">Bottom-up menu for the Studio collections revenue line — South Asian ritual, Western bouquets, African-diaspora &amp; Middle Eastern celebrations, vessels, baskets, workshops. <span class="dyn">${S.a.hinduRampMonths} months</span> × festival factors × scenario demand. COGS is per-line; the model uses the blended rate of active lines.</p>
  <div class="panel"><div class="tscroll"><table><thead><tr><th>Product / service</th><th class="num">Sell price $</th><th class="num">Units / normal mo</th><th class="num">Product cost %</th><th class="num">Starts month #</th><th class="num">Monthly rev</th><th class="num">Monthly COGS</th><th></th></tr></thead><tbody>
- ${S.products.map((p,i)=>`<tr><td>${tinp("products."+i+".name",p.name,"wide")}</td><td class="num">${inp("products."+i+".price",p.price)}</td><td class="num">${inp("products."+i+".qty",p.qty,"sm")}</td><td class="num">${inp("products."+i+".cogs",p.cogs,"sm","number","0.01")}</td><td class="num">${inp("products."+i+".start",p.start,"sm","number","1")}</td><td class="num">${fmt$(p.price*p.qty)}</td><td class="num">${fmt$(p.price*p.qty*p.cogs)}</td><td><button class="delrow" data-del="products.${i}">✕</button></td></tr>`).join("")}
- </tbody><tfoot><tr><td><b>Total</b></td><td></td><td></td><td class="num"><b>${fmtP(bl)}</b></td><td></td><td class="num"><b>${fmt$(tot)}</b></td><td class="num"><b>${fmt$(tot*bl)}</b></td><td></td></tr></tfoot></table></div>
+ ${S.products.map((p, i) => `<tr><td>${tinp("products." + i + ".name", p.name, "wide")}</td><td class="num">${inp("products." + i + ".price", p.price)}</td><td class="num">${inp("products." + i + ".qty", p.qty, "sm")}</td><td class="num">${inp("products." + i + ".cogs", p.cogs, "sm", "number", "0.01")}</td><td class="num">${inp("products." + i + ".start", p.start, "sm", "number", "1")}</td><td class="num">${fmt$(p.price * p.qty)}</td><td class="num">${fmt$(p.price * p.qty * p.cogs)}</td><td><button class="delrow" data-del="products.${i}">✕</button></td></tr>`).join("")}
+ </tbody><tfoot><tr><td><b>Total</b></td><td></td><td></td><td class="num"><b>${fmtP(bl)}</b></td><td></td><td class="num"><b>${fmt$(tot)}</b></td><td class="num"><b>${fmt$(tot * bl)}</b></td><td></td></tr></tfoot></table></div>
  <p style="margin-top:12px"><button class="btn ghost" id="addP">+ Add product line</button></p></div>`;
-}
-/* ---------- LABOR & FIXED ---------- */
-function renderLabor(){
- const R=current();
- el("view-labor").innerHTML=`<h2 class="vt">Labor &amp; fixed cost centers</h2>
+    }
+    /* ---------- LABOR & FIXED ---------- */
+    function renderLabor() {
+      const R = current();
+      el("view-labor").innerHTML = `<h2 class="vt">Labor &amp; fixed cost centers</h2>
  <p class="lede">Loaded payroll baseline: <span class="dyn">${fmt$(R.baseWages)}/mo</span> (incl. ${fmtP(S.a.payrollBurden)} burden + ${fmt$(S.a.partnerPay)} partner pay). Fixed + occupancy: <span class="dyn">${fmt$(R.overhead)}/mo</span>.</p>
  <div class="grid2"><div class="panel"><h3>Labor roles</h3><div class="tscroll"><table>
  <thead><tr><th>Role</th><th class="num">People</th><th class="num">Hrs/wk</th><th class="num">$/hr</th><th class="num">Loaded $/mo</th><th></th></tr></thead><tbody>
- ${S.labor.map((r,i)=>`<tr><td>${tinp("labor."+i+".role",r.role,"mid")}</td><td class="num">${inp("labor."+i+".people",r.people,"sm","number","1")}</td><td class="num">${inp("labor."+i+".hrsWeek",r.hrsWeek,"sm")}</td><td class="num">${inp("labor."+i+".rate",r.rate,"sm")}</td><td class="num">${fmt$(r.people*r.hrsWeek*r.rate*52/12*(1+S.a.payrollBurden))}</td><td><button class="delrow" data-del="labor.${i}">✕</button></td></tr>`).join("")}
+ ${S.labor.map((r, i) => `<tr><td>${tinp("labor." + i + ".role", r.role, "mid")}</td><td class="num">${inp("labor." + i + ".people", r.people, "sm", "number", "1")}</td><td class="num">${inp("labor." + i + ".hrsWeek", r.hrsWeek, "sm")}</td><td class="num">${inp("labor." + i + ".rate", r.rate, "sm")}</td><td class="num">${fmt$(r.people * r.hrsWeek * r.rate * 52 / 12 * (1 + S.a.payrollBurden))}</td><td><button class="delrow" data-del="labor.${i}">✕</button></td></tr>`).join("")}
  </tbody></table></div><p style="margin-top:10px"><button class="btn ghost" id="addL">+ Add role</button></p></div>
  <div class="panel"><h3>Fixed cost centers</h3><div class="tscroll"><table>
  <thead><tr><th>Center</th><th>Category</th><th class="num">$/mo</th><th></th></tr></thead><tbody>
- ${S.fixed.map((f,i)=>`<tr><td>${tinp("fixed."+i+".center",f.center,"mid")}</td><td><select class="cell" data-path="fixed.${i}.cat">${["Occupancy","Fixed","Marketing"].map(c=>`<option ${f.cat===c?"selected":""}>${c}</option>`).join("")}</select></td><td class="num">${inp("fixed."+i+".per",f.per)}</td><td><button class="delrow" data-del="fixed.${i}">✕</button></td></tr>`).join("")}
- </tbody><tfoot><tr><td><b>Total</b></td><td></td><td class="num"><b>${fmt$(S.fixed.reduce((s,f)=>s+(+f.per||0),0))}</b></td><td></td></tr></tfoot></table></div>
+ ${S.fixed.map((f, i) => `<tr><td>${tinp("fixed." + i + ".center", f.center, "mid")}</td><td><select class="cell" data-path="fixed.${i}.cat">${["Occupancy", "Fixed", "Marketing"].map(c => `<option ${f.cat === c ? "selected" : ""}>${c}</option>`).join("")}</select></td><td class="num">${inp("fixed." + i + ".per", f.per)}</td><td><button class="delrow" data-del="fixed.${i}">✕</button></td></tr>`).join("")}
+ </tbody><tfoot><tr><td><b>Total</b></td><td></td><td class="num"><b>${fmt$(S.fixed.reduce((s, f) => s + (+f.per || 0), 0))}</b></td><td></td></tr></tfoot></table></div>
  <p style="margin-top:10px"><button class="btn ghost" id="addF">+ Add center</button></p>
  <p class="note">"Occupancy" category feeds the projection escalation separately from other fixed costs.</p></div></div>`;
-}
-/* ---------- CASH FLOW ---------- */
-function renderCashFlow(){
- const R=current();
- const cols=[["Month",r=>r.label,0],["#",r=>r.m,1],["Seas",r=>r.seas.toFixed(2),1],["Orders",r=>fmtN(r.orders),1],["Retail rev",r=>fmt$(r.retailRev),1],["Corp",r=>r.corpCount,1],["Corp rev",r=>fmt$(r.corpRev),1],["Events",r=>r.evCount.toFixed(2),1],["Events rev",r=>fmt$(r.evRev),1],["Collections rev",r=>fmt$(r.hinduRev),1],["Money in",r=>fmt$(r.totalIn),1],["Flowers & mat.",r=>fmt$(r.flowerMat),1],["Collections COGS",r=>fmt$(r.hinduCost),1],["Fees & deliv.",r=>fmt$(r.fees),1],["Wages",r=>fmt$(r.wages),1],["Overhead",r=>fmt$(r.oh),1],["Money out",r=>fmt$(r.totalOut),1],["P/L",r=>fmt$(r.pl),1],["Bank",r=>fmt$(r.cash),1]];
- el("view-cashflow").innerHTML=`<h2 class="vt">Monthly cash flow — ${S.a.numMonths} months</h2>
+    }
+    /* ---------- CASH FLOW ---------- */
+    function renderCashFlow() {
+      const R = current();
+      const cols = [["Month", r => r.label, 0], ["#", r => r.m, 1], ["Seas", r => r.seas.toFixed(2), 1], ["Orders", r => fmtN(r.orders), 1], ["Retail rev", r => fmt$(r.retailRev), 1], ["Corp", r => r.corpCount, 1], ["Corp rev", r => fmt$(r.corpRev), 1], ["Events", r => r.evCount.toFixed(2), 1], ["Events rev", r => fmt$(r.evRev), 1], ["Collections rev", r => fmt$(r.hinduRev), 1], ["Money in", r => fmt$(r.totalIn), 1], ["Flowers & mat.", r => fmt$(r.flowerMat), 1], ["Collections COGS", r => fmt$(r.hinduCost), 1], ["Fees & deliv.", r => fmt$(r.fees), 1], ["Wages", r => fmt$(r.wages), 1], ["Overhead", r => fmt$(r.oh), 1], ["Money out", r => fmt$(r.totalOut), 1], ["P/L", r => fmt$(r.pl), 1], ["Bank", r => fmt$(r.cash), 1]];
+      el("view-cashflow").innerHTML = `<h2 class="vt">Monthly cash flow — ${S.a.numMonths} months</h2>
  <p class="lede">Scenario: <b>${SCEN[S.scen].label}</b>. Opening cash ${fmt$(R.openingCash)} (budget ${fmt$(S.a.budget)} − startup ${fmt$(R.startupTotal)}). Trough <b>${fmt$(R.minRow.cash)}</b> in ${R.minRow.label}.</p>
- <div class="panel"><div class="tscroll"><table><thead><tr>${cols.map(c=>`<th${c[2]?' class="num"':""}>${c[0]}</th>`).join("")}</tr></thead>
- <tbody>${R.rows.map(r=>`<tr class="${r.pl<0?"neg":"pos"}">${cols.map(c=>`<td${c[2]?' class="num"':""}>${c[1](r)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`;
-}
-/* ---------- FUNDING ---------- */
-function renderFunding(){
- const R=current();const need=R.reqCapital+S.a.cashReserve;const gap=S.a.budget-need;
- el("view-funding").innerHTML=`<h2 class="vt">Funding &amp; startup costs</h2>
- <p class="lede">Opening uses + reserve + early losses = total funding need. Compare to budget. Under the current scenario: <b style="color:${gap<0?"var(--bad)":"var(--good)"}">${gap<0?"SHORTFALL "+fmt$(-gap):"SURPLUS "+fmt$(gap)}</b>.</p>
- <div class="kpis">${kpi("Opening uses (startup)",fmt$(R.startupTotal),"","from table below")}${kpi("Reserve",fmt$(S.a.cashReserve),"","editable on Drivers")}${kpi("Early losses to trough",fmt$(Math.max(0,-R.minCumPl)),"",R.minRow.label)}${kpi("Funding need",fmt$(need),"","")}${kpi("Gap / surplus",fmt$(gap),gap<0?"bad":"good","budget "+fmt$(S.a.budget))}${kpi("Y1 trough (bank)",fmt$(R.minRow.cash),R.minRow.cash<0?"bad":"good","")}</div>
+ <div class="panel"><div class="tscroll"><table><thead><tr>${cols.map(c => `<th${c[2] ? ' class="num"' : ""}>${c[0]}</th>`).join("")}</tr></thead>
+ <tbody>${R.rows.map(r => `<tr class="${r.pl < 0 ? "neg" : "pos"}">${cols.map(c => `<td${c[2] ? ' class="num"' : ""}>${c[1](r)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`;
+    }
+    /* ---------- FUNDING ---------- */
+    function renderFunding() {
+      const R = current(); const need = R.reqCapital + S.a.cashReserve; const gap = S.a.budget - need;
+      el("view-funding").innerHTML = `<h2 class="vt">Funding &amp; startup costs</h2>
+ <p class="lede">Opening uses + reserve + early losses = total funding need. Compare to budget. Under the current scenario: <b style="color:${gap < 0 ? "var(--bad)" : "var(--good)"}">${gap < 0 ? "SHORTFALL " + fmt$(-gap) : "SURPLUS " + fmt$(gap)}</b>.</p>
+ <div class="kpis">${kpi("Opening uses (startup)", fmt$(R.startupTotal), "", "from table below")}${kpi("Reserve", fmt$(S.a.cashReserve), "", "editable on Drivers")}${kpi("Early losses to trough", fmt$(Math.max(0, -R.minCumPl)), "", R.minRow.label)}${kpi("Funding need", fmt$(need), "", "")}${kpi("Gap / surplus", fmt$(gap), gap < 0 ? "bad" : "good", "budget " + fmt$(S.a.budget))}${kpi("Y1 trough (bank)", fmt$(R.minRow.cash), R.minRow.cash < 0 ? "bad" : "good", "")}</div>
  <div class="panel"><h3>Startup costs</h3><div class="tscroll"><table>
  <thead><tr><th>Item</th><th class="num">Low $</th><th class="num">High $</th><th class="num">Used in model $</th><th></th></tr></thead><tbody>
- ${S.startup.map((r,i)=>`<tr><td>${tinp("startup."+i+".name",r.name,"wide")}</td><td class="num">${inp("startup."+i+".low",r.low)}</td><td class="num">${inp("startup."+i+".high",r.high)}</td><td class="num">${inp("startup."+i+".used",r.used)}</td><td><button class="delrow" data-del="startup.${i}">✕</button></td></tr>`).join("")}
- </tbody><tfoot><tr><td><b>Total</b></td><td class="num"><b>${fmt$(S.startup.reduce((s,r)=>s+(+r.low||0),0))}</b></td><td class="num"><b>${fmt$(S.startup.reduce((s,r)=>s+(+r.high||0),0))}</b></td><td class="num"><b>${fmt$(R.startupTotal)}</b></td><td></td></tr></tfoot></table></div>
+ ${S.startup.map((r, i) => `<tr><td>${tinp("startup." + i + ".name", r.name, "wide")}</td><td class="num">${inp("startup." + i + ".low", r.low)}</td><td class="num">${inp("startup." + i + ".high", r.high)}</td><td class="num">${inp("startup." + i + ".used", r.used)}</td><td><button class="delrow" data-del="startup.${i}">✕</button></td></tr>`).join("")}
+ </tbody><tfoot><tr><td><b>Total</b></td><td class="num"><b>${fmt$(S.startup.reduce((s, r) => s + (+r.low || 0), 0))}</b></td><td class="num"><b>${fmt$(S.startup.reduce((s, r) => s + (+r.high || 0), 0))}</b></td><td class="num"><b>${fmt$(R.startupTotal)}</b></td><td></td></tr></tfoot></table></div>
  <p style="margin-top:12px"><button class="btn ghost" id="addS">+ Add cost item</button></p></div>
  <div class="panel"><h3>Funding options for the gap (recommended order)</h3><ul style="margin-left:20px;font-size:.9rem">
  <li><b>SBA microloan / community lender ($35–50k)</b> — 4–8 week applications; start before lease signing. Year-2 profit ${fmt$(R.y2)} comfortably services it.</li>
- <li><b>Additional partner capital</b> — ${fmt$(gap<0?-gap/3:0)}/partner if the shortfall stands; fastest, no interest.</li>
+ <li><b>Additional partner capital</b> — ${fmt$(gap < 0 ? -gap / 3 : 0)}/partner if the shortfall stands; fastest, no interest.</li>
  <li><b>Phase the storefront</b> — home/online start + temple pop-ups for 6 months; cuts the ${fmt$(25000)} buildout and defers ${fmt$(3500)}/mo rent; open before Diwali.</li>
  <li><b>Vendor financing</b> — terms on murti/brass stock and rental pieces.</li></ul>
  <p class="note">Rule: do not sign a lease until financing covers the full gap + reserve.</p></div>`;
-}
-/* ---------- PROJECTION ---------- */
-function renderProjection(){
- const R=current(),p=S.proj;
- const y1s=R.rows.slice(0,12),y2s=R.rows.slice(12,24);
- const sum=(rs,f)=>rs.reduce((s,r)=>s+r[f],0);
- const occ1=sum(y1s.slice(0,0),0); // placeholder
- const occupancyM=R.occupancy;
- const rows=[];let cum=0;
- const mk=(yr,rev,cogs,lab,occ,oth)=>{const op=rev-cogs-lab-occ-oth;const at=op>0?op*(1-p.tax):op;cum+=at;return{yr,rev,cogs,lab,occ,oth,op,at,cum};};
- rows.push(mk(1,sum(y1s,"totalIn"),sum(y1s,"flowerMat")+sum(y1s,"hinduCost")+sum(y1s,"fees"),sum(y1s,"wages"),occupancyM*12,sum(y1s,"oh")-occupancyM*12));
- rows.push(mk(2,sum(y2s,"totalIn"),sum(y2s,"flowerMat")+sum(y2s,"hinduCost")+sum(y2s,"fees"),sum(y2s,"wages"),occupancyM*12,sum(y2s,"oh")-occupancyM*12));
- for(let y=3;y<=p.years;y++){const prev=rows[y-2];const k=Math.pow(1+p.inflation,y-2);
-  rows.push(mk(y,prev.rev*(1+p.growth),prev.cogs*(prev.rev?(1+p.growth):1),prev.lab*k,prev.occ*k,prev.oth*k));}
- const fin=rows[rows.length-1];
- let payback="—";for(const r of rows){if(r.cum>=R.reqCapital+S.a.cashReserve){payback="Year "+r.yr;break;}}
- el("view-projection").innerHTML=`<h2 class="vt">Multi-year projection</h2>
+    }
+    /* ---------- PROJECTION ---------- */
+    function renderProjection() {
+      const R = current(), p = S.proj;
+      const y1s = R.rows.slice(0, 12), y2s = R.rows.slice(12, 24);
+      const sum = (rs, f) => rs.reduce((s, r) => s + r[f], 0);
+      const occ1 = sum(y1s.slice(0, 0), 0); // placeholder
+      const occupancyM = R.occupancy;
+      const rows = []; let cum = 0;
+      const mk = (yr, rev, cogs, lab, occ, oth) => {const op = rev - cogs - lab - occ - oth; const at = op > 0 ? op * (1 - p.tax) : op; cum += at; return {yr, rev, cogs, lab, occ, oth, op, at, cum};};
+      rows.push(mk(1, sum(y1s, "totalIn"), sum(y1s, "flowerMat") + sum(y1s, "hinduCost") + sum(y1s, "fees"), sum(y1s, "wages"), occupancyM * 12, sum(y1s, "oh") - occupancyM * 12));
+      rows.push(mk(2, sum(y2s, "totalIn"), sum(y2s, "flowerMat") + sum(y2s, "hinduCost") + sum(y2s, "fees"), sum(y2s, "wages"), occupancyM * 12, sum(y2s, "oh") - occupancyM * 12));
+      for (let y = 3; y <= p.years; y++) {
+        const prev = rows[y - 2]; const k = Math.pow(1 + p.inflation, y - 2);
+        rows.push(mk(y, prev.rev * (1 + p.growth), prev.cogs * (prev.rev ? (1 + p.growth) : 1), prev.lab * k, prev.occ * k, prev.oth * k));
+      }
+      const fin = rows[rows.length - 1];
+      let payback = "—"; for (const r of rows) {if (r.cum >= R.reqCapital + S.a.cashReserve) {payback = "Year " + r.yr; break;} }
+      el("view-projection").innerHTML = `<h2 class="vt">Multi-year projection</h2>
  <p class="lede">Years 1–2 from the monthly model (current scenario); years 3+ escalate: revenue +<span class="dyn">${fmtP(p.growth)}</span>/yr, labor/occupancy/fixed +<span class="dyn">${fmtP(p.inflation)}</span>/yr, tax <span class="dyn">${fmtP(p.tax)}</span> on positive op. profit. Editable below.</p>
- <div class="kpis">${kpi("Final-year op. profit",fmt$(fin.op),fin.op<0?"bad":"good","Year "+fin.yr)}${kpi("Cumulative after tax",fmt$(fin.cum),fin.cum<0?"bad":"good","")}
- ${kpi("Per partner",fmt$(fin.cum/p.partners),"",p.partners+" partners")}${kpi("Capital payback",payback,"","vs "+fmt$(R.reqCapital+S.a.cashReserve)+" deployed")}${kpi("Final-year margin",fmtP(fin.rev?fin.op/fin.rev:0),"","")}</div>
+ <div class="kpis">${kpi("Final-year op. profit", fmt$(fin.op), fin.op < 0 ? "bad" : "good", "Year " + fin.yr)}${kpi("Cumulative after tax", fmt$(fin.cum), fin.cum < 0 ? "bad" : "good", "")}
+ ${kpi("Per partner", fmt$(fin.cum / p.partners), "", p.partners + " partners")}${kpi("Capital payback", payback, "", "vs " + fmt$(R.reqCapital + S.a.cashReserve) + " deployed")}${kpi("Final-year margin", fmtP(fin.rev ? fin.op / fin.rev : 0), "", "")}</div>
  <div class="panel"><div class="tscroll"><table><thead><tr><th>Year</th><th class="num">Revenue</th><th class="num">COGS+fees</th><th class="num">Labor</th><th class="num">Occupancy</th><th class="num">Other</th><th class="num">Op. profit</th><th class="num">After tax</th><th class="num">Cumulative</th></tr></thead>
- <tbody>${rows.map(r=>`<tr class="${r.op<0?"neg":"pos"}"><td>${r.yr}</td><td class="num">${fmt$(r.rev)}</td><td class="num">${fmt$(r.cogs)}</td><td class="num">${fmt$(r.lab)}</td><td class="num">${fmt$(r.occ)}</td><td class="num">${fmt$(r.oth)}</td><td class="num">${fmt$(r.op)}</td><td class="num">${fmt$(r.at)}</td><td class="num">${fmt$(r.cum)}</td></tr>`).join("")}</tbody></table></div></div>
+ <tbody>${rows.map(r => `<tr class="${r.op < 0 ? "neg" : "pos"}"><td>${r.yr}</td><td class="num">${fmt$(r.rev)}</td><td class="num">${fmt$(r.cogs)}</td><td class="num">${fmt$(r.lab)}</td><td class="num">${fmt$(r.occ)}</td><td class="num">${fmt$(r.oth)}</td><td class="num">${fmt$(r.op)}</td><td class="num">${fmt$(r.at)}</td><td class="num">${fmt$(r.cum)}</td></tr>`).join("")}</tbody></table></div></div>
  <div class="panel"><h3>Projection settings</h3>
  <div style="display:flex;gap:22px;flex-wrap:wrap">
-  <div>Years ${inp("proj.years",p.years,"sm","number","1")}</div>
-  <div>Revenue growth ${inp("proj.growth",p.growth,"sm","number","0.01")}</div>
-  <div>Cost inflation ${inp("proj.inflation",p.inflation,"sm","number","0.01")}</div>
-  <div>Tax rate ${inp("proj.tax",p.tax,"sm","number","0.01")}</div>
-  <div>Partners ${inp("proj.partners",p.partners,"sm","number","1")}</div></div></div>`;
-}
-/* ---------- SENSITIVITY ---------- */
-function renderSensitivity(){
- const metric=ov=>{const save={};for(const k in ov){save[k]=getPath(k);setPath(k,ov[k]);}const R=compute(SCEN[S.scen].d,SCEN[S.scen].c);for(const k in save)setPath(k,save[k]);return R.totals.pl;};
- const base=metric({});
- const drivers=[["a.avgOrder","Average retail order ($)"],["a.retailOrders1","Month-1 retail orders"],["a.retailGrowth","Retail growth rate"],["a.cogsRetail","COGS % retail"],["a.waste","Waste %"],["a.rent_placeholder",""],["a.eventTicket","Event ticket ($)"],["a.corpFee","Corporate fee ($)"],["a.cardFee","Card fee %"]];
- // wage & rent handled via scale of first labor role / first fixed center
- const items=[];
- for(const[p,l]of drivers){if(!l)continue;const v=getPath(p);const hi=metric({[p]:v*1.15}),lo=metric({[p]:v*.85});items.push({l,lo,base,hi,swing:Math.abs(hi-lo)});}
- const wr=S.labor.map((r,i)=>["labor."+i+".rate",r.role+" rate"]).filter(x=>x[1]);
- for(const[p,l]of wr){const v=getPath(p);const hi=metric({[p]:v*1.15}),lo=metric({[p]:v*.85});items.push({l,lo,base,hi,swing:Math.abs(hi-lo)});}
- const fx=S.fixed.map((f,i)=>["fixed."+i+".per",f.center]);
- for(const[p,l]of fx){const v=getPath(p);const hi=metric({[p]:v*1.15}),lo=metric({[p]:v*.85});items.push({l,lo,base,hi,swing:Math.abs(hi-lo)});}
- items.sort((a,b)=>b.swing-a.swing);
- el("view-sensitivity").innerHTML=`<h2 class="vt">Sensitivity — ±15% on each driver</h2>
+  <div>Years ${inp("proj.years", p.years, "sm", "number", "1")}</div>
+  <div>Revenue growth ${inp("proj.growth", p.growth, "sm", "number", "0.01")}</div>
+  <div>Cost inflation ${inp("proj.inflation", p.inflation, "sm", "number", "0.01")}</div>
+  <div>Tax rate ${inp("proj.tax", p.tax, "sm", "number", "0.01")}</div>
+  <div>Partners ${inp("proj.partners", p.partners, "sm", "number", "1")}</div></div></div>`;
+    }
+    /* ---------- SENSITIVITY ---------- */
+    function renderSensitivity() {
+      const metric = ov => {const save = {}; for (const k in ov) {save[k] = getPath(k); setPath(k, ov[k]);} const R = compute(SCEN[S.scen].d, SCEN[S.scen].c); for (const k in save) setPath(k, save[k]); return R.totals.pl;};
+      const base = metric({});
+      const drivers = [["a.avgOrder", "Average retail order ($)"], ["a.retailOrders1", "Month-1 retail orders"], ["a.retailGrowth", "Retail growth rate"], ["a.cogsRetail", "COGS % retail"], ["a.waste", "Waste %"], ["a.rent_placeholder", ""], ["a.eventTicket", "Event ticket ($)"], ["a.corpFee", "Corporate fee ($)"], ["a.cardFee", "Card fee %"]];
+      // wage & rent handled via scale of first labor role / first fixed center
+      const items = [];
+      for (const [p, l] of drivers) {if (!l) continue; const v = getPath(p); const hi = metric({[p]: v * 1.15}), lo = metric({[p]: v * .85}); items.push({l, lo, base, hi, swing: Math.abs(hi - lo)});}
+      const wr = S.labor.map((r, i) => ["labor." + i + ".rate", r.role + " rate"]).filter(x => x[1]);
+      for (const [p, l] of wr) {const v = getPath(p); const hi = metric({[p]: v * 1.15}), lo = metric({[p]: v * .85}); items.push({l, lo, base, hi, swing: Math.abs(hi - lo)});}
+      const fx = S.fixed.map((f, i) => ["fixed." + i + ".per", f.center]);
+      for (const [p, l] of fx) {const v = getPath(p); const hi = metric({[p]: v * 1.15}), lo = metric({[p]: v * .85}); items.push({l, lo, base, hi, swing: Math.abs(hi - lo)});}
+      items.sort((a, b) => b.swing - a.swing);
+      el("view-sensitivity").innerHTML = `<h2 class="vt">Sensitivity — ±15% on each driver</h2>
  <p class="lede">Metric: 24-month cumulative operating profit (current scenario). Base = <span class="dyn">${fmt$(base)}</span>. Ranked by swing — the drivers that move your plan the most.</p>
  <div class="panel"><div class="tscroll"><table><thead><tr><th>Driver</th><th class="num">−15%</th><th class="num">Base</th><th class="num">+15%</th><th class="num">Swing</th><th style="width:30%">Impact</th></tr></thead>
- <tbody>${items.map(it=>{const w=Math.min(100,it.swing/(items[0].swing||1)*100);return `<tr><td>${it.l}</td><td class="num">${fmt$(it.lo)}</td><td class="num">${fmt$(base)}</td><td class="num">${fmt$(it.hi)}</td><td class="num"><b>${fmt$(it.swing)}</b></td><td><div style="background:linear-gradient(90deg,var(--saffron) ${w}%,var(--line) ${w}%);height:10px;border-radius:5px"></div></td></tr>`;}).join("")}</tbody></table></div></div>`;
-}
-/* ---------- RISK ---------- */
-function renderRisk(){
- const rm=riskMults();const R=current();
- el("view-risk").innerHTML=`<h2 class="vt">Risk register</h2>
+ <tbody>${items.map(it => {const w = Math.min(100, it.swing / (items[0].swing || 1) * 100); return `<tr><td>${it.l}</td><td class="num">${fmt$(it.lo)}</td><td class="num">${fmt$(base)}</td><td class="num">${fmt$(it.hi)}</td><td class="num"><b>${fmt$(it.swing)}</b></td><td><div style="background:linear-gradient(90deg,var(--saffron) ${w}%,var(--line) ${w}%);height:10px;border-radius:5px"></div></td></tr>`;}).join("")}</tbody></table></div></div>`;
+    }
+    /* ---------- RISK ---------- */
+    function renderRisk() {
+      const rm = riskMults(); const R = current();
+      el("view-risk").innerHTML = `<h2 class="vt">Risk register</h2>
  <p class="lede">Score = likelihood × impact (1–5 each). Risk score: <span class="dyn">${R.riskScore}/100</span>. Worst-case applies every risk at once: demand ×${rm.wd.toFixed(2)}, costs ×${rm.wc.toFixed(2)} — feeding the Worst-case card on Base. Type "demand" cuts revenue; "cost" inflates COGS, wages & overhead.</p>
  <div class="panel"><div class="tscroll"><table><thead><tr><th>Factor</th><th>Category</th><th class="num">L (1–5)</th><th class="num">I (1–5)</th><th class="num">Score</th><th>Type</th><th class="num">Magnitude</th><th>Mitigation</th><th></th></tr></thead><tbody>
- ${S.risks.map((r,i)=>`<tr><td>${tinp("risks."+i+".factor",r.factor,"mid")}</td><td>${tinp("risks."+i+".cat",r.cat,"sm")}</td><td class="num">${inp("risks."+i+".L",r.L,"sm","number","1")}</td><td class="num">${inp("risks."+i+".I",r.I,"sm","number","1")}</td><td class="num"><b style="color:${r.L*r.I>=15?"var(--bad)":r.L*r.I>=8?"var(--saffron)":"var(--good)"}">${r.L*r.I}</b></td>
- <td><select class="cell" data-path="risks.${i}.type"><option value="demand" ${r.type==="demand"?"selected":""}>demand</option><option value="cost" ${r.type==="cost"?"selected":""}>cost</option></select></td>
- <td class="num">${inp("risks."+i+".mag",r.mag,"sm","number","0.01")}</td><td>${tinp("risks."+i+".mit",r.mit,"wide")}</td><td><button class="delrow" data-del="risks.${i}">✕</button></td></tr>`).join("")}
+ ${S.risks.map((r, i) => `<tr><td>${tinp("risks." + i + ".factor", r.factor, "mid")}</td><td>${tinp("risks." + i + ".cat", r.cat, "sm")}</td><td class="num">${inp("risks." + i + ".L", r.L, "sm", "number", "1")}</td><td class="num">${inp("risks." + i + ".I", r.I, "sm", "number", "1")}</td><td class="num"><b style="color:${r.L * r.I >= 15 ? "var(--bad)" : r.L * r.I >= 8 ? "var(--saffron)" : "var(--good)"}">${r.L * r.I}</b></td>
+ <td><select class="cell" data-path="risks.${i}.type"><option value="demand" ${r.type === "demand" ? "selected" : ""}>demand</option><option value="cost" ${r.type === "cost" ? "selected" : ""}>cost</option></select></td>
+ <td class="num">${inp("risks." + i + ".mag", r.mag, "sm", "number", "0.01")}</td><td>${tinp("risks." + i + ".mit", r.mit, "wide")}</td><td><button class="delrow" data-del="risks.${i}">✕</button></td></tr>`).join("")}
  </tbody></table></div><p style="margin-top:12px"><button class="btn ghost" id="addR">+ Add risk</button></p></div>`;
-}
-/* ---------- LOCATIONS ---------- */
-function renderLocations(){
- const R=current(),a=S.a;
- const contribOrder=a.avgOrder*(1-a.cogsRetail*(1+a.waste)-a.cardFee)-a.deliveryCost;
- const contribEvent=a.eventTicket*(1-a.cogsEvents-a.cardFee);
- const rentCenter=S.fixed.find(f=>/rent/i.test(f.center));
- const fixedOther=R.baseWages+R.overhead-(rentCenter?+rentCenter.per:0);
- const y1rev=R.rows.slice(0,12).reduce((s,r)=>s+r.totalIn,0)/12;
- const y2n=Math.max(1,R.rows.length-12);
- const y2rev=R.rows.slice(12).reduce((s,r)=>s+r.totalIn,0)/y2n;
- const need=rt=>Math.ceil((rt+fixedOther)/contribOrder);
- const rentOnly=rt=>Math.ceil(rt/contribOrder);
- const list=[
-  ["Village Center at Dulles — Unit 43, Herndon","1,540 SF","mid–high $50s/SF + $13.53 NNN","$8,800–9,300 all-in (agent est.)","✅ Confirmed: florist use allowed; avail 4/1/2027; agent Rebecca Baumgartner wants plan + bio"],
-  ["42775 Generation Dr, Ashburn","1,247 SF","$38/SF + NNN unknown","~$3,950 base; ~$4.7–5.4k all-in (est.)","⚠️ This place is not suitable for Retail _ Ignore this"],
-  ["Virginia Village Center at Dulles, 2445 Centreville Rd, Herndon","units on Crexi; sizes not scraped","price on request","unknown","🆕 Added 12/12/26 — same Centreville Rd corridor as Unit 43; Crexi listing active; ask what small-format retail is open"],
-  ["Regal Center Ste 109, 20921 Davenport Dr, Sterling","1,100 SF shell","$48 NNN","~$4,400 base + pass-throughs (est.)"," Availability unverified — call broker"],
-  ["Cascades Overlook, 21435 Epicerie Plz, Sterling","1,248+ SF","$45–56/SF","~$4,700–5,800/mo (est.)","⚠️ Unverified — call"],
-  ["Brambleton Town Center","from 1,000 SF","$45–55 NNN + ~$13 pass-throughs","~$4,800–5,700 all-in (est.)","⚠️ Floor not stated — ask; closest to home"],
-  ["1040 Elden St, Herndon","2,000 SF","$30 NNN + $11 additional","~$6,800/mo (est.)","⚠️ Current tenant may remain — unverified"],
-  ["Countryside Marketplace, 32 Pidgeon Hill Dr, Sterling","1,240 / 2,000 SF","price on request","unknown","Price-on-request — same broker email covers it"],
-  ["Woodland Park Crossing Ste 21A, 12950 Highland Crossing Dr, Herndon","1,135 SF","price on request","unknown","Price-on-request; Herndon location near Elden corridor demand"],
-  ["Ashbrook Commons #1112, Ashburn","1,048 SF","price on request","unknown","Price-on-request; Ashburn core, mature Indian-American trade area"],
-  ["46900 Cedar Lake Plaza, Sterling","1,200 SF","price on request","unknown","Price-on-request"],
-  ["43761–43781 Parkhurst Plz, Ashburn","1,484 SF","price on request","unknown","Price-on-request"],
-  ["Broadlands Village Center, Ashburn","from 772 SF","price on request","likely lowest all-in in set (est.)","🎯 Smallest footprint = lowest rent — closest to what Y1 revenue supports ($2.4–3.0k at 8–10% rule)"],
-  ["One Loudoun, Ashburn — kiosk","180 SF container kiosk","est. $1,500–3,500/mo (comp-based est.)","as listed","3-mo minimum lease — test-first option before any 5-yr commitment"],
- ];
- el("view-locations").innerHTML=`<h2 class="vt">Location shortlist &amp; rent math — live</h2>
+    }
+    /* ---------- LOCATIONS ---------- */
+    function renderLocations() {
+      const R = current(), a = S.a;
+      const contribOrder = a.avgOrder * (1 - a.cogsRetail * (1 + a.waste) - a.cardFee) - a.deliveryCost;
+      const contribEvent = a.eventTicket * (1 - a.cogsEvents - a.cardFee);
+      const rentCenter = S.fixed.find(f => /rent/i.test(f.center));
+      const fixedOther = R.baseWages + R.overhead - (rentCenter ? +rentCenter.per : 0);
+      const y1rev = R.rows.slice(0, 12).reduce((s, r) => s + r.totalIn, 0) / 12;
+      const y2n = Math.max(1, R.rows.length - 12);
+      const y2rev = R.rows.slice(12).reduce((s, r) => s + r.totalIn, 0) / y2n;
+      const need = rt => Math.ceil((rt + fixedOther) / contribOrder);
+      const rentOnly = rt => Math.ceil(rt / contribOrder);
+      const list = [
+        ["Village Center at Dulles — Unit 43, Herndon", "1,540 SF", "mid–high $50s/SF + $13.53 NNN", "$8,800–9,300 all-in (agent est.)", "✅ Confirmed: florist use allowed; avail 4/1/2027; agent Rebecca Baumgartner wants plan + bio"],
+        ["42775 Generation Dr, Ashburn", "1,247 SF", "$38/SF + NNN unknown", "~$3,950 base; ~$4.7–5.4k all-in (est.)", "⚠️ This place is not suitable for Retail _ Ignore this"],
+        ["Virginia Village Center at Dulles, 2445 Centreville Rd, Herndon", "units on Crexi; sizes not scraped", "price on request", "unknown", "🆕 Added 12/12/26 — same Centreville Rd corridor as Unit 43; Crexi listing active; ask what small-format retail is open"],
+        ["Regal Center Ste 109, 20921 Davenport Dr, Sterling", "1,100 SF shell", "$48 NNN", "~$4,400 base + pass-throughs (est.)", " Availability unverified — call broker"],
+        ["Cascades Overlook, 21435 Epicerie Plz, Sterling", "1,248+ SF", "$45–56/SF", "~$4,700–5,800/mo (est.)", "⚠️ Unverified — call"],
+        ["Brambleton Town Center", "from 1,000 SF", "$45–55 NNN + ~$13 pass-throughs", "~$4,800–5,700 all-in (est.)", "⚠️ Floor not stated — ask; closest to home"],
+        ["1040 Elden St, Herndon", "2,000 SF", "$30 NNN + $11 additional", "~$6,800/mo (est.)", "⚠️ Current tenant may remain — unverified"],
+        ["Countryside Marketplace, 32 Pidgeon Hill Dr, Sterling", "1,240 / 2,000 SF", "price on request", "unknown", "Price-on-request — same broker email covers it"],
+        ["Woodland Park Crossing Ste 21A, 12950 Highland Crossing Dr, Herndon", "1,135 SF", "price on request", "unknown", "Price-on-request; Herndon location near Elden corridor demand"],
+        ["Ashbrook Commons #1112, Ashburn", "1,048 SF", "price on request", "unknown", "Price-on-request; Ashburn core, mature Indian-American trade area"],
+        ["46900 Cedar Lake Plaza, Sterling", "1,200 SF", "price on request", "unknown", "Price-on-request"],
+        ["43761–43781 Parkhurst Plz, Ashburn", "1,484 SF", "price on request", "unknown", "Price-on-request"],
+        ["Broadlands Village Center, Ashburn", "from 772 SF", "price on request", "likely lowest all-in in set (est.)", "🎯 Smallest footprint = lowest rent — closest to what Y1 revenue supports ($2.4–3.0k at 8–10% rule)"],
+        ["One Loudoun, Ashburn — kiosk", "180 SF container kiosk", "est. $1,500–3,500/mo (comp-based est.)", "as listed", "3-mo minimum lease — test-first option before any 5-yr commitment"],
+      ];
+      el("view-locations").innerHTML = `<h2 class="vt">Location shortlist &amp; rent math — live</h2>
  <p class="lede">Real listings from the Dec 2026 storefront search (estimates labeled; "unverified" = listing not re-confirmed, call broker). Break-even below recalculates from your current Drivers: contribution/order <span class="dyn">${fmt$(contribOrder)}</span>, contribution/event <span class="dyn">${fmt$(contribEvent)}</span>, fixed costs ex-rent <span class="dyn">${fmt$(fixedOther)}/mo</span>.</p>
  <div class="panel"><h3>Rent break-even (orders per month)</h3><div class="tscroll"><table>
  <thead><tr><th>Rent scenario</th><th class="num">Orders to cover rent only</th><th class="num">Orders for FULL break-even</th><th class="num">Full BE with 2 events/mo</th></tr></thead><tbody>
- ${[["$4,000/mo",4000],["$4,500/mo",4500],["$5,000/mo",5000],["Unit 43 (~$9,050)",9050]].map(([l,rt])=>`<tr><td>${l}</td><td class="num">${rentOnly(rt)}</td><td class="num"><b>${need(rt)}</b></td><td class="num">${Math.max(0,Math.ceil((rt+fixedOther-2*contribEvent)/contribOrder))}</td></tr>`).join("")}
+ ${[["$4,000/mo", 4000], ["$4,500/mo", 4500], ["$5,000/mo", 5000], ["Unit 43 (~$9,050)", 9050]].map(([l, rt]) => `<tr><td>${l}</td><td class="num">${rentOnly(rt)}</td><td class="num"><b>${need(rt)}</b></td><td class="num">${Math.max(0, Math.ceil((rt + fixedOther - 2 * contribEvent) / contribOrder))}</td></tr>`).join("")}
  </tbody></table></div>
- <p class="note">8–10% rule: Y1 avg revenue ${fmt$(y1rev)}/mo supports ~${fmt$(y1rev*.08)}–${fmt$(y1rev*.10)}/mo rent; Y2 ${fmt$(y2rev)}/mo supports ~${fmt$(y2rev*.08)}–${fmt$(y2rev*.10)}. Unit 43 exceeds even Y2 headroom — negotiate hard or walk. Each event ≈ ${Math.round(contribEvent/contribOrder)} retail orders.</p></div>
+ <p class="note">8–10% rule: Y1 avg revenue ${fmt$(y1rev)}/mo supports ~${fmt$(y1rev * .08)}–${fmt$(y1rev * .10)}/mo rent; Y2 ${fmt$(y2rev)}/mo supports ~${fmt$(y2rev * .08)}–${fmt$(y2rev * .10)}. Unit 43 exceeds even Y2 headroom — negotiate hard or walk. Each event ≈ ${Math.round(contribEvent / contribOrder)} retail orders.</p></div>
  <div class="panel"><h3>Shortlist (Dec 2026 research)</h3><div class="tscroll"><table>
  <thead><tr><th>Property</th><th>Size</th><th>Rent</th><th>Est. monthly</th><th>Status / contact</th></tr></thead>
- <tbody>${list.map(r=>`<tr><td style="white-space:normal;min-width:180px">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td style="white-space:normal;min-width:230px">${r[4]}</td></tr>`).join("")}</tbody></table></div>
+ <tbody>${list.map(r => `<tr><td style="white-space:normal;min-width:180px">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td style="white-space:normal;min-width:230px">${r[4]}</td></tr>`).join("")}</tbody></table></div>
  <p class="note">Status key: ✅ confirmed/verified · 🆕 found in today's research · ⚠️ unverified — call broker before relying on numbers. Rejected after checking: 10 Pidgeon Hill (office), 46950 Jennings Farm (2nd floor), Bram Quarter (2,940 SF min), 133 Spring St (for sale), 91 Sugarland Run (stale 2024 data). Market context: LoopNet shows ~25 Herndon retail listings, avg ~$33/SF, avg unit 2,887 SF (12/12/26, aggregator avg — treat as directional). Broker email draft: florist/storefront.html.</p></div>
  <div class="panel"><h3>Permits &amp; licenses — florist checklist (Virginia)</h3>
  <ul style="margin-left:20px;font-size:.88rem">
@@ -549,43 +1192,52 @@ function renderLocations(){
  <li><b>Employer registration</b> — EIN, VA withholding, UI once the designer is hired.</li>
  <li><b>Signage &amp; occupancy permits</b> — county zoning; buildout permits if altering the unit.</li></ul>
  <p class="note">Phase-zero alternative: skip the lease for 6 months — online + temple/festival pop-ups, delivery only. Cuts buildout and rent; slower corporate/wedding credibility ramp.</p></div>`;
-}
-/* ---------- wiring ---------- */
-const el=id=>document.getElementById(id);
-function renderAll(){renderBase();renderDrivers();renderProducts();renderLabor();renderCashFlow();renderFunding();renderProjection();renderSensitivity();renderRisk();renderLocations();}
-function refresh(){renderAll();}
-el("tabs").addEventListener("click",e=>{const t=e.target.closest(".tab");if(!t)return;
- document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===t));
- document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+t.dataset.view));});
-document.addEventListener("change",e=>{
- const t=e.target;
- if(t.dataset&&t.dataset.path!==undefined){const p=t.dataset.path;let v=t.value;
-  if(t.type==="checkbox")return;
-  if(t.tagName!=="SELECT"&&t.type!=="month"&&t.type!=="text")v=+v;
-  setPath(p,v);refresh();return;}
- if(t.dataset&&t.dataset.temp!==undefined){const i=+t.dataset.temp;
-  S.a.tempMonths=t.checked?[...new Set([...S.a.tempMonths,i])].sort((a,b)=>a-b):S.a.tempMonths.filter(x=>x!==i);refresh();return;}
- if(t.dataset&&t.dataset.scen!==undefined){S.scen=t.dataset.scen;refresh();return;}
- if(t.dataset&&t.dataset.del!==undefined){const[p,i]=t.dataset.del.split(".");S[p].splice(+i,1);refresh();return;}
-});
-function bindScen(){document.querySelectorAll("[data-scen]").forEach(b=>b.addEventListener("click",()=>{S.scen=b.dataset.scen;refresh();}));}
-document.addEventListener("click",e=>{
- const b=e.target.closest("button");if(!b)return;
- if(b.id==="addP"){S.products.push({name:"New line",price:50,qty:5,cogs:.4,start:1});refresh();}
- if(b.id==="addL"){S.labor.push({role:"New role",people:1,hrsWeek:20,rate:18});refresh();}
- if(b.id==="addF"){S.fixed.push({center:"New center",cat:"Fixed",per:100});refresh();}
- if(b.id==="addS"){S.startup.push({name:"New item",low:0,high:0,used:0});refresh();}
- if(b.id==="addR"){S.risks.push({factor:"New risk",cat:"—",L:2,I:2,type:"demand",mag:.05,mit:""});refresh();}
-});
-el("btnSave").addEventListener("click",()=>{localStorage.setItem("lm-florist-planner-v1",JSON.stringify(S));el("btnSave").textContent="Saved";setTimeout(()=>el("btnSave").textContent="Save",1400);});
-el("btnReset").addEventListener("click",()=>{if(confirm("Reset everything to original model defaults?")){S=defaultState();localStorage.removeItem("lm-florist-planner-v1");refresh();}});
-el("btnJSON").addEventListener("click",()=>{dl("florist-planner-backup.json",JSON.stringify(S,null,2),"application/json");});
-el("btnCSV").addEventListener("click",()=>{const R=current();
- const h=["Month","Month#","Seasonal","Orders","RetailRev","CorpAccts","CorpRev","Events","EventsRev","PujaRev","MoneyIn","FlowersMat","PujaCOGS","Fees","Wages","Overhead","MoneyOut","PL","Bank"];
- const ls=[h.join(",")].concat(R.rows.map(r=>[r.label,r.m,r.seas,r.orders,Math.round(r.retailRev),r.corpCount,Math.round(r.corpRev),r.evCount,Math.round(r.evRev),Math.round(r.hinduRev),Math.round(r.totalIn),Math.round(r.flowerMat),Math.round(r.hinduCost),Math.round(r.fees),Math.round(r.wages),Math.round(r.oh),Math.round(r.totalOut),Math.round(r.pl),Math.round(r.cash)].join(",")));
- dl("cash-flow.csv",ls.join("\n"),"text/csv");});
-function dl(name,txt,mime){const b=new Blob([txt],{type:mime});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;a.click();}
-refresh();
-</script>
+    }
+    /* ---------- wiring ---------- */
+    const el = id => document.getElementById(id);
+    function renderAll() {renderBase(); renderDrivers(); renderProducts(); renderLabor(); renderCashFlow(); renderFunding(); renderProjection(); renderSensitivity(); renderRisk(); renderLocations();}
+    function refresh() {renderAll();}
+    el("tabs").addEventListener("click", e => {
+      const t = e.target.closest(".tab"); if (!t) return;
+      document.querySelectorAll(".tab").forEach(x => x.classList.toggle("active", x === t));
+      document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + t.dataset.view));
+    });
+    document.addEventListener("change", e => {
+      const t = e.target;
+      if (t.dataset && t.dataset.path !== undefined) {
+        const p = t.dataset.path; let v = t.value;
+        if (t.type === "checkbox") return;
+        if (t.tagName !== "SELECT" && t.type !== "month" && t.type !== "text") v = +v;
+        setPath(p, v); refresh(); return;
+      }
+      if (t.dataset && t.dataset.temp !== undefined) {
+        const i = +t.dataset.temp;
+        S.a.tempMonths = t.checked ? [...new Set([...S.a.tempMonths, i])].sort((a, b) => a - b) : S.a.tempMonths.filter(x => x !== i); refresh(); return;
+      }
+      if (t.dataset && t.dataset.scen !== undefined) {S.scen = t.dataset.scen; refresh(); return;}
+      if (t.dataset && t.dataset.del !== undefined) {const [p, i] = t.dataset.del.split("."); S[p].splice(+i, 1); refresh(); return;}
+    });
+    function bindScen() {document.querySelectorAll("[data-scen]").forEach(b => b.addEventListener("click", () => {S.scen = b.dataset.scen; refresh();}));}
+    document.addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.id === "addP") {S.products.push({name: "New line", price: 50, qty: 5, cogs: .4, start: 1}); refresh();}
+      if (b.id === "addL") {S.labor.push({role: "New role", people: 1, hrsWeek: 20, rate: 18}); refresh();}
+      if (b.id === "addF") {S.fixed.push({center: "New center", cat: "Fixed", per: 100}); refresh();}
+      if (b.id === "addS") {S.startup.push({name: "New item", low: 0, high: 0, used: 0}); refresh();}
+      if (b.id === "addR") {S.risks.push({factor: "New risk", cat: "—", L: 2, I: 2, type: "demand", mag: .05, mit: ""}); refresh();}
+    });
+    el("btnSave").addEventListener("click", () => {localStorage.setItem("lm-florist-planner-v1", JSON.stringify(S)); el("btnSave").textContent = "Saved"; setTimeout(() => el("btnSave").textContent = "Save", 1400);});
+    el("btnReset").addEventListener("click", () => {if (confirm("Reset everything to original model defaults?")) {S = defaultState(); localStorage.removeItem("lm-florist-planner-v1"); refresh();} });
+    el("btnJSON").addEventListener("click", () => {dl("florist-planner-backup.json", JSON.stringify(S, null, 2), "application/json");});
+    el("btnCSV").addEventListener("click", () => {
+      const R = current();
+      const h = ["Month", "Month#", "Seasonal", "Orders", "RetailRev", "CorpAccts", "CorpRev", "Events", "EventsRev", "PujaRev", "MoneyIn", "FlowersMat", "PujaCOGS", "Fees", "Wages", "Overhead", "MoneyOut", "PL", "Bank"];
+      const ls = [h.join(",")].concat(R.rows.map(r => [r.label, r.m, r.seas, r.orders, Math.round(r.retailRev), r.corpCount, Math.round(r.corpRev), r.evCount, Math.round(r.evRev), Math.round(r.hinduRev), Math.round(r.totalIn), Math.round(r.flowerMat), Math.round(r.hinduCost), Math.round(r.fees), Math.round(r.wages), Math.round(r.oh), Math.round(r.totalOut), Math.round(r.pl), Math.round(r.cash)].join(",")));
+      dl("cash-flow.csv", ls.join("\n"), "text/csv");
+    });
+    function dl(name, txt, mime) {const b = new Blob([txt], {type: mime}); const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name; a.click();}
+    refresh();
+  </script>
 </body>
+
 </html>
