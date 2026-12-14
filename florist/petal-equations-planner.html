@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fafaf7">
+<title>Petal Equations Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#FAFAF7;--panel:#fff;--ink:#1B1B19;--muted:#706f68;--line:#e6e5de;--accent:#C98A2B;--input:#fff8db;--input-ink:#174a91;--good:#286747;--bad:#b3261e;--shadow:0 12px 32px #1b1b190a}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#171815;--panel:#20211d;--ink:#f2f0e9;--muted:#b3b0a7;--line:#393a34;--accent:#e5ad50;--input:#39321d;--input-ink:#a9c9ff;--good:#85c99c;--bad:#ff8b82;--shadow:0 12px 32px #0004}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Jost,system-ui,sans-serif;overflow-x:hidden}button,input,select{font:inherit}button{cursor:pointer;color:inherit}a{color:inherit}.shell{min-height:100vh;display:grid;grid-template-columns:230px minmax(0,1fr)}aside{position:sticky;top:0;height:100vh;padding:24px 16px;border-right:1px solid var(--line);background:var(--panel)}.brand{font-size:1.25rem;font-weight:700;letter-spacing:-.03em}.brand small{display:block;color:var(--muted);font-size:.77rem;font-weight:400;letter-spacing:0}.scenario{margin:24px 0 18px}.scenario label,.field-label{display:block;color:var(--muted);font-size:.75rem;font-weight:600;margin-bottom:5px}.scenario select{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}nav{display:grid;gap:4px}nav button{border:0;background:transparent;text-align:left;border-radius:8px;padding:10px 12px;color:var(--muted);font-weight:500}nav button:hover,nav button.active{background:color-mix(in srgb,var(--accent) 15%,var(--panel));color:var(--ink)}.side-note{position:absolute;bottom:18px;left:16px;right:16px;color:var(--muted);font-size:.73rem}.side-note a{display:inline-block;margin-top:8px;color:var(--accent)}main{min-width:0;padding:24px clamp(14px,3vw,42px) 60px;max-width:1600px;width:100%;margin:0 auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;flex-wrap:wrap}.topbar h1{font-size:clamp(1.35rem,3vw,2rem);line-height:1.1;margin:0}.actions{display:flex;gap:7px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 11px;font-size:.82rem}.btn:hover{border-color:var(--accent)}.btn.primary{background:var(--accent);border-color:var(--accent);color:#17130d}.screen{display:none}.screen.active{display:block}.lede{color:var(--muted);margin:0 0 18px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin-bottom:18px}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}.card{padding:14px}.card .label{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}.card .value{font-size:1.35rem;font-weight:600;margin-top:4px;overflow-wrap:anywhere}.panel{padding:17px;margin:12px 0}.panel h2,.panel h3{margin:0 0 12px;font-size:1.12rem}.panel h3{font-size:1rem}.warning{padding:10px 12px;border-radius:8px;background:color-mix(in srgb,var(--bad) 12%,var(--panel));color:var(--bad);margin:10px 0}.hidden{display:none!important}.good{color:var(--good)}.bad{color:var(--bad)}.muted{color:var(--muted)}.table-wrap{overflow:auto;max-width:100%;max-height:70vh;border:1px solid var(--line);border-radius:9px}table{border-collapse:separate;border-spacing:0;min-width:760px;width:100%;font-size:.82rem}th,td{padding:8px 9px;border-bottom:1px solid var(--line);white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}th{position:sticky;top:0;z-index:3;background:var(--panel);color:var(--muted);font-size:.7rem;letter-spacing:.04em;text-transform:uppercase}td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:2;background:var(--panel);white-space:normal;min-width:185px;max-width:280px}th:first-child{z-index:4}tbody tr:last-child td{border-bottom:0}.balance-row td{background:color-mix(in srgb,var(--good) 12%,var(--panel));font-weight:700}.balance-row.bad-row td{background:color-mix(in srgb,var(--bad) 12%,var(--panel))}.input-table{min-width:650px}.input-table td:first-child{min-width:210px}.cell-input{width:100%;min-width:72px;max-width:128px;padding:5px 7px;border:1px solid transparent;border-radius:5px;background:var(--input);color:var(--input-ink);text-align:right}.cell-input:focus{outline:2px solid var(--accent);outline-offset:1px}.cell-input.invalid{border-color:var(--bad)}.reset-one{border:0;background:transparent;color:var(--accent);padding:3px 6px;font-size:1rem}.input-row{display:flex;gap:6px;align-items:center}.field .input-row .cell-input{max-width:none;min-width:0;flex:1;text-align:left}.unit{color:var(--muted);font-size:.72rem;white-space:nowrap}.field-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px}.field{min-width:0}.field input,.field select{width:100%;padding:8px;border:1px solid var(--line);border-radius:7px;background:var(--input);color:var(--input-ink)}.field-error{min-height:1em;font-size:.72rem;color:var(--bad)}details{border:1px solid var(--line);border-radius:9px;margin:9px 0;background:var(--panel)}summary{cursor:pointer;padding:12px 14px;font-weight:600}details .detail-body{padding:0 12px 13px}.note{font-size:.78rem;color:var(--muted)}.chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:12px}.chart{width:100%;height:auto;overflow:visible}.chart text{fill:var(--ink);font:11px Jost,system-ui,sans-serif}.chart .gridline{stroke:var(--line)}.legend{font-size:.78rem;display:flex;gap:12px;flex-wrap:wrap}.legend span:before{content:"";display:inline-block;width:10px;height:10px;margin-right:5px;background:var(--swatch);border-radius:2px}.mobile-title{display:none}.validation{color:var(--bad);font-size:.82rem;min-height:1.2em;margin:4px 0}.rent-hint{color:var(--accent);font-weight:600}input[type=file]{display:none}
+@media(max-width:800px){.shell{display:block}aside{height:auto;position:static;padding:12px;border:0;border-bottom:1px solid var(--line)}.brand{display:none}.scenario{margin:0 0 8px;max-width:320px}nav{display:flex;overflow-x:auto;gap:4px;padding-bottom:2px;scrollbar-width:thin}nav button{white-space:nowrap;padding:8px 11px}.side-note{display:none}main{padding-top:16px}.mobile-title{display:block;margin:0 0 10px}.topbar{align-items:flex-start}.actions{width:100%}.btn{font-size:.76rem}.table-wrap{max-height:65vh}td:first-child,th:first-child{min-width:155px;max-width:190px}.input-table td:first-child{min-width:165px}.panel{padding:12px}}@media print{body{background:#fff;color:#111}.shell{display:block}aside,.actions,.scenario,nav,.topbar{display:none!important}main{max-width:none;padding:0}.screen{display:none!important}#screen-summary,#screen-financials{display:block!important;break-after:page}.panel,.card{box-shadow:none;background:#fff;border-color:#aaa;break-inside:avoid}.table-wrap{overflow:visible;max-height:none;border:0}table{min-width:0;font-size:8pt}th,td{padding:4px}.chart{max-height:260px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside>
+  <div class="brand">Petal Equations<small>Five-year floral business planner</small></div>
+  <div class="scenario"><label for="scenario">Business scenario</label><select id="scenario"><option value="online">Online only</option><option value="storefront">Storefront plus online</option></select></div>
+  <nav aria-label="Planner sections">
+    <button class="active" data-screen="summary">1. Summary</button><button data-screen="assumptions">2. Assumptions</button><button data-screen="revenue">3. Revenue</button><button data-screen="influencers">4. Influencers</button><button data-screen="cogs">5. COGS</button><button data-screen="costs">6. Costs</button><button data-screen="investment">7. Investment</button><button data-screen="financials">8. Financials</button>
+  </nav>
+  <div class="side-note">Planning estimates and placeholders, not quotes from suppliers, landlords or agencies.<br><a href="florist-planner.html">Back to the Advanced Business Planner</a></div>
+</aside>
+<main>
+  <div class="mobile-title brand">Petal Equations</div>
+  <div class="topbar"><h1 id="page-title">Summary</h1><div class="actions">
+    <button class="btn" id="export-csv">Export Summary + Financials CSV</button><button class="btn" id="export-json">Export inputs JSON</button>
+    <label class="btn" for="import-json" tabindex="0">Import inputs JSON</label><input id="import-json" type="file" accept="application/json,.json">
+    <button class="btn" id="print">Print</button><button class="btn" id="reset-scenario">Reset scenario</button>
+  </div></div>
+  <div id="validation" class="validation" role="alert" aria-live="polite"></div>
+  <section class="screen active" id="screen-summary"></section><section class="screen" id="screen-assumptions"></section>
+  <section class="screen" id="screen-revenue"></section><section class="screen" id="screen-influencers"></section>
+  <section class="screen" id="screen-cogs"></section><section class="screen" id="screen-costs"></section>
+  <section class="screen" id="screen-investment"></section><section class="screen" id="screen-financials"></section>
+</main>
+</div>
+<script>
+"use strict";
+const years=[1,2,3,4,5], tiers=["Nano","Micro","Mid","Macro"], tierKeys=["nano","micro","mid","macro"];
+const locations=[["Ashburn",34,9],["Sterling",26,8],["Herndon",32,9],["Brambleton",36,9],["Preston",28,8],["Leesburg",30,8]];
+const streamDefaults=[
+ ["Hindu pooja flowers and materials","Both","orders",2000,36,[.35,.25,.18,.12],.38,.12,.15,20,0,"A"],
+ ["Western bouquets and arrangements","Both","orders",1500,60,[.30,.22,.15,.10],.36,.15,.16,4,0,"A"],
+ ["African-inspired floral arrangements","Both","orders",300,72,[.40,.30,.22,.15],.38,.14,.16,5,0,"A"],
+ ["Middle Eastern floral arrangements","Both","orders",300,78,[.40,.30,.22,.15],.38,.14,.16,5,0,"A"],
+ ["Specialty vases and containers","Both","orders",300,90,[.25,.20,.15,.10],.55,.02,.14,75,0,"A"],
+ ["Specialty fruit baskets","Both","orders",500,80,[.30,.22,.15,.10],.55,.10,.16,3,0,"A"],
+ ["Cultural functions (half saree and similar)","Both","events",12,2500,[.50,.35,.25,.15],.30,.08,.12,7,14,"B"],
+ ["Home events","Both","events",20,1400,[.45,.30,.22,.15],.32,.08,.10,7,7,"B"],
+ ["DIY bouquet kits and virtual workshops","online","orders",600,55,[.50,.35,.25,.15],.40,.05,.15,10,0,"B"],
+ ["In-store studio workshops","storefront","sessions",48,520,[.30,.25,.20,.12],.20,.05,.03,7,0,"B"],
+ ["Weekly flower subscriptions","Both","deliveries",800,30,[.60,.40,.25,.15],.40,.10,.14,3,0,"C"],
+ ["Walk-in store sales (bouquets, pooja materials, vases)","storefront","orders",4500,42,[.25,.18,.12,.08],.38,.12,.03,14,0,"A"],
+ ["Date bouquets: first dates and prom (teens)","Both","orders",150,45,[.20,.20,.15,.10],.36,.10,.22,3,0,"D"],
+ ["Date bouquets: college dates (18 to 24)","Both","orders",200,55,[.20,.20,.15,.10],.36,.10,.20,3,0,"D"],
+ ["Date bouquets: young professionals and proposals (25 to 32)","Both","orders",250,85,[.20,.15,.12,.10],.35,.10,.15,3,0,"D"],
+ ["Date bouquets: newlyweds and young families (30 to 40)","Both","orders",150,95,[.15,.15,.10,.08],.34,.10,.14,3,0,"D"],
+ ["Date bouquets: milestone anniversaries (10+ years)","Both","orders",100,140,[.15,.15,.10,.08],.33,.10,.12,3,0,"D"]];
+const audiencesDefaults=[
+ ["First dates and prom (teens)",[8,2,0,0],[30,26,22,20,18]],
+ ["College dates (18 to 24)",[8,2,0,0],[30,26,22,20,18]],
+ ["Young professionals and proposals (25 to 32)",[4,2,1,0],[35,30,26,23,21]],
+ ["Newlyweds and young families (30 to 40)",[2,1,0,0],[40,34,29,26,24]],
+ ["Milestone anniversaries (10+ years married)",[2,1,0,0],[45,38,32,28,26]]];
+const teamDefaults={
+ online:[["Operations and fulfilment manager",52000,[1,1,1,1,1]],["Floral designers and packers",36000,[1.5,2,2.5,3,3.5]],["Customer care",30000,[.5,1,1,1.5,1.5]],["Influencer and brand manager",55000,[1,1,1,1,1]],["Social content editor",42000,[0,.5,.5,1,1]],["Events and partnerships coordinator",46000,[0,0,.5,.5,1]]],
+ storefront:[["Store and operations manager",52000,[1,1,1,1,1]],["Floral designers",36000,[2,2,3,3,4]],["Sales associates and customer care",28000,[1.5,2,2,2.5,2.5]],["Influencer and brand manager",55000,[1,1,1,1,1]],["Workshop instructor and event coordinator",44000,[.5,1,1,1,1]],["Social content editor",42000,[0,.5,.5,1,1]]]};
+const fixedDefaults={online:[["Rent (fulfilment unit with cold storage)",1800,12],["Utilities and cooler energy",400,12],["E-commerce platform and apps",500,12],["Insurance",3600,1],["Licences, permits and compliance",1500,1],["Accounting and legal",6000,1],["Photo and video content production",1500,12],["Other overhead",6000,1]],storefront:[["Rent (chosen location)",0,12],["Utilities and cooler energy",900,12],["E-commerce platform and apps",400,12],["Insurance",4800,1],["Licences, permits and compliance",2000,1],["Accounting and legal",6000,1],["Photo and video content production",1000,12],["Other overhead",9000,1]]};
+const equipmentDefaults={
+ online:[["Fulfilment hub fit-out",15000,1,7],["Walk-in cooler and refrigeration",18000,1,8],["Packing and design stations",6000,1,5],["Computers and IT",5000,1,4],["Website and e-commerce build",25000,1,3],["Photo and video setup",8000,1,4],["Brand identity, packaging design and launch",12000,1,5],["Event and function props",8000,1,4],["Event props refresh",8000,3,4],["Fulfilment hub expansion",15000,3,5],["Second cooler",10000,4,8]],
+ storefront:[["Storefront fit-out (about $40 per sq ft)",60000,1,7],["Walk-in cooler and refrigeration",18000,1,8],["Studio benches and workshop equipment",12000,1,5],["Signage and exterior",8000,1,7],["Point of sale, computers and IT",6000,1,4],["Website and e-commerce build",12000,1,3],["Photo and video setup",8000,1,4],["Brand identity and launch",12000,1,5],["Event and function props",8000,1,4],["Lease deposit and legal (calculated)",0,1,10],["Storefront refresh",12000,4,5]]};
+function defaults(mode){
+ const online=mode==="online";
+ return {general:{priceIncrease:.03,wageInflation:.035,payrollBurden:.12,taxRate:.25,cardShare:.85,cardFee:.03,supplierDays:7,cashBuffer:25000,refundRate:.03,otherMarketing:.03,packaging:.025,fixedIncrease:.03},
+ streams:streamDefaults.filter(x=>x[1]==="Both"||(online?x[1]==="online":x[1]==="storefront")).map(x=>({name:x[0],unit:x[2],orders:x[3],aov:x[4],growth:[...x[5]],materials:x[6],waste:x[7],shipping:x[8],stockDays:x[9],customerDays:x[10],group:x[11]})),
+ team:teamDefaults[mode].map(x=>({role:x[0],salary:x[1],fte:[...x[2]]})),
+ fixed:fixedDefaults[mode].map(x=>({name:x[0],amount:x[1],payments:x[2]})),
+ store:{size:1500,location:1,depositMonths:2},
+ equipment:equipmentDefaults[mode].map(x=>({name:x[0],cost:x[1],year:x[2],life:x[3]})),
+ funding:{equity:online?[230000,200000,170000,0,0]:[325000,250000,150000,0,0],distributions:[0,0,0,0,0],loan:100000,interest:.08,term:7,startingInvestment:60000},
+ creator:{fee:[150,900,6000,20000],postsPerMonth:[2,2,2,2],months:[4,4,3,2],usage:[0,.30,.30,.30],agency:[0,.10,.15,.15],rateIncrease:.04,whitelistShare:.30,whitelistAddon:.30,gift:70,adPct:.25,growth:[.50,.40,.25,.15],audiences:audiencesDefaults.map(a=>({name:a[0],counts:[...a[1]],cpo:[...a[2]]}))}}
+}
+const baseline={online:defaults("online"),storefront:defaults("storefront")};
+let store={online:structuredClone(baseline.online),storefront:structuredClone(baseline.storefront)}, mode="online", active="summary";
+try{const saved=JSON.parse(localStorage.getItem("petal-equations-inputs-v1")||"null");if(saved&&saved.online&&saved.storefront)store=saved;}catch(e){console.warn("Could not read saved planner inputs.",e)}
+const clone=x=>JSON.parse(JSON.stringify(x));
+const current=()=>store[mode];
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtMoney=n=>(n<0?"-$":"$")+Math.abs(n).toLocaleString("en-US",{maximumFractionDigits:0});
+const fmtPrecise=n=>(n<0?"-$":"$")+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtPct=n=>(100*(Number.isFinite(n)?n:0)).toFixed(1)+"%";
+const fmtNum=(n,d=0)=>Number(n||0).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const pathGet=(obj,path)=>path.split(".").reduce((o,k)=>o[k],obj);
+const pathSet=(obj,path,v)=>{const bits=path.split("."),last=bits.pop();bits.reduce((o,k)=>o[k],obj)[last]=v};
+function locationRent(){const l=locations[current().store.location-1];return current().store.size*(l[1]+l[2])/12}
+function compute(s=current()){
+ const streams=s.streams.map(st=>({source:st,organic:[],orders:[],aov:[],revenue:[],materials:[],waste:[],shipping:[],cogs:[]}));
+ const yearsData=years.map(()=>({revenue:0,cogs:0,materials:0,waste:0,shipping:0,stock:0,used:0,ar:0,group:{A:0,B:0,C:0,D:0},campaign:0,orders:0,posts:0,creators:0,creatorCost:0,otherMarketing:0,packaging:0,cardFees:0,refunds:0,payroll:0,fixed:0,spend:0,depreciation:0,nbv:0,principal:0,interest:0,loanOpen:0,loanClose:0,equity:0,distributions:0}));
+ const creatorByAudience=[];
+ const growthFactor=[1];for(let y=1;y<5;y++)growthFactor[y]=growthFactor[y-1]*(1+s.creator.growth[y-1]);
+ const rateFactor=years.map((_,y)=>(1+s.creator.rateIncrease)**y);
+ for(let ai=0;ai<s.creator.audiences.length;ai++){
+  const aud=s.creator.audiences[ai], results=[];
+  for(let y=0;y<5;y++){
+   let creators=0,posts=0,fees=0,rights=0,agency=0,gifts=0;
+   for(let t=0;t<4;t++){
+    const count=aud.counts[t]*growthFactor[y],months=s.creator.months[t],pt=s.creator.postsPerMonth[t],fee=s.creator.fee[t]*rateFactor[y];
+    creators+=count*months/12;posts+=count*pt*months;fees+=count*pt*months*fee;rights+=count*pt*months*fee*s.creator.usage[t];agency+=count*pt*months*fee*s.creator.agency[t];gifts+=count*months*s.creator.gift;
+   }
+   const whitelist=s.creator.whitelistShare*s.creator.whitelistAddon*(fees+rights),adSpend=s.creator.adPct*fees,cost=fees+rights+whitelist+agency+gifts+adSpend;
+   results.push({creators,posts,fees,rights,whitelist,agency,gifts,adSpend,cost,ordersWon:cost/aud.cpo[y]});
+  }
+  creatorByAudience.push(results);
+ }
+ for(let si=0;si<streams.length;si++){
+  const st=streams[si],src=st.source,segmentName=src.name.replace(/^Date bouquets: /i,"").toLowerCase(),segIndex=src.group==="D"?s.creator.audiences.findIndex(a=>a.name.toLowerCase().replace(" (10+ years married)"," (10+ years)")==segmentName):-1;
+  for(let y=0;y<5;y++){
+   st.organic[y]=y===0?src.orders:st.organic[y-1]*(1+src.growth[y-1]);
+   st.aov[y]=y===0?src.aov:st.aov[y-1]*(1+s.general.priceIncrease);
+   let won=0;
+   if(src.group==="D"&&segIndex>=0)won=creatorByAudience[segIndex][y].ordersWon;
+   st.orders[y]=st.organic[y]+won;st.revenue[y]=st.orders[y]*st.aov[y];
+   st.materials[y]=st.revenue[y]*src.materials;st.waste[y]=st.materials[y]*src.waste;st.shipping[y]=st.revenue[y]*src.shipping;
+   st.cogs[y]=st.materials[y]+st.waste[y]+st.shipping[y];
+   const d=yearsData[y];d.revenue+=st.revenue[y];d.cogs+=st.cogs[y];d.materials+=st.materials[y];d.waste+=st.waste[y];d.shipping+=st.shipping[y];d.stock+=(st.materials[y]+st.waste[y])*src.stockDays/365;d.used+=st.materials[y]+st.waste[y];d.ar+=st.revenue[y]*src.customerDays/365;d.group[src.group]+=st.revenue[y];d.orders+=st.orders[y];
+  }
+ }
+ const stockChange=yearsData.map((d,y)=>d.stock-(y?yearsData[y-1].stock:0));
+ const ap=[],purchases=[];
+ yearsData.forEach((d,y)=>{purchases[y]=d.used+stockChange[y];ap[y]=purchases[y]*s.general.supplierDays/365});
+ const audienceRows=[];
+ creatorByAudience.forEach((rows,ai)=>{
+  const stream=streams.find(x=>x.source.group==="D"&&x.source.name.toLowerCase().includes(s.creator.audiences[ai].name.split(" ")[0].toLowerCase()));
+  audienceRows.push(rows.map((r,y)=>{
+   const st=streams.find(x=>x.source.group==="D"&&x.source.name.toLowerCase().includes(["first dates","college dates","young professionals","newlyweds","milestone anniversaries"][ai]));
+   const organic=st?.organic[y]||0, wonRevenue=r.ordersWon*(st?.aov[y]||0), cogsRate=st&&st.revenue[y]?st.cogs[y]/st.revenue[y]:0;
+   return {...r,wonRevenue,profit:wonRevenue*(1-cogsRate)-r.cost};
+  }));
+ });
+ const payroll=[],fixed=[],opex=[],ebitda=[],opProfit=[],pbt=[],tax=[],taxable=[],netIncome=[],cashFromOps=[],fcf=[],netChange=[],cash=[],cumFCF=[],lossCarry=[],balance=[],equityCum=[],netCum=[],distributionCum=[];
+ let openingCash=0, priorLoss=0, priorLoan=0, priorNI=0, priorEquity=0, priorDistributions=0, priorAR=0, priorAP=0, priorCash=0, priorFCF=0, cumSpend=0,cumDep=0;
+ for(let y=0;y<5;y++){
+  const d=yearsData[y],f=s.fixed.reduce((a,x,i)=>a+(mode==="storefront"&&i===0?locationRent()*12:x.amount*x.payments)*(1+s.general.fixedIncrease)**y,0);
+  payroll[y]=s.team.reduce((a,r)=>a+r.fte[y]*r.salary*(1+s.general.wageInflation)**y*(1+s.general.payrollBurden),0);
+  fixed[y]=f;d.fixed=f;d.payroll=payroll[y];
+  d.campaign=sum(creatorByAudience.map(a=>a[y].cost));d.posts=sum(creatorByAudience.map(a=>a[y].posts));d.creators=sum(creatorByAudience.map(a=>a[y].creators));d.creatorCost=d.campaign;
+  d.otherMarketing=d.revenue*s.general.otherMarketing;d.packaging=d.revenue*s.general.packaging;d.cardFees=d.revenue*s.general.cardShare*s.general.cardFee;d.refunds=d.revenue*s.general.refundRate;
+  opex[y]=payroll[y]+fixed[y]+d.campaign+d.otherMarketing+d.packaging+d.cardFees+d.refunds;
+  ebitda[y]=d.revenue-d.cogs-opex[y];
+  let spending=0,dep=0;
+  s.equipment.forEach((item,i)=>{const cost=(mode==="storefront"&&i===9)?s.store.depositMonths*locationRent()+5000:item.cost;if(item.year===y+1)spending+=cost;if(item.year<=y+1&&y+1<item.year+item.life)dep+=cost/item.life;});
+  d.spend=spending;d.depreciation=dep;cumSpend+=spending;cumDep+=dep;d.nbv=cumSpend-cumDep;
+  const loanOpen=y===0?s.funding.loan:priorLoan,principal=Math.min(loanOpen,s.funding.loan/s.funding.term),interest=loanOpen*s.funding.interest,loanClose=loanOpen-principal;
+  d.loanOpen=loanOpen;d.principal=principal;d.interest=interest;d.loanClose=loanClose;
+  opProfit[y]=ebitda[y]-dep;pbt[y]=opProfit[y]-interest;
+  const usedLoss=Math.min(priorLoss,Math.max(pbt[y],0)),addedLoss=Math.max(-pbt[y],0);taxable[y]=Math.max(pbt[y],0)-usedLoss;tax[y]=taxable[y]*s.general.taxRate;lossCarry[y]=priorLoss-usedLoss+addedLoss;
+  netIncome[y]=pbt[y]-tax[y];d.equity=s.funding.equity[y];d.distributions=s.funding.distributions[y];
+  const deltaAR=-(d.ar-priorAR),deltaStock=-stockChange[y],deltaAP=ap[y]-priorAP;
+  cashFromOps[y]=netIncome[y]+dep+deltaAR+deltaStock+deltaAP;fcf[y]=cashFromOps[y]-spending;
+  netChange[y]=fcf[y]+d.equity+(y===0?s.funding.loan:0)-principal-d.distributions;
+  cash[y]=priorCash+netChange[y];cumFCF[y]=priorFCF+fcf[y];
+  priorLoss=lossCarry[y];priorLoan=loanClose;priorNI+=netIncome[y];priorEquity+=d.equity;priorDistributions+=d.distributions;priorAR=d.ar;priorAP=ap[y];priorCash=cash[y];priorFCF=cumFCF[y];
+  equityCum[y]=priorEquity;netCum[y]=priorNI;distributionCum[y]=priorDistributions;
+  const assets=cash[y]+d.ar+d.stock+d.nbv, liabilities=ap[y]+loanClose+priorEquity+priorNI-priorDistributions;
+  balance[y]=assets-liabilities;
+ }
+ const firstProfit=netIncome.findIndex(n=>n>0),payback=cumFCF.findIndex(n=>n>=0),lowestCash=Math.min(...cash),moneyPutIn=sum(s.funding.equity)+s.funding.loan;
+ return {streams,yearsData,creatorByAudience,audienceRows,stockChange,purchases,ap,payroll,fixed,opex,ebitda,opProfit,pbt,tax,taxable,netIncome,cashFromOps,fcf,netChange,cash,cumFCF,lossCarry,balance,equityCum,netCum,distributionCum,firstProfit,payback,lowestCash,moneyPutIn,fundingGap:Math.max(0,moneyPutIn-s.funding.startingInvestment),totalCreatorCost:yearsData.map(d=>d.campaign)};
+}
+function table(headers,rows,opts={}){return `<div class="table-wrap"><table class="${opts.input?"input-table":""}"><thead><tr>${headers.map((h,i)=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${Array.isArray(rows)?rows.join(""):rows}</tbody></table></div>`}
+function moneyCells(values){return values.map(v=>`<td class="${v<0?"bad":""}">${fmtMoney(v)}</td>`).join("")}
+function row(label,values,total=true){return `<tr><td>${esc(label)}</td>${moneyCells(values)}${total?`<td>${fmtMoney(sum(values))}</td>`:""}</tr>`}
+function yearHeaders(total=true){return `<th>Measure</th>${years.map(y=>`<th>Y${y}</th>`).join("")}${total?"<th>5-year total</th>":""}`}
+function rowPct(label,values,overall=sum(values)/5){return `<tr><td>${esc(label)}</td>${values.map(v=>`<td>${fmtPct(v)}</td>`).join("")}<td>${fmtPct(Number.isFinite(overall)?overall:0)}</td></tr>`}
+function tableMoneyRows(rows,total=true){return table([`Measure`,...years.map(y=>`Y${y}`),...(total?["5-year total"]:[])],rows)}
+function renderSummary(R){
+ const d=R.yearsData,revenues=d.map(x=>x.revenue),gross=d.map(x=>x.revenue-x.cogs),margins=d.map(x=>x.revenue?(x.revenue-x.cogs)/x.revenue:0),other=d.map((x,y)=>R.opex[y]-R.payroll[y]-R.fixed[y]-x.campaign),ebitdaMargin=d.map((x,y)=>x.revenue?R.ebitda[y]/x.revenue:0),teamSize=years.map((_,i)=>current().team.reduce((a,r)=>a+r.fte[i],0));
+ const first=R.firstProfit<0?"Not within five years":`Year ${R.firstProfit+1}`,payback=R.payback<0?"Not within five years":`Year ${R.payback+1}`;
+ const cards=[[`Y5 revenue`,fmtMoney(revenues[4]),revenues[4]],[`Five-year net income`,fmtMoney(sum(R.netIncome)),sum(R.netIncome)],[`Lowest cash balance`,fmtMoney(R.lowestCash),R.lowestCash],[`First profit year`,first,0],[`Funding gap`,fmtMoney(R.fundingGap),R.fundingGap]];
+ $("#screen-summary").innerHTML=`<p class="lede">Five-year plan for ${mode==="online"?"an online-only flower business":"a storefront plus online flower business"}. All outputs recalculate from your assumptions.</p>
+ <div class="cards">${cards.map(x=>`<article class="card"><div class="label">${x[0]}</div><div class="value ${x[2]<0?"bad":""}">${x[1]}</div></article>`).join("")}</div>
+ <div id="balance-warning" class="warning ${R.balance.every(x=>Math.abs(x)<.005)?"hidden":""}">Balance check is not zero in every year. Review the financial assumptions and cash flow.</div>
+ <div class="panel"><h2>Five-year summary</h2>${table([`Measure`,...years.map(y=>`Y${y}`),"5-year total"],[
+ row("Revenue",revenues),row("Gross profit",gross),rowPct("Gross margin",margins,sum(gross)/sum(revenues)),row("Influencer cost",d.map(x=>x.campaign)),row("Other operating costs",other),row("EBITDA",R.ebitda),rowPct("EBITDA margin",ebitdaMargin,sum(R.ebitda)/sum(revenues)),row("Net income",R.netIncome),row("Free cash flow",R.fcf),row("Cash at year end",R.cash),`<tr><td>Team size (FTE)</td>${teamSize.map(x=>`<td>${fmtNum(x,1)}</td>`).join("")}<td>—</td></tr>`])}</div>
+ <div class="panel"><h2>Campaign metrics</h2>${table([`Measure`,...years.map(y=>`Y${y}`)],[
+ `<tr><td>Branded posts</td>${d.map(x=>`<td>${fmtNum(x.posts,0)}</td>`).join("")}</tr>`,`<tr><td>Posts per day</td>${d.map(x=>`<td>${fmtNum(x.posts/365,1)}</td>`).join("")}</tr>`,`<tr><td>Average creators</td>${d.map(x=>`<td>${fmtNum(x.creators,1)}</td>`).join("")}</tr>`,`<tr><td>Campaign cost as % of revenue</td>${d.map(x=>`<td>${fmtPct(x.campaign/x.revenue)}</td>`).join("")}</tr>`,`<tr><td>Revenue won per $1 campaign cost</td>${d.map((x,y)=>`<td>${fmtNum(sum(R.audienceRows.map(a=>a[y].wonRevenue))/x.campaign,2)}</td>`).join("")}</tr>`])}</div>
+ <div class="panel"><h2>Key results</h2>${table([`Measure`,`Result`],[`<tr><td>First profit year</td><td>${first}</td></tr>`,`<tr><td>FCF payback year</td><td>${payback}</td></tr>`,`<tr><td>Lowest cash</td><td class="${R.lowestCash<current().general.cashBuffer?"bad":"good"}">${fmtMoney(R.lowestCash)}</td></tr>`,`<tr><td>Cash check</td><td>${R.lowestCash>=current().general.cashBuffer?"Cash stays above your minimum buffer":"Cash falls below your minimum buffer: add funding or cut costs"}</td></tr>`,`<tr><td>Money put in</td><td>${fmtMoney(R.moneyPutIn)}</td></tr>`,`<tr><td>Funding gap vs starting investment</td><td>${fmtMoney(R.fundingGap)}</td></tr>`,`<tr class="balance-row ${R.balance.some(x=>Math.abs(x)>=.005)?"bad-row":""}"><td>Balance check</td><td>${R.balance.map(x=>fmtPrecise(x)).join(" · ")}</td></tr>`])}</div>
+ <div class="chart-grid"><div class="panel"><h2>Revenue by group (USD)</h2>${groupChart(R)}<div class="legend">${["Cultural flowers / walk-in","Events / workshops","Subscriptions","Date bouquets"].map((n,i)=>`<span style="--swatch:${chartColors[i]}">${n}</span>`).join("")}</div><p class="note">Text alternative: stacked annual revenue totals by Groups A, B, C and D.</p></div><div class="panel"><h2>EBITDA and cash at year end (USD)</h2>${cashChart(R)}<div class="legend"><span style="--swatch:#C98A2B">EBITDA</span><span style="--swatch:#607D65">Cash at year end</span></div><p class="note">Text alternative: annual EBITDA columns and ending cash line, shown on one dollar axis.</p></div><div class="panel"><h2>Campaign cost vs revenue won (USD)</h2>${campaignChart(R)}<p class="note">Text alternative: annual influencer campaign costs compared with campaign-attributed sales.</p></div></div>
+ `;
+}
+const chartColors=["#C98A2B","#607D65","#7896B1","#B97872"];
+function svgBase(title,desc,body){return `<svg class="chart" viewBox="0 0 560 250" role="img" aria-label="${esc(title)}. ${esc(desc)}"><title>${esc(title)}</title><desc>${esc(desc)}</desc>${body}</svg>`}
+function groupChart(R){
+ const vals=years.map((_,y)=>["A","B","C","D"].map(g=>R.yearsData[y].group[g])),max=Math.max(1,...vals.map(a=>sum(a))),chartH=168,base=205,barW=42,parts=[];
+ for(let j=0;j<4;j++){const yy=30+j*42;parts.push(`<line class="gridline" x1="52" x2="540" y1="${yy}" y2="${yy}"/><text x="4" y="${yy+4}">${fmtMoney(max*(base-yy)/chartH)}</text>`)}
+ years.forEach((_,i)=>{let y=base;vals[i].forEach((v,g)=>{const h=v/max*chartH;y-=h;parts.push(`<rect x="${84+i*90}" y="${y}" width="${barW}" height="${h}" fill="${chartColors[g]}"><title>Y${i+1}, Group ${"ABCD"[g]}: ${fmtMoney(v)}</title></rect>`)});parts.push(`<text x="${105+i*90}" y="225" text-anchor="middle">Y${i+1}</text>`)});
+ parts.push(`<text x="12" y="18">USD</text><text x="300" y="245" text-anchor="middle">Year</text>`);return svgBase("Revenue by group, stacked annual columns","Annual stacked group revenue in US dollars for Years 1 through 5.",parts.join(""));
+}
+function cashChart(R){
+ const vals=years.map((_,y)=>[R.ebitda[y],R.cash[y]]),max=Math.max(1,...vals.flat().map(Math.abs)),scale=78/max,zero=125,body=[];
+ [-1,-.5,0,.5,1].forEach(f=>{let y=zero-f*78;body.push(`<line class="gridline" x1="58" x2="540" y1="${y}" y2="${y}"/><text x="3" y="${y+4}">${fmtMoney(f*max)}</text>`)});
+ const points=[];
+ years.forEach((_,i)=>{const x=112+i*90,bh=R.ebitda[i]*scale,cy=zero-R.cash[i]*scale;body.push(`<rect x="${x-18}" y="${bh>=0?zero-bh:zero}" width="28" height="${Math.max(1,Math.abs(bh))}" fill="#C98A2B"><title>Y${i+1} EBITDA: ${fmtMoney(R.ebitda[i])}</title></rect>`);points.push(`${x+24},${cy}`);body.push(`<text x="${x+3}" y="225" text-anchor="middle">Y${i+1}</text><circle cx="${x+24}" cy="${cy}" r="4" fill="#607D65"><title>Y${i+1} cash: ${fmtMoney(R.cash[i])}</title></circle>`)});
+ body.push(`<polyline points="${points.join(" ")}" fill="none" stroke="#607D65" stroke-width="2.5"/><text x="12" y="18">USD</text><text x="300" y="245" text-anchor="middle">Year</text>`);
+ return svgBase("EBITDA and cash at year end","Columns show EBITDA; green line shows year-end cash. Dollar values share a single axis.",body.join(""));
+}
+function campaignChart(R){
+ const win=years.map((_,y)=>sum(R.audienceRows.map(a=>a[y].wonRevenue))),cost=R.yearsData.map(x=>x.campaign),max=Math.max(1,...cost,...win),h=168,base=205,b=[];
+ [0,.25,.5,.75,1].forEach(f=>{let yy=base-f*h;b.push(`<line class="gridline" x1="50" x2="540" y1="${yy}" y2="${yy}"/><text x="1" y="${yy+4}">${fmtMoney(max*f)}</text>`)});
+ years.forEach((_,i)=>{const x=92+i*90;[[cost[i],"#C98A2B",-15],[win[i],"#607D65",15]].forEach(([v,c,off])=>{let bh=v/max*h;b.push(`<rect x="${x+off}" y="${base-bh}" width="25" height="${bh}" fill="${c}"><title>Y${i+1}: ${c==="#C98A2B"?"Campaign cost":"Revenue won"} ${fmtMoney(v)}</title></rect>`)});b.push(`<text x="${x+13}" y="225" text-anchor="middle">Y${i+1}</text>`)});
+ b.push(`<text x="10" y="18">USD</text><text x="300" y="245" text-anchor="middle">Year</text>`);return `${svgBase("Campaign cost versus revenue won","Grouped annual columns show influencer campaign cost and revenue attributed to campaigns in US dollars.",b.join(""))}<div class="legend"><span style="--swatch:#C98A2B">Campaign cost</span><span style="--swatch:#607D65">Revenue won</span></div>`;
+}
+function editable(path,val,scale=1,unit="",min=0,max="",decimals=2){
+ const def=pathGet(baseline[mode],path),different=Number(val)!==Number(def),shown=Number(val)*scale;
+ return `<span class="input-row"><input class="cell-input" type="number" step="${decimals===0?"1":"any"}" inputmode="decimal" data-path="${path}" data-scale="${scale}" min="${min}" ${max!==""?`max="${max}"`:""} value="${Number.isFinite(shown)?shown:0}" aria-label="${esc(path.replaceAll("."," "))}"><span class="unit">${unit}</span><button class="reset-one ${different?"":"hidden"}" type="button" data-reset="${path}" aria-label="Reset to default">↶</button></span>`;
+}
+function details(title,body,open=false){return `<details ${open?"open":""}><summary>${title}</summary><div class="detail-body">${body}</div></details>`}
+function inputTable(headers,rows){return table(headers,rows,{input:true})}
+function renderAssumptions(){
+ const s=current(),g=s.general;
+ const fieldRows=Object.entries({priceIncrease:["Price increase on average order value",g.priceIncrease,"% a year",.01],wageInflation:["Wage inflation",g.wageInflation,"% a year",.01],payrollBurden:["Payroll taxes and benefits",g.payrollBurden,"% of wages",.01],taxRate:["Income tax rate",g.taxRate,"% of taxable profit",.01],cardShare:["Card and online share of sales",g.cardShare,"% of revenue",.01],cardFee:["Card and online processing fee",g.cardFee,"% of card sales",.01],supplierDays:["Supplier payment terms",g.supplierDays,"days of purchases",1],cashBuffer:["Minimum cash buffer",g.cashBuffer,"USD",1],refundRate:["Refunds and replacements",g.refundRate,"% of revenue",.01],otherMarketing:["Other marketing",g.otherMarketing,"% of revenue yearly",.01],packaging:["Packaging and supplies",g.packaging,"% of revenue yearly",.01],fixedIncrease:["Fixed-cost annual increase",g.fixedIncrease,"% yearly",.01]}).map(([k,x])=>`<div class="field"><label class="field-label" for="f-${k}">${x[0]} <span class="unit">(${x[2]})</span></label>${editable(`general.${k}`,x[1],x[2].startsWith("%")?100:1,x[2].startsWith("%")?"%":"",0,"",2)}</div>`).join("");
+ const streamRows=s.streams.map((st,i)=>`<tr><td>${esc(st.name)}<div class="unit">${esc(st.unit)} · Group ${st.group}</div></td><td>${editable(`streams.${i}.orders`,st.orders,1,"",0,"",0)}</td><td>${editable(`streams.${i}.aov`,st.aov,1,"$",0,"",2)}</td>${st.growth.map((v,j)=>`<td>${editable(`streams.${i}.growth.${j}`,v,100,"%",0,100,1)}</td>`).join("")}<td>${editable(`streams.${i}.materials`,st.materials,100,"%",0,100,1)}</td><td>${editable(`streams.${i}.waste`,st.waste,100,"%",0,100,1)}</td><td>${editable(`streams.${i}.shipping`,st.shipping,100,"%",0,100,1)}</td><td>${editable(`streams.${i}.stockDays`,st.stockDays,1,"days",0,"",1)}</td><td>${editable(`streams.${i}.customerDays`,st.customerDays,1,"days",0,"",1)}</td></tr>`).join("");
+ const teamRows=s.team.map((r,i)=>`<tr><td>${esc(r.role)}</td><td>${editable(`team.${i}.salary`,r.salary,1,"$",0,"",0)}</td>${r.fte.map((v,j)=>`<td>${editable(`team.${i}.fte.${j}`,v,1,"FTE",0,"",1)}</td>`).join("")}</tr>`).join("");
+ const fixedRows=s.fixed.map((x,i)=>`<tr><td>${esc(x.name)}${mode==="storefront"&&i===0?`<div class="rent-hint" data-rent-label>${locations[s.store.location-1][0]} · ${fmtMoney(locationRent())}/month</div>`:""}</td><td>${mode==="storefront"&&i===0?`<span data-rent-amount>${fmtMoney(locationRent())}</span>`:editable(`fixed.${i}.amount`,x.amount,1,"$",0,"",0)}</td><td>${editable(`fixed.${i}.payments`,x.payments,1,"per year",0,"",0)}</td></tr>`).join("");
+ const equipmentRows=s.equipment.map((x,i)=>`<tr><td>${esc(x.name)}</td><td>${mode==="storefront"&&i===9?`<span data-lease-deposit>${fmtMoney(s.store.depositMonths*locationRent()+5000)}</span>`:editable(`equipment.${i}.cost`,x.cost,1,"$",0,"",0)}</td><td>${editable(`equipment.${i}.year`,x.year,1,"",1,5,0)}</td><td>${editable(`equipment.${i}.life`,x.life,1,"years",1,"",0)}</td></tr>`).join("");
+ const creator=s.creator;
+ const tierRows=tiers.map((t,i)=>`<tr><td>${t} (${["1K–10K","10K–100K","100K–500K","500K–1M"][i]})</td><td>${editable(`creator.fee.${i}`,creator.fee[i],1,"$",0,"",0)}</td><td>${editable(`creator.postsPerMonth.${i}`,creator.postsPerMonth[i],1,"posts/mo",0,"",0)}</td><td>${editable(`creator.months.${i}`,creator.months[i],1,"months",0,12,0)}</td><td>${editable(`creator.usage.${i}`,creator.usage[i],100,"%",0,100,1)}</td><td>${editable(`creator.agency.${i}`,creator.agency[i],100,"%",0,100,1)}</td></tr>`).join("");
+ const audRows=creator.audiences.map((a,i)=>`<tr><td>${esc(a.name)}</td>${a.counts.map((v,t)=>`<td>${editable(`creator.audiences.${i}.counts.${t}`,v,1,"creators",0,"",0)}</td>`).join("")}${a.cpo.map((v,y)=>`<td>${editable(`creator.audiences.${i}.cpo.${y}`,v,1,"$/order",.01,"",2)}</td>`).join("")}</tr>`).join("");
+ const fundingRows=`<tr><td>Owner equity invested</td>${s.funding.equity.map((v,y)=>`<td>${editable(`funding.equity.${y}`,v,1,"$",0,"",0)}</td>`).join("")}</tr><tr><td>Owner distributions</td>${s.funding.distributions.map((v,y)=>`<td>${editable(`funding.distributions.${y}`,v,1,"$",0,"",0)}</td>`).join("")}</tr>`;
+ const locationsTable=table(["Location","Base rent/sq ft/year","CAM, tax & insurance/sq ft/year","Monthly rent at chosen size"],locations.map((l,i)=>`<tr><td>${i+1} · ${l[0]}</td><td>${fmtMoney(l[1])}</td><td>${fmtMoney(l[2])}</td><td data-monthly-location="${i}">${fmtMoney(s.store.size*(l[1]+l[2])/12)}</td></tr>`));
+ const locationDifferent=s.store.location!==baseline[mode].store.location;
+ const storeFields=mode==="storefront"?`<div class="field-grid"><div class="field"><label class="field-label">Storefront size (sq ft)</label>${editable("store.size",s.store.size,1,"sq ft",1,"",0)}</div><div class="field"><label class="field-label">Chosen location <span data-chosen-rent>${locations[s.store.location-1][0]} · ${fmtMoney(locationRent())}/month</span></label><div class="input-row"><select class="cell-input" data-path="store.location" data-scale="1" aria-label="Chosen location">${locations.map((l,i)=>`<option value="${i+1}" ${s.store.location===i+1?"selected":""}>${i+1} · ${l[0]}</option>`).join("")}</select><button class="reset-one ${locationDifferent?"":"hidden"}" type="button" data-reset="store.location" aria-label="Reset location to default">↶</button></div></div><div class="field"><label class="field-label">Security deposit (months of rent)</label>${editable("store.depositMonths",s.store.depositMonths,1,"months",0,"",0)}</div></div><p class="note">Rents are placeholders; replace with real quotes. Monthly rent = size × (base + common area) ÷ 12.</p>${locationsTable}`:"<p class=\"note\">Storefront location assumptions are available in the Storefront plus online scenario.</p>";
+ $("#screen-assumptions").innerHTML=`<p class="lede">Edit any yellow input. Changes recalculate all planner screens and save locally for this scenario only. Reset arrows restore individual defaults.</p>
+ ${details("General assumptions",`<div class="field-grid">${fieldRows}</div>`,true)}
+ ${details("Revenue streams and COGS assumptions",inputTable(["Stream · unit/group","Y1 organic units","Y1 AOV","Growth Y2","Growth Y3","Growth Y4","Growth Y5","Materials","Waste","Ship & delivery","Stock days","Customer days"],streamRows))}
+ ${details("Team · full-time equivalents by year",inputTable(["Role","Annual salary",...years.map(y=>`Y${y} FTE`)],teamRows))}
+ ${details("Fixed operating costs",inputTable(["Cost","Amount per payment","Payments per year"],fixedRows))}
+ ${mode==="storefront"?details("Storefront location",storeFields,true):""}
+ ${details("Equipment and setup spending",inputTable(["Item","Cost","Year bought","Useful life"],equipmentRows))}
+ ${details("Funding and financing",`<div class="table-wrap"><table class="input-table"><thead><tr><th>Funding</th>${years.map(y=>`<th>Y${y}</th>`).join("")}</tr></thead><tbody>${fundingRows}</tbody></table></div><div class="field-grid" style="margin-top:12px"><div class="field"><label class="field-label">Loan drawn at start of Y1 (USD)</label>${editable("funding.loan",s.funding.loan,1,"$",0,"",0)}</div><div class="field"><label class="field-label">Loan interest rate</label>${editable("funding.interest",s.funding.interest,100,"%",0,100,1)}</div><div class="field"><label class="field-label">Loan term</label>${editable("funding.term",s.funding.term,1,"years",1,"",0)}</div><div class="field"><label class="field-label">Your own starting investment (comparison only)</label>${editable("funding.startingInvestment",s.funding.startingInvestment,1,"$",0,"",0)}</div></div>`)}
+ ${details("Influencer rate card and campaign assumptions",`<div class="table-wrap"><table class="input-table"><thead><tr><th>Creator tier</th><th>Base fee/post</th><th>Posts/creator/month</th><th>Active months</th><th>Usage rights</th><th>Agency fee</th></tr></thead><tbody>${tierRows}</tbody></table></div><div class="field-grid" style="margin:12px 0">${[
+ ["Creator rate increase","rateIncrease","%",100],["Whitelisting share","whitelistShare","%",100],["Whitelisting add-on","whitelistAddon","%",100],["Gift per creator per active month","gift","$",1],["Ad spend as % of creator fees","adPct","%",100]].map(([label,key,unit,scale])=>`<div class="field"><label class="field-label">${label}</label>${editable(`creator.${key}`,creator[key],scale,unit,0,scale===100?100:"",2)}</div>`).join("")}</div><div class="field"><label class="field-label">Growth in creator counts · Y2–Y5</label><div class="field-grid">${creator.growth.map((v,i)=>`<div><span class="unit">Y${i+2}</span>${editable(`creator.growth.${i}`,v,100,"%",0,100,1)}</div>`).join("")}</div></div>`)}
+ ${details("Influencer audiences · creator counts and cost per order won",inputTable(["Audience","Nano","Micro","Mid","Macro","CPO Y1","CPO Y2","CPO Y3","CPO Y4","CPO Y5"],audRows))}
+ <p class="note">Figures are planning estimates and placeholders, not quotes from suppliers, landlords or agencies.</p>`;
+}
+function renderRevenue(R){
+ const rows=R.streams.map(st=>{const s=st.source;return `<tr><td>${esc(s.name)}</td>${years.map((_,y)=>`<td>${fmtNum(st.organic[y],1)}</td>`).join("")}<td>—</td></tr><tr><td>↳ Orders won · influencer</td>${years.map((_,y)=>`<td>${fmtNum(st.orders[y]-st.organic[y],1)}</td>`).join("")}<td>—</td></tr><tr><td>↳ Total ${esc(s.unit)}</td>${years.map((_,y)=>`<td>${fmtNum(st.orders[y],1)}</td>`).join("")}<td>—</td></tr><tr><td>↳ Average order value</td>${years.map((_,y)=>`<td>${fmtMoney(st.aov[y])}</td>`).join("")}<td>—</td></tr><tr><td>↳ Revenue</td>${years.map((_,y)=>`<td>${fmtMoney(st.revenue[y])}</td>`).join("")}<td>${fmtMoney(sum(st.revenue))}</td></tr>`}).join("");
+ $("#screen-revenue").innerHTML=`<p class="lede">Organic demand, campaign-attributed orders, average order values and revenue by stream.</p><div class="panel"><h2>Revenue by stream · USD</h2>${table([`Stream / metric`,...years.map(y=>`Y${y}`),"5-year total"],rows)}</div><div class="panel"><h2>Revenue by group · USD</h2>${table([`Group`,...years.map(y=>`Y${y}`),"5-year total"],["A","B","C","D"].map((g,i)=>`<tr><td>${["Cultural flowers, vases, baskets and walk-in","Events and workshops","Subscriptions","Date bouquets by age group"][i]}</td>${years.map((_,y)=>`<td>${fmtMoney(R.yearsData[y].group[g])}</td>`).join("")}<td>${fmtMoney(sum(R.yearsData.map(x=>x.group[g])))}</td></tr>`))}</div>`;
+}
+function renderInfluencers(R){
+ const names=current().creator.audiences.map(a=>a.name);
+ const rows=names.map((name,i)=>`<tr><td>${esc(name)}</td>${years.map((_,y)=>`<td>${fmtNum(R.creatorByAudience[i][y].creators,1)}</td>`).join("")}</tr><tr><td>Posts</td>${years.map((_,y)=>`<td>${fmtNum(R.creatorByAudience[i][y].posts)}</td>`).join("")}</tr>${[
+  ["Creator fees","fees"],["Usage rights","rights"],["Whitelisting","whitelist"],["Agency fees","agency"],["Gifts","gifts"],["Ad spend","adSpend"],["Total campaign cost","cost"],["Orders won","ordersWon"],["Revenue won","wonRevenue"],["Profit after campaign cost","profit"]].map(([label,key])=>`<tr><td>${label}</td>${years.map((_,y)=>{const a=R.audienceRows[i][y],v=key==="profit"?a.profit:key==="wonRevenue"?a.wonRevenue:key==="ordersWon"?a.ordersWon:a[key];return `<td class="${key==="profit"&&v<0?"bad":""}">${key==="ordersWon"?fmtNum(v,1):fmtMoney(v)}</td>`}).join("")}</tr>`).join("")}`).join("");
+ const issues=names.map((n,i)=>R.audienceRows[i].some(x=>x.profit<0)?`<li class="bad">${esc(n)} has negative profit after campaign cost in at least one year.</li>`:"").filter(Boolean).join("");
+ $("#screen-influencers").innerHTML=`<p class="lede">Creator campaign spending and attributed sales by audience. Profit excludes fixed operating costs.</p><div class="panel"><h2>Campaign results by audience</h2>${table([`Audience / measure`,...years.map(y=>`Y${y}`)],rows)}${issues?`<div class="warning"><ul>${issues}</ul></div>`:""}</div><div class="panel"><h2>Overall campaign performance</h2>${table([`Measure`,...years.map(y=>`Y${y}`)],[
+ `<tr><td>Posts per day</td>${years.map((_,y)=>`<td>${fmtNum(R.yearsData[y].posts/365,1)}</td>`).join("")}</tr>`,`<tr><td>Campaign cost as % of revenue</td>${years.map((_,y)=>`<td>${fmtPct(R.yearsData[y].campaign/R.yearsData[y].revenue)}</td>`).join("")}</tr>`,`<tr><td>Revenue won per $1 campaign cost</td>${years.map((_,y)=>`<td>${fmtNum(sum(R.audienceRows.map(a=>a[y].wonRevenue))/R.yearsData[y].campaign,2)}</td>`).join("")}</tr>`])}</div>`;
+}
+function renderCogs(R){
+ const rows=R.streams.map(st=>`<tr><td>${esc(st.source.name)} · materials</td>${years.map((_,y)=>`<td>${fmtMoney(st.materials[y])}</td>`).join("")}<td>${fmtMoney(sum(st.materials))}</td></tr><tr><td>${esc(st.source.name)} · waste</td>${years.map((_,y)=>`<td>${fmtMoney(st.waste[y])}</td>`).join("")}<td>${fmtMoney(sum(st.waste))}</td></tr><tr><td>${esc(st.source.name)} · shipping</td>${years.map((_,y)=>`<td>${fmtMoney(st.shipping[y])}</td>`).join("")}<td>${fmtMoney(sum(st.shipping))}</td></tr>`).join("");
+ const gross=R.yearsData.map(x=>x.revenue-x.cogs),margin=R.yearsData.map(x=>x.revenue?(x.revenue-x.cogs)/x.revenue:0),revenueTotal=sum(R.yearsData.map(x=>x.revenue));
+ $("#screen-cogs").innerHTML=`<p class="lede">Direct costs and working capital requirements associated with flowers, materials and delivery.</p><div class="panel"><h2>COGS by stream · USD</h2>${table([`Cost`,...years.map(y=>`Y${y}`),"5-year total"],rows+row("Total COGS",R.yearsData.map(x=>x.cogs))+row("Gross profit",gross)+rowPct("Gross margin",margin,sum(gross)/revenueTotal))}</div><div class="panel"><h2>Purchases and working capital · USD</h2>${table([`Measure`,...years.map(y=>`Y${y}`)],[
+ row("Purchases",R.purchases,false),row("Inventory / stock balance",R.yearsData.map(x=>x.stock),false),row("Change in stock",R.stockChange,false),row("Owed to suppliers (AP)",R.ap,false),row("Owed by customers (AR)",R.yearsData.map(x=>x.ar),false)])}</div>`;
+}
+function renderCosts(R){
+ const s=current(),payRows=s.team.map((r,i)=>`<tr><td>${esc(r.role)}</td>${years.map((_,y)=>`<td>${fmtMoney(r.fte[y]*r.salary*(1+s.general.wageInflation)**y*(1+s.general.payrollBurden))}</td>`).join("")}<td>${fmtMoney(sum(years.map((_,y)=>r.fte[y]*r.salary*(1+s.general.wageInflation)**y*(1+s.general.payrollBurden))))}</td></tr>`).join("");
+ const fixedRows=s.fixed.map((r,i)=>`<tr><td>${esc(r.name)}</td>${years.map((_,y)=>`<td>${fmtMoney((mode==="storefront"&&i===0?locationRent()*12:r.amount*r.payments)*(1+s.general.fixedIncrease)**y)}</td>`).join("")}<td>${fmtMoney(sum(years.map((_,y)=>(mode==="storefront"&&i===0?locationRent()*12:r.amount*r.payments)*(1+s.general.fixedIncrease)**y)))}</td></tr>`).join("");
+ $("#screen-costs").innerHTML=`<p class="lede">Annual team costs, fixed expenses and revenue-linked operating costs.</p><div class="panel"><h2>Payroll by role · USD</h2>${table([`Role`,...years.map(y=>`Y${y}`),"5-year total"],payRows+row("Total payroll",R.payroll))}</div><div class="panel"><h2>Fixed operating costs · USD</h2>${table([`Cost`,...years.map(y=>`Y${y}`),"5-year total"],fixedRows+row("Total fixed costs",R.fixed))}</div><div class="panel"><h2>Revenue-linked costs and operating costs · USD</h2>${table([`Cost`,...years.map(y=>`Y${y}`),"5-year total"],[
+ row("Influencer campaign cost",R.yearsData.map(x=>x.campaign)),row("Other marketing",R.yearsData.map(x=>x.otherMarketing)),row("Packaging and supplies",R.yearsData.map(x=>x.packaging)),row("Card fees",R.yearsData.map(x=>x.cardFees)),row("Refunds and replacements",R.yearsData.map(x=>x.refunds)),row("Total operating expenses",R.opex)])}</div>`;
+}
+function renderInvestment(R){
+ const s=current(),items=s.equipment.map((item,i)=>{const cost=(mode==="storefront"&&i===9)?s.store.depositMonths*locationRent()+5000:item.cost;return `<tr><td>${esc(item.name)}</td>${years.map((_,y)=>`<td>${item.year===y+1?fmtMoney(cost):"—"}</td>`).join("")}<td>${fmtMoney(cost)}</td></tr>`}).join("");
+ const cumSpend=years.map((_,y)=>sum(R.yearsData.slice(0,y+1).map(x=>x.spend)));
+ $("#screen-investment").innerHTML=`<p class="lede">Capital investment, depreciation, funding and remaining loan balances.</p><div class="panel"><h2>Equipment and setup spending · USD</h2>${table([`Item`,...years.map(y=>`Y${y}`),"Total"],items+row("Total spend",R.yearsData.map(x=>x.spend)))}</div><div class="panel"><h2>Investment and financing · USD</h2>${table([`Measure`,...years.map(y=>`Y${y}`)],[
+ row("Depreciation",R.yearsData.map(x=>x.depreciation),false),row("Net book value",R.yearsData.map(x=>x.nbv),false),row("Owner equity invested",R.yearsData.map(x=>x.equity),false),row("Loan opening balance",R.yearsData.map(x=>x.loanOpen),false),row("Loan principal repayment",R.yearsData.map(x=>x.principal),false),row("Loan closing balance",R.yearsData.map(x=>x.loanClose),false),row("Loan interest",R.yearsData.map(x=>x.interest),false),row("Owner distributions",R.yearsData.map(x=>x.distributions),false)])}</div>`;
+}
+function renderFinancials(R){
+ const financialRows=[
+ row("Revenue",R.yearsData.map(x=>x.revenue),false),row("Cost of goods sold",R.yearsData.map(x=>-x.cogs),false),row("Gross profit",R.yearsData.map(x=>x.revenue-x.cogs),false),row("Operating expenses",R.opex.map(x=>-x),false),row("EBITDA",R.ebitda,false),row("Depreciation",R.yearsData.map(x=>-x.depreciation),false),row("Operating profit",R.opProfit,false),row("Interest",R.yearsData.map(x=>-x.interest),false),row("Profit before tax",R.pbt,false),row("Tax",R.tax.map(x=>-x),false),row("Net income",R.netIncome,false)];
+ const arDelta=R.yearsData.map((x,y)=>-(x.ar-(y?R.yearsData[y-1].ar:0))),apDelta=R.ap.map((x,y)=>x-(y?R.ap[y-1]:0)),cashRows=[
+ row("Net income",R.netIncome,false),row("Depreciation add-back",R.yearsData.map(x=>x.depreciation),false),row("Change in receivables",arDelta,false),row("Change in stock",R.stockChange.map(x=>-x),false),row("Change in payables",apDelta,false),row("Cash from operations",R.cashFromOps,false),row("Capital expenditure",R.yearsData.map(x=>-x.spend),false),row("Free cash flow",R.fcf,false),row("Owner equity",R.yearsData.map(x=>x.equity),false),row("Loan drawn",years.map((_,y)=>y===0?current().funding.loan:0),false),row("Principal repayments",R.yearsData.map(x=>-x.principal),false),row("Distributions",R.yearsData.map(x=>-x.distributions),false),row("Net change in cash",R.netChange,false),row("Cash at year end",R.cash,false)];
+ const balanceRow=`<tr class="balance-row ${R.balance.some(x=>Math.abs(x)>=.005)?"bad-row":""}"><td>Balance check (must be $0.00)</td>${R.balance.map(x=>`<td class="${Math.abs(x)>=.005?"bad":"good"}">${fmtPrecise(x)}</td>`).join("")}</tr>`;
+ $("#screen-financials").innerHTML=`<p class="lede">Profit and loss, tax carry-forward, cash flow and the balance-sheet check. Full precision is retained until display.</p><div class="panel"><h2>Profit and loss · USD</h2>${table([`Measure`,...years.map(y=>`Y${y}`)],financialRows)}</div><div class="panel"><h2>Tax and loss carry-forward · USD</h2>${table([`Measure`,...years.map(y=>`Y${y}`)],[
+ row("Profit before tax",R.pbt,false),row("Loss carry-forward, opening",R.lossCarry.map((_,y)=>y?R.lossCarry[y-1]:0),false),row("Loss carry-forward, ending",R.lossCarry,false),row("Taxable profit",R.taxable,false),row("Income tax",R.tax,false)])}</div><div class="panel"><h2>Cash flow · USD</h2>${table([`Measure`,...years.map(y=>`Y${y}`)],cashRows)}</div><div class="panel"><h2>Balance sheet check · USD</h2>${table([`Measure`,...years.map(y=>`Y${y}`)],[
+ row("Cash at year end",R.cash,false),row("Accounts receivable",R.yearsData.map(x=>x.ar),false),row("Stock",R.yearsData.map(x=>x.stock),false),row("Net book value",R.yearsData.map(x=>x.nbv),false),row("Accounts payable",R.ap,false),row("Loan closing balance",R.yearsData.map(x=>x.loanClose),false),row("Cumulative equity",R.equityCum,false),row("Cumulative net income",R.netCum,false),row("Cumulative distributions",R.distributionCum.map(x=>-x),false),balanceRow])}</div>`;
+}
+function renderOutputs(R){
+ renderSummary(R);renderRevenue(R);renderInfluencers(R);renderCogs(R);renderCosts(R);renderInvestment(R);renderFinancials(R);
+}
+function renderAll(){renderAssumptions();renderOutputs(compute());}
+function refreshDerivedInputs(){
+ if(mode!=="storefront")return;
+ const s=current(),rent=locationRent(),label=$("[data-rent-label]"),amount=$("[data-rent-amount]"),chosen=$("[data-chosen-rent]"),deposit=$("[data-lease-deposit]");
+ if(label)label.textContent=`${locations[s.store.location-1][0]} · ${fmtMoney(rent)}/month`;
+ if(amount)amount.textContent=fmtMoney(rent);
+ if(chosen)chosen.textContent=`${locations[s.store.location-1][0]} · ${fmtMoney(rent)}/month`;
+ if(deposit)deposit.textContent=fmtMoney(s.store.depositMonths*rent+5000);
+ document.querySelectorAll("[data-monthly-location]").forEach(cell=>{const i=Number(cell.dataset.monthlyLocation),loc=locations[i];cell.textContent=fmtMoney(s.store.size*(loc[1]+loc[2])/12)});
+}
+function save(){try{localStorage.setItem("petal-equations-inputs-v1",JSON.stringify(store));}catch(e){console.warn("Could not save planner inputs.",e)}}
+function showScreen(name){
+ active=name;document.querySelectorAll(".screen").forEach(x=>x.classList.toggle("active",x.id===`screen-${name}`));document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.screen===name));$("#page-title").textContent=({summary:"Summary",assumptions:"Assumptions",revenue:"Revenue",influencers:"Influencers",cogs:"COGS",costs:"Costs",investment:"Investment",financials:"Financials"})[name];
+}
+function validateInput(el,value){
+ const min=el.min===""?-Infinity:Number(el.min),max=el.max===""?Infinity:Number(el.max);
+ if(!Number.isFinite(value))return "Enter a valid number.";
+ if(value<min)return `Value must be at least ${min}.`;
+ if(value>max)return `Value must be no more than ${max}.`;
+ return "";
+}
+function validateImportedScenario(value,scenario){
+ const expected=baseline[scenario];
+ function shape(actual,template,path){
+  if(Array.isArray(template))return Array.isArray(actual)&&actual.length===template.length?actual.map((v,i)=>shape(v,template[i],`${path}.${i}`)).find(Boolean)||null:`${path} has an invalid shape.`;
+  if(template&&typeof template==="object"){
+   if(!actual||typeof actual!=="object"||Array.isArray(actual)||Object.keys(actual).length!==Object.keys(template).length)return `${path} has an invalid shape.`;
+   for(const key of Object.keys(template)){const err=shape(actual[key],template[key],`${path}.${key}`);if(err)return err}return null;
+  }
+  if(typeof actual!==typeof template)return `${path} has an invalid value.`;
+  if(typeof actual==="number"&&(!Number.isFinite(actual)||actual<0))return `${path} must be a non-negative finite number.`;
+  return null;
+ }
+ const structureError=shape(value,expected,scenario);if(structureError)return structureError;
+ const percentKeys=["priceIncrease","wageInflation","payrollBurden","taxRate","cardShare","cardFee","refundRate","otherMarketing","packaging","fixedIncrease"];
+ if(percentKeys.some(k=>value.general[k]>1)||value.streams.some(x=>[...x.growth,x.materials,x.waste,x.shipping].some(n=>n>1)))return `${scenario} has a percentage above 100%.`;
+ if(value.store.location<1||value.store.location>6||!Number.isInteger(value.store.location)||value.store.size<=0)return `${scenario} has an invalid storefront location or size.`;
+ if(value.funding.term<1||value.creator.audiences.some(a=>a.cpo.some(n=>n<=0)))return `${scenario} requires a loan term of at least one year and positive campaign costs per order.`;
+ if(value.equipment.some(x=>!Number.isInteger(x.year)||x.year<1||x.year>5||x.life<1))return `${scenario} has invalid equipment timing or useful life.`;
+ if(value.creator.months.some(n=>n>12)||[...value.creator.usage,...value.creator.agency,value.creator.rateIncrease,value.creator.whitelistShare,value.creator.whitelistAddon,value.creator.adPct,...value.creator.growth].some(n=>n>1))return `${scenario} has invalid influencer rates or active months.`;
+ return "";
+}
+let frame=0;
+document.addEventListener("input",e=>{
+ const el=e.target;if(!el.matches("[data-path]"))return;
+ const scale=Number(el.dataset.scale||1),raw=el.value;
+ if(raw.trim()===""){el.classList.add("invalid");$("#validation").textContent="Enter a value; blank or invalid inputs are not applied.";return}
+ const value=Number(raw)/scale,error=validateInput(el,Number(raw));
+ const path=el.dataset.path;
+ if(!error&&(path==="funding.term"&&value<1||path.startsWith("equipment.")&&path.endsWith(".year")&&(value<1||value>5)||path==="store.location"&&(value<1||value>6))) {el.classList.add("invalid");$("#validation").textContent="Loan term must be at least 1 year; years bought must be 1–5; location must be 1–6.";return}
+ if(error){el.classList.add("invalid");$("#validation").textContent=error;return}
+ el.classList.remove("invalid");$("#validation").textContent="";
+ pathSet(current(),path,value);
+ const def=pathGet(baseline[mode],path),reset=el.parentElement.querySelector("[data-reset]");
+ if(reset)reset.classList.toggle("hidden",Number(value)===Number(def));
+ save();
+ if(!frame)frame=requestAnimationFrame(()=>{frame=0;renderOutputs(compute());refreshDerivedInputs();});
+});
+document.addEventListener("change",e=>{
+ const el=e.target;if(!el.matches("[data-path]"))return;
+ if(el.tagName==="SELECT"){pathSet(current(),el.dataset.path,Number(el.value));save();renderAll();return}
+ if(el.type!=="number")return;
+ const scale=Number(el.dataset.scale||1),value=Number(el.value),path=el.dataset.path;
+ if(!Number.isFinite(value)||value<Number(el.min||0)||el.max!==""&&value>Number(el.max)){return}
+ if(path==="funding.term"&&value/scale<1||path.endsWith(".year")&&(value<1||value>5)||path==="store.location"&&(value<1||value>6))return;
+ pathSet(current(),path,value/scale);save();renderAssumptions();renderOutputs(compute());
+});
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showScreen(b.dataset.screen)));
+$("#scenario").addEventListener("change",e=>{mode=e.target.value;$("#validation").textContent="";renderAll();});
+$("#reset-scenario").addEventListener("click",()=>{if(confirm(`Reset ${mode==="online"?"Online only":"Storefront plus online"} inputs to defaults?`)){store[mode]=clone(baseline[mode]);save();$("#validation").textContent="";renderAll();}});
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-reset]");if(!b)return;
+ const p=b.dataset.reset;pathSet(current(),p,clone(pathGet(baseline[mode],p)));save();renderAll();});
+$("#print").addEventListener("click",()=>window.print());
+function download(name,text,type){const a=document.createElement("a"),url=URL.createObjectURL(new Blob([text],{type}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$("#export-json").addEventListener("click",()=>download("petal-equations-inputs.json",JSON.stringify(store,null,2),"application/json"));
+$("#export-csv").addEventListener("click",()=>{
+ const R=compute(),d=R.yearsData,teamSize=years.map((_,y)=>current().team.reduce((a,r)=>a+r.fte[y],0)),rows=[
+ ["Summary and financials",...years.map(y=>`Y${y}`)],["Revenue",...d.map(x=>x.revenue)],["Gross profit",...d.map(x=>x.revenue-x.cogs)],["Gross margin",...d.map(x=>(x.revenue-x.cogs)/x.revenue)],["Influencer cost",...d.map(x=>x.campaign)],["Other operating costs",...d.map((x,y)=>R.opex[y]-R.payroll[y]-R.fixed[y]-x.campaign)],["EBITDA",...R.ebitda],["EBITDA margin",...R.ebitda.map((v,y)=>v/d[y].revenue)],["Net income",...R.netIncome],["Free cash flow",...R.fcf],["Cash at year end",...R.cash],["Team size (FTE)",...teamSize],
+ ["Profit and loss · Revenue",...d.map(x=>x.revenue)],["Profit and loss · COGS",...d.map(x=>-x.cogs)],["Profit and loss · Operating expenses",...R.opex.map(x=>-x)],["Profit and loss · Depreciation",...d.map(x=>-x.depreciation)],["Profit and loss · Operating profit",...R.opProfit],["Profit and loss · Interest",...d.map(x=>-x.interest)],["Profit and loss · Profit before tax",...R.pbt],["Taxable profit",...R.taxable],["Income tax",...R.tax],["Loss carry-forward, ending",...R.lossCarry],
+ ["Cash flow · Cash from operations",...R.cashFromOps],["Cash flow · Capital expenditure",...d.map(x=>-x.spend)],["Cash flow · Free cash flow",...R.fcf],["Cash flow · Owner equity",...d.map(x=>x.equity)],["Cash flow · Loan drawn",...years.map((_,y)=>y===0?current().funding.loan:0)],["Cash flow · Principal repayments",...d.map(x=>-x.principal)],["Cash flow · Distributions",...d.map(x=>-x.distributions)],["Cash flow · Net change in cash",...R.netChange],["Cash flow · Cash at year end",...R.cash],["Balance check",...R.balance]];
+ const csv=rows.map(r=>r.map(v=>`"${String(typeof v==="number"?Number(v.toFixed(2)):v).replace(/"/g,'""')}"`).join(",")).join("\r\n");download("petal-equations-summary-financials.csv",csv,"text/csv;charset=utf-8");
+});
+$("#import-json").addEventListener("change",async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{const parsed=JSON.parse(await file.text());if(!parsed||!parsed.online||!parsed.storefront)throw new Error("The file must contain online and storefront scenario inputs.");for(const key of ["online","storefront"]){const error=validateImportedScenario(parsed[key],key);if(error)throw new Error(error);}store={online:clone(parsed.online),storefront:clone(parsed.storefront)};save();renderAll();$("#validation").textContent="Inputs imported successfully."}
+ catch(err){$("#validation").textContent=`Import failed: ${err.message}`;}finally{e.target.value=""}
+});
+renderAll();
+</script>
+</body>
+</html>
