@@ -1133,6 +1133,7 @@
         <button class="tab" data-view="projection">Projection</button>
         <button class="tab" data-view="sensitivity">Sensitivity</button>
         <button class="tab" data-view="risk">Risk</button>
+        <button class="tab" data-view="pipeline">Pipeline</button>
         <button class="tab" data-view="locations">Locations</button>
       </div>
     </div>
@@ -1148,6 +1149,7 @@
     <section class="view" id="view-projection"></section>
     <section class="view" id="view-sensitivity"></section>
     <section class="view" id="view-risk"></section>
+    <section class="view" id="view-pipeline"></section>
     <section class="view" id="view-locations"></section>
   </main>
   <script>
@@ -1792,7 +1794,96 @@
           </div>
         </div>`;
     }
-    function renderAll() {renderConcept(); renderBase(); renderDrivers(); renderProducts(); renderLabor(); renderCashFlow(); renderFunding(); renderProjection(); renderSensitivity(); renderRisk(); renderLocations();}
+
+    function renderPipeline() {
+      const R = current(), a = S.a;
+      const prepSpace = 500;                       // shared bay early-morning rent (est.)
+      const floristCost = Math.round(20 * 28 * 52 / 12 * (1 + a.payrollBurden)); // contract florist 20h/wk (est.)
+      const nonOcc = R.overhead - R.occupancy;     // fixed costs without rent/utilities
+      const sfFixed = R.overhead + R.baseWages;    // storefront mode monthly fixed burn (live)
+      const pipeFixed = nonOcc + prepSpace + floristCost; // pipeline mode monthly fixed burn (live-ish)
+      const leanStartup = 11000;                   // midpoint of $8–14k lean path (est.)
+      const gap = S.a.budget - leanStartup;
+      const stages = [
+        ["Stage 0 · Foundation", "Weeks 0–2", "$1,200–2,500 (est.)", [
+          "LLC via Virginia SCC ($100) + registered agent + partnership agreement",
+          "BPOL business license — Loudoun (⚠️ confirm rate: loudoun.gov/bpol); add Fairfax if prep sits there",
+          "VA sales tax registration (6% NoVA) — cut flowers are taxable retail; get exemption cert for wholesale buys",
+          "Home-prep check: Loudoun Home Business Permit if any ops run from home ⚠️ call 703-777-0075",
+          "Liability insurance ~$500–1,000/yr (est.); workers' comp once the florist is hired ⚠️ confirm VA threshold",
+          "EIN, business bank, Square/Stripe, WhatsApp Business line"]],
+        ["Stage 1 · Sourcing", "Ongoing, 2–3×/week", "$1,500–2,000 first stock (est.)", [
+          "Metro Flower Market (Chantilly) — ⚠️ confirm hours (early AM) and whether they sell to new LLC accounts",
+          "Week-1 backup sources: Costco / BJ's / Sam's Club (Ashburn, Sterling, Herndon) for roses & mixed stems",
+          "Specialty puja stems (marigold, jasmine, tulsi, lotus): importer + Indian-grocery backchannel (Lotte Plaza / Patel Brothers vendors) — this is your scarcest input",
+          "Ask Metro about Net terms after 4–6 weeks of regular cash buys (est.)",
+          "Buy against pre-orders only — 12% waste holds only if demand is confirmed first",
+          "Capex: used chest/reach-in cooler $1,500–2,500 (est.)"]],
+        ["Stage 2 · Making", "Weeks 2–3 onward", "$1,000–1,500/mo (est.)", [
+          "Contract florist $25–30/hr, 15–25 hrs/wk — recruits via NoVA floral community (AIFD Potomac, WFRL grads) ⚠️ verify org names",
+          "Deferred: the day-1 full designer of the storefront model — keeps fixed burn near zero",
+          "Fixed menu of 8–12 SKUs with spec cards (stems, grades, wrap, time, COGS) — no bespoke menu in test mode",
+          "Design for ≤15-min assembly: a 25-min $65 bouquet carries ~$12 labor and kills contribution",
+          "Prep: home-based (permit) → shared commercial kitchen bay early AMs in Sterling/Chantilly ~$300–600/mo (est.) → storefront later",
+          "Partner QC + photo of every order — the photos are next week's ad creative"]],
+        ["Stage 3 · Demand", "Launch weeks 3–4", "$800–1,200/mo ads (est.)", [
+          "Meta geo-ads on ZIPs 20147 · 20151 · 20170 · 20171 · 20148 — densest South Asian corridors in the US; interests: Indian groceries, temples, wedding planners",
+          "Google Business Profile (service-area) BEFORE paid spend — catches 'flower delivery near me' + festival spikes",
+          "Community route for puja lines: temple committees & notice boards on the Route 50 / Route 7 belt, Indian-grocery stands (with permission), school-parent WhatsApp groups",
+          "Wedding funnel: register with NoVA South Asian planners & banquet halls along Rte 28/50 (Sterling–Chantilly–Manassas) ⚠️ verify current venues — one referred wedding ≈ 45 bouquets of contribution",
+          "Campaign calendar: Navratri→Diwali→Christmas/New Year→Valentine's→graduations/prom (May–Jun)→wedding season (Apr–May, Sep–Nov); pre-orders open 4–6 weeks out",
+          "Kill metric: CAC ≤ $20/order (≈ ⅓ of first-order value) — review weekly"]],
+        ["Stage 4 · Orders & Ops", "From first order", "$30–80/mo software (est.)", [
+          "Square online ordering (or Shopify Starter) + WhatsApp order line",
+          "Cut-off model: order by 2pm → next-day; festival orders by fixed dates",
+          "Daily 4-hour rhythm: orders → buy list → market run → florist makes → QC → photo → pack → dispatch",
+          "Packaging: kraft wrap, ribbon, review-QR card — $2.50–4/order (est.); the silent brand-builder"]],
+        ["Stage 5 · Delivery", "From first order", "Per-run, batched", [
+          "Corridor batch days: Tue/Thu Herndon+Sterling · Wed/Fri Ashburn+Brambleton+Leesburg · weekend temple pickup points for festivals (zero cost)",
+          "Same-day premium: quote Uber Direct / DoorDash Drive / Dropoff for NoVA coverage ⚠️ est. $8–14/run in 10–15 mi radius",
+          "Charge $6–8 delivery or free ≥ $75 — never absorb courier cost at volume",
+          "Fragile vessels: hand-delivered on batch days only, never third-party courier"]],
+        ["Stage 6 · Retention → Storefront gate", "Months 3–9", "—", [
+          "Subscriptions sold to existing batch-day customers: home $120/mo, corporate $400/mo — recurring base BEFORE any lease",
+          "Ceremony-date reminders (housewarmings, pujas recur annually), referral codes, reviews",
+          "Temple festival pop-ups = acquisition + instant inventory clearance",
+          "GATE to storefront: 250–350 orders/mo for 3 consecutive months + CAC ≤ $20 + waste < 12%",
+          "Then negotiate leases (Unit 43 or better) with real Loudoun sales data — exactly what agents ask for"]],
+      ];
+      el("view-pipeline").innerHTML = `
+      <h2 class="vt">Pipeline plan — NoVA online-first route</h2>
+      <p class="lede">The lean path: wholesale → contract florist → online demand → batched delivery, tested across the Herndon–Sterling–Ashburn–Brambleton corridor before any lease. ⚠️ = verify by phone; (est.) = estimate. Live burn figures below use your current Drivers.</p>
+      <div class="kpis">
+        ${kpi("Lean startup (pipeline)", fmt$(leanStartup), "", "vs " + fmt$(R.startupTotal) + " storefront startup — gap vs budget: " + fmt$(gap))}
+        ${kpi("Pipeline fixed burn /mo", fmt$(pipeFixed), "", "fixed ex-rent + prep bay " + fmt$(prepSpace) + " + florist " + fmt$(floristCost))}
+        ${kpi("Storefront fixed burn /mo", fmt$(sfFixed), "bad", "current Drivers: overhead " + fmt$(R.overhead) + " + wages " + fmt$(Math.round(R.baseWages))}
+        ${kpi("Monthly burn saved", fmt$(sfFixed - pipeFixed), "good", "deferred rent/utilities + full designer payroll (est.)")}
+      </div>
+      <div class="grid2">
+      ${stages.map((s, i) => `
+        <div class="panel">
+          <h3>${s[0]} <span class="pill" style="margin-left:6px">${s[1]}</span></h3>
+          <p class="note" style="margin:0 0 8px">Stage cost: ${s[2]}</p>
+          <ul style="margin-left:18px;font-size:.85rem">${s[3].map(x => `<li style="margin-bottom:6px">${x}</li>`).join("")}</ul>
+        </div>`).join("")}
+      </div>
+      <div class="panel"><h3>Unit economics — one $65 bouquet (NoVA, online mode)</h3>
+        <div class="tscroll"><table><thead><tr><th>Line</th><th class="num">Amount</th><th>Source</th></tr></thead><tbody>
+          <tr><td>Revenue</td><td class="num">${fmt$(a.avgOrder)}</td><td>Drivers — average order</td></tr>
+          <tr><td>Flowers &amp; materials (COGS × waste)</td><td class="num">−${fmt$(a.avgOrder * a.cogsRetail * (1 + a.waste))}</td><td>Drivers</td></tr>
+          <tr><td>Florist labor (~12 min)</td><td class="num">−$5.60 (est.)</td><td>$28/hr contract rate</td></tr>
+          <tr><td>Packaging</td><td class="num">−$3 (est.)</td><td>kraft + ribbon + card</td></tr>
+          <tr><td>Card fee</td><td class="num">−${fmt$(a.avgOrder * a.cardFee)}</td><td>Drivers</td></tr>
+          <tr><td>Delivery — batched pickup/corridor day</td><td class="num">−$0 to $12 (est.)</td><td>batch vs same-day courier</td></tr>
+          <tr class="pos"><td><b>Contribution</b></td><td class="num"><b>≈ $23–$36</b></td><td>before ads &amp; fixed burn</td></tr>
+        </tbody></table></div>
+        <p class="note">Break-even at pipeline burn: ${pipeFixed > 0 ? Math.ceil(pipeFixed / 28) : "—"} orders/mo (~${pipeFixed > 0 ? Math.ceil(pipeFixed / 28 / 25) : "—"}/day @ $28 avg contribution) — vs the storefront's much higher fixed base. Adjust burn in Drivers; this count recomputes.</p>
+      </div>
+      <div class="panel"><h3>Sequence at a glance</h3>
+        <p style="font-size:.88rem;color:var(--muted)">Week 0–2 Legal + sourcing setup → Week 2–3 Florist + SKU specs + cooler → Week 3–4 GBP + Instagram live, first $500 ad test → Week 4–8 Corridor delivery days + first Navratri/Diwali pre-order campaign → Month 3–6 Subscriptions + planner referrals, CAC review → Month 6–12 Hit the gate → lease negotiation with sales proof, else stay online.</p>
+      </div>`;
+    }
+    function renderAll() {renderConcept(); renderBase(); renderDrivers(); renderProducts(); renderLabor(); renderCashFlow(); renderFunding(); renderProjection(); renderSensitivity(); renderRisk(); renderPipeline(); renderLocations();}
     function refresh() {renderAll();}
     el("tabs").addEventListener("click", e => {
       const t = e.target.closest(".tab"); if (!t) return;
