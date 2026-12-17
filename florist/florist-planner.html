@@ -1134,6 +1134,7 @@
         <button class="tab" data-view="sensitivity">Sensitivity</button>
         <button class="tab" data-view="risk">Risk</button>
         <button class="tab" data-view="pipeline">Pipeline</button>
+        <button class="tab" data-view="influencers">Influencers</button>
         <button class="tab" data-view="locations">Locations</button>
       </div>
     </div>
@@ -1150,6 +1151,7 @@
     <section class="view" id="view-sensitivity"></section>
     <section class="view" id="view-risk"></section>
     <section class="view" id="view-pipeline"></section>
+    <section class="view" id="view-influencers"></section>
     <section class="view" id="view-locations"></section>
   </main>
   <script>
@@ -1883,7 +1885,72 @@
         <p style="font-size:.88rem;color:var(--muted)">Week 0–2 Legal + sourcing setup → Week 2–3 Florist + SKU specs + cooler → Week 3–4 GBP + Instagram live, first $500 ad test → Week 4–8 Corridor delivery days + first Navratri/Diwali pre-order campaign → Month 3–6 Subscriptions + planner referrals, CAC review → Month 6–12 Hit the gate → lease negotiation with sales proof, else stay online.</p>
       </div>`;
     }
-    function renderAll() {renderConcept(); renderBase(); renderDrivers(); renderProducts(); renderLabor(); renderCashFlow(); renderFunding(); renderProjection(); renderSensitivity(); renderRisk(); renderPipeline(); renderLocations();}
+
+    function renderInfluencers() {
+      const el = id => document.getElementById(id);
+      const rows = [
+        ["Nano local micro (1–10k) — NoVA food/lifestyle", "$0–150/post; many accept gifted $69–85 arrangement only", "Gifted collab → paid Reel if code converts", "IG profile 'email' button / DM first (sub-90-word DM template: research §L5)", "1 — highest ROI, audience = delivery radius", "est."],
+        ["Micro (10–50k) — NoVA/DC lifestyle", "$150–500/feed · $250–700/Reel", "1 Reel + 2 stories + link in bio", "Bio email; ask for insights screenshot (audience geo % VA/DC)", "1", "est."],
+        ["Mid (50–200k) — DC-metro Desi creators", "$500–2,500/post", "Reels + stories package; festival campaign only", "Media-kit email in bio; negotiate usage rights (whitelisting) separately", "2 — one, max, after CAC is proven", "est."],
+        ["South Asian wedding creators (10–100k)", "$200–800/feature", "Studio visit / complimentary consult in exchange for coverage", "Bio email; pitch via L5 template variant", "2 — feeds the wedding funnel", "est."],
+        ["Community pages & meme accounts (DC/VA Desi)", "$50–300/shoutout; many free for genuine festival content", "Festival post + giveaway (free garland for 2 winners)", "Page 'message' / DM; check prior ad frequency (ad-blindness)", "2", "est."],
+        ["Temple & cultural-org accounts ⚠️ verify exact orgs near you (e.g., BAVANAM Herndon, HVMS Sterling-class, Telugu/Kannada/Malayalam associations, India Currents magazine ⚠️)", "Bulletin-board/festival-listing often free; program-sponsorship $100–500/event; magazine feature $250–1,500/print+digital ⚠️", "Vendor listing in festival announcement + 10-min committee slot", "Org website → volunteer/festival-committee contact; L5 email template; sample garland offer", "1 — this is the actual demand channel", "est."],
+        ["Facebook/Nextdoor & mom groups (Loudoun/Ashburn/Sterling)", "$0 — organic posts; admin 'partner' posts $0–100", "Welcome-bundle giveaway + referral code", "Group admin via platform request; one post/wk max per group", "2", "est."],
+        ["College/young-professional Desi assoc. (GMU/UVA-area pages) — Valentine's/Prom", "$0–150", "Prom/bouquet pre-order blast", "Page DM / events email", "3 — seasonal", "est."]
+      ];
+      const giftCogs = 35, paidMicro = 300;
+      const plan = [
+        ["Round 1 (Month 1) — gift-only", "6–8 gifted arrangements × ≈" + "$" + giftCogs + " COGS", "$210–280", "0 paid posts", "Codes track CAC per account"],
+        ["Round 2 (Month 2) — best-1 rerun + 1 org sponsorship", "2 paid micros × $150–300 + temple sponsorship", "$450–750", "Only accounts with redemptions get paid", "Kill any code with 0 redemptions"],
+        ["Round 3 (Festival month)", "1 mid creator $500–800 + org listing + 4 gifted", "$800–1,100", "Diwali/Valentine's surge window", "Cap: ≤15% of that month's total marketing"]]
+      ;
+      el("view-influencers").innerHTML = `
+      <h2 class="vt">Influencers &amp; community outreach</h2>
+      <p class="lede">Who to contact and what they ask for. All $ figures are 2025–26 industry-consensus ranges <b>[EST.]</b> — the live benchmark search was unavailable the day this was compiled, so confirm by DM ("what are your rates?") before booking; every micro answers that question in one reply. ⚠️ = verify the org/handle is active before contacting. Strategy source: florist/research/paid-media-benchmarks-2026-12.md §L.</p>
+      <div class="panel">
+        <h3>Rate &amp; contact matrix</h3>
+        <div class="tscroll"><table>
+          <thead><tr><th>Who</th><th>Typical ask (≈)</th><th>What you get</th><th>Whom / how to contact</th><th>Priority</th></tr></thead>
+          <tbody>${rows.map(r => `<tr>
+            <td style="white-space:normal;min-width:200px">${r[0]}</td>
+            <td style="white-space:normal;min-width:150px"><b>${r[1]}</b></td>
+            <td style="white-space:normal">${r[2]}</td>
+            <td style="white-space:normal;min-width:190px">${r[3]}</td>
+            <td style="white-space:normal">${r[4]}</td>
+          </tr>`).join("")}</tbody>
+        </table></div>
+        <p class="note">Reels ≈ 1.5–2× feed rates [EST.]. Gifted-collab is the rational round-1 instrument: your COGS per arrangement (~$35) beats this tier's paid floor — and gifting is what the local micro scene actually accepts without a portfolio. Never pay a code-with-zero-redemptions account twice.</p>
+      </div>
+      <div class="panel">
+        <h3>3-round outreach plan (fits inside the $30–50/day test envelope)</h3>
+        <div class="tscroll"><table>
+          <thead><tr><th>Round</th><th>Mix</th><th class="num">Cash outlay ≈</th><th>Rules</th><th>Signal to watch</th></tr></thead>
+          <tbody>${plan.map(p => `<tr><td><b>${p[0]}</b></td><td style="white-space:normal">${p[1]}</td><td class="num">${p[2]}</td><td style="white-space:normal">${p[3]}</td><td style="white-space:normal">${p[4]}</td></tr>`).join("")}</tbody>
+        </table></div>
+        <p class="note">Total across 3 months ≈ $1,460–2,130 cash + COGS — substitute against Meta budget, don't stack on top (each paid account must beat blended CAC ≤$35 to earn its line).</p>
+      </div>
+      <div class="grid2">
+        <div class="panel"><h3>Where to find them (10 min each)</h3>
+          <ul style="margin-left:18px;font-size:.85rem">
+            <li><b>IG/TikTok search:</b> ashburn foodie · sterling va · northern virginia foodie · dc desi · indian in dc · tamils in dc · telugu washington dc · south asian wedding dc · desi bride va</li>
+            <li><b>Nextdoor/Facebook:</b> Loudoun County, Ashburn Parents, Sterling/Herndon community groups — alive = &gt;20 posts/wk</li>
+            <li><b>Meta Ad Library (manual, 5 min):</b> search "flower delivery Ashburn" to see which competitors+influencers are mid-campaign</li>
+            <li><b>One UrbanStems order to your ZIP ($69)</b> doubles as competitor teardown and content reference</li>
+          </ul>
+        </div>
+        <div class="panel"><h3>Screen before you send (5 min/account)</h3>
+          <ul style="margin-left:18px;font-size:.85rem">
+            <li>ER ≥ 2% on last 9 posts — else skip</li>
+            <li>Followers:likes &gt;10:1 → suspect bought followers → skip</li>
+            <li>Ask one insights screenshot (audience % VA/DC) — legit micros share willingly</li>
+            <li>Do they actually film food/local/small biz? A 4k mom account beats a 20k glam account here</li>
+            <li>1–3 #ads/yr = hungry; 15/yr = ad-blind audience</li>
+          </ul>
+          <p class="note">DM + email templates: research file §L5. Track every collab in the Risk tab style: code, spend, orders, CAC.</p>
+        </div>
+      </div>`;
+    }
+    function renderAll() {renderConcept(); renderBase(); renderDrivers(); renderProducts(); renderLabor(); renderCashFlow(); renderFunding(); renderProjection(); renderSensitivity(); renderRisk(); renderPipeline(); renderInfluencers(); renderLocations();}
     function refresh() {renderAll();}
     el("tabs").addEventListener("click", e => {
       const t = e.target.closest(".tab"); if (!t) return;
