@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Northern Virginia Florist — Interactive 24-Month Cash Flow Simulator</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    input[type="range"] {
+      accent-color: #059669;
+    }
+    .tab-active {
+      background-color: #065f46;
+      color: #ffffff;
+    }
+    .tab-inactive {
+      background-color: #f1f5f9;
+      color: #334155;
+    }
+    .tab-inactive:hover {
+      background-color: #e2e8f0;
+    }
+    .preset-active {
+      background-color: #059669;
+      color: #ffffff;
+      border-color: #059669;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- Header -->
+    <header class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between border-b border-slate-200 pb-5 mb-6">
+      <div>
+        <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-3 py-1 mb-2">
+          <span>Online-Only Florist</span>
+          <span class="text-emerald-400">&bull;</span>
+          <span>Northern Virginia</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">24-Month Cash Flow Simulator</h1>
+        <p class="text-sm text-slate-600 mt-1">Adjust pricing, delivery fees, space rent, marketing, and partner draws to stress-test cash and profitability.</p>
+      </div>
+      <div class="flex flex-wrap gap-2" id="presetBar">
+        <button type="button" data-preset="studio_base" class="preset-btn px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition">Studio Base ($9)</button>
+        <button type="button" data-preset="shared_space" class="preset-btn px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition">Shared Space ($9)</button>
+        <button type="button" data-preset="studio_7" class="preset-btn px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition">Studio ($7 fee)</button>
+        <button type="button" data-preset="studio_12" class="preset-btn px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition">Studio ($12 fee)</button>
+        <button type="button" data-preset="studio_salary" class="preset-btn px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition">+$2k Salary (M7+)</button>
+      </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Controls Panel -->
+      <aside class="lg:col-span-4 bg-white border border-slate-200 rounded-2xl shadow-sm p-5 space-y-5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700">Assumptions</h2>
+          <button type="button" id="resetBtn" class="text-xs font-medium text-emerald-700 hover:text-emerald-900 underline underline-offset-2">Reset defaults</button>
+        </div>
+
+        <!-- Space Toggle -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <span class="block text-xs font-semibold text-slate-600 mb-2">Workspace Setup</span>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="modeStudioBtn" class="py-2 px-3 rounded-lg text-xs font-semibold transition border">
+              Studio<br /><span class="font-normal opacity-80">$18.5k / $3.6k mo</span>
+            </button>
+            <button type="button" id="modeSharedBtn" class="py-2 px-3 rounded-lg text-xs font-semibold transition border">
+              Shared Space<br /><span class="font-normal opacity-80">$13.5k / $1.4k mo</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Capital & Draws -->
+        <div class="space-y-3 border-t border-slate-100 pt-4">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Capital &amp; Draws</h3>
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <label for="capital" class="font-medium text-slate-700">Starting Capital</label>
+              <span id="capitalVal" class="font-semibold text-slate-900 tabular-nums">$60,000</span>
+            </div>
+            <input id="capital" type="range" min="30000" max="120000" step="2500" value="60000" class="w-full" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <label for="partnerSalary" class="font-medium text-slate-700">Salary per Partner (M7+)</label>
+              <span id="partnerSalaryVal" class="font-semibold text-slate-900 tabular-nums">$0 / mo</span>
+            </div>
+            <input id="partnerSalary" type="range" min="0" max="3000" step="250" value="0" class="w-full" />
+            <p class="text-[11px] text-slate-500 mt-0.5">3 partners &times; value = <span id="totalDrawNote" class="font-semibold">$0/mo</span> from Month 7.</p>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <label for="stopLoss" class="font-medium text-slate-700">Cash Stop-Loss Threshold</label>
+              <span id="stopLossVal" class="font-semibold text-amber-700 tabular-nums">$25,000</span>
+            </div>
+            <input id="stopLoss" type="range" min="0" max="45000" step="2500" value="25000" class="w-full" />
+          </div>
+        </div>
+
+        <!-- Unit Economics -->
+        <div class="space-y-3 border-t border-slate-100 pt-4">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Unit Economics</h3>
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <label for="aov" class="font-medium text-slate-700">Average Order Value</label>
+              <span id="aovVal" class="font-semibold text-slate-900 tabular-nums">$75</span>
+            </div>
+            <input id="aov" type="range" min="55" max="125" step="1" value="75" class="w-full" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <label for="cogsPct" class="font-medium text-slate-700">Flowers &amp; Materials COGS</label>
+              <span id="cogsPctVal" class="font-semibold text-slate-900 tabular-nums">35%</span>
+            </div>
+            <input id="cogsPct" type="range" min="25" max="48" step="1" value="35" class="w-full" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <label for="delivCharged" class="font-medium text-slate-700">Delivery Fee Charged</label>
+              <span id="delivChargedVal" class="font-semibold text-slate-900 tabular-nums">$10</span>
+            </div>
+            <input id="delivCharged" type="range" min="0" max="20" step="1" value="10" class="w-full" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <label for="delivApp" class="font-medium text-slate-700">Delivery App Fee Paid</label>
+              <span id="delivAppVal" class="font-semibold text-slate-900 tabular-nums">$9</span>
+            </div>
+            <input id="delivApp" type="range" min="6" max="16" step="0.5" value="9" class="w-full" />
+          </div>
+        </div>
+
+        <!-- Orders Received -->
+        <div class="space-y-3 border-t border-slate-100 pt-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Orders Received</h3>
+            <span id="ordersModeBadge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">From Ads</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="ordersModelBtn" class="py-1.5 px-2.5 rounded-lg text-xs font-semibold transition border">Auto (from Ads)</button>
+            <button type="button" id="ordersCustomBtn" class="py-1.5 px-2.5 rounded-lg text-xs font-semibold transition border">Custom Orders</button>
+          </div>
+          <div id="customOrdersWrap" class="hidden space-y-2.5 bg-emerald-50/60 border border-emerald-200 rounded-xl p-3">
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <label for="customOrdersAvg" class="font-medium text-slate-700">Avg Orders / Month</label>
+                <span id="customOrdersAvgVal" class="font-semibold text-emerald-900 tabular-nums">150 / mo</span>
+              </div>
+              <input id="customOrdersAvg" type="range" min="20" max="500" step="5" value="150" class="w-full" />
+            </div>
+            <div class="flex items-center justify-between gap-2 text-[11px]">
+              <span class="text-slate-600 font-medium">Pattern:</span>
+              <div class="inline-flex rounded-lg border border-slate-300 bg-white overflow-hidden">
+                <button type="button" id="orderPatternSeasonalBtn" class="px-2.5 py-1 font-semibold transition">Seasonal</button>
+                <button type="button" id="orderPatternFlatBtn" class="px-2.5 py-1 font-semibold transition">Flat</button>
+              </div>
+            </div>
+            <p class="text-[11px] text-emerald-800">Annual total: <span id="customOrdersYearNote" class="font-semibold tabular-nums">1,800 orders</span></p>
+          </div>
+        </div>
+
+        <!-- Ad Spending & Retention -->
+        <div class="space-y-3 border-t border-slate-100 pt-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Ad Spending</h3>
+            <div class="inline-flex rounded-lg border border-slate-300 bg-white overflow-hidden text-[10px]">
+              <button type="button" id="adScaleSeasonalBtn" class="px-2 py-0.5 font-semibold transition">Seasonal</button>
+              <button type="button" id="adScaleFlatBtn" class="px-2 py-0.5 font-semibold transition">Flat</button>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <label for="baseMkt" class="font-medium text-slate-700">Monthly Ad Spend</label>
+              <span id="baseMktVal" class="font-semibold text-slate-900 tabular-nums">$2,000 / mo</span>
+            </div>
+            <input id="baseMkt" type="range" min="0" max="10000" step="100" value="2000" class="w-full" />
+            <p class="text-[11px] text-slate-500 mt-0.5">Year 1 ad spend: <span id="adYearTotalNote" class="font-semibold text-slate-700 tabular-nums">$31,000</span> (peak <span id="adPeakNote" class="font-semibold text-slate-700 tabular-nums">$4,000</span>/mo)</p>
+          </div>
+          <div id="cacGroupWrap" class="space-y-3">
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <label for="baseCac" class="font-medium text-slate-700">Cost to Win Customer (CAC)</label>
+                <span id="baseCacVal" class="font-semibold text-slate-900 tabular-nums">$32</span>
+              </div>
+              <input id="baseCac" type="range" min="15" max="65" step="1" value="32" class="w-full" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <label for="organicPct" class="font-medium text-slate-700">Organic Customer Share</label>
+                <span id="organicPctVal" class="font-semibold text-slate-900 tabular-nums">25%</span>
+              </div>
+              <input id="organicPct" type="range" min="0" max="60" step="5" value="25" class="w-full" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <label for="repeatYr" class="font-medium text-slate-700">Repeat Orders / Cust / Yr</label>
+                <span id="repeatYrVal" class="font-semibold text-slate-900 tabular-nums">0.60</span>
+              </div>
+              <input id="repeatYr" type="range" min="0.1" max="1.5" step="0.05" value="0.6" class="w-full" />
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Results & Visualizations -->
+      <main class="lg:col-span-8 space-y-5">
+        <!-- Alert Banner (hidden unless below stop-loss or zero) -->
+        <div id="alertBanner" class="hidden rounded-xl border px-4 py-3 text-sm font-medium"></div>
+
+        <!-- KPI Strip -->
+        <section class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+            <div class="text-xs font-medium text-slate-500">Contribution / Order</div>
+            <div id="kpiContrib" class="text-xl font-bold text-slate-900 mt-1 tabular-nums">$46.98</div>
+            <div id="kpiBreakEven" class="text-[11px] text-slate-500 mt-0.5">119 ord/mo break-even</div>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+            <div class="text-xs font-medium text-slate-500">Year 1 Profit</div>
+            <div id="kpiY1" class="text-xl font-bold text-emerald-700 mt-1 tabular-nums">$193</div>
+            <div id="kpiY1Orders" class="text-[11px] text-slate-500 mt-0.5">1,664 total orders</div>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+            <div class="text-xs font-medium text-slate-500">Year 2 Profit</div>
+            <div id="kpiY2" class="text-xl font-bold text-emerald-700 mt-1 tabular-nums">$24,480</div>
+            <div id="kpiY2Orders" class="text-[11px] text-slate-500 mt-0.5">2,181 total orders</div>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+            <div class="text-xs font-medium text-slate-500">Lowest Cash</div>
+            <div id="kpiMinCash" class="text-xl font-bold text-slate-900 mt-1 tabular-nums">$37,223</div>
+            <div id="kpiMinMonth" class="text-[11px] text-slate-500 mt-0.5">Month 10 (Oct)</div>
+          </div>
+        </section>
+
+        <!-- View Tabs -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-tab="charts" class="tab-btn tab-active px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition">Cash Flow &amp; Profit</button>
+          <button type="button" data-tab="montecarlo" class="tab-btn tab-inactive px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition">Monte Carlo (1,000 runs)</button>
+          <button type="button" data-tab="ledger" class="tab-btn tab-inactive px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition">24-Month Ledger</button>
+          <button type="button" data-tab="valentines" class="tab-btn tab-inactive px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition">Valentine&rsquo;s Week</button>
+        </div>
+
+        <!-- TAB 1: Charts -->
+        <div id="panel-charts" class="space-y-5">
+          <div class="bg-white border border-slate-200 rounded-2xl shadow-sm p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+              <div>
+                <h2 class="text-base font-bold text-slate-900">24-Month Ending Cash Balance</h2>
+                <p class="text-xs text-slate-500">Working cash starts at <span id="chartStartCash" class="font-semibold text-slate-700">$41,500</span> after startup costs.</p>
+              </div>
+              <div class="text-xs font-semibold text-slate-700 bg-slate-100 rounded-lg px-3 py-1.5 tabular-nums">
+                End M24: <span id="kpiEndCash">$66,172</span>
+              </div>
+            </div>
+            <div class="relative h-72 w-full">
+              <canvas id="cashChart"></canvas>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-2xl shadow-sm p-5">
+            <div class="mb-3">
+              <h2 class="text-base font-bold text-slate-900">Monthly Net Profit / Loss</h2>
+              <p class="text-xs text-slate-500">Peaks in Feb (Valentine&rsquo;s), May (Mother&rsquo;s Day), and Dec (Holidays); dips in Jul&ndash;Aug.</p>
+            </div>
+            <div class="relative h-64 w-full">
+              <canvas id="profitChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Monte Carlo -->
+        <div id="panel-montecarlo" class="hidden space-y-5">
+          <div class="bg-white border border-slate-200 rounded-2xl shadow-sm p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+              <div>
+                <h2 class="text-base font-bold text-slate-900">Monte Carlo Uncertainty (1,000 Live Runs)</h2>
+                <p class="text-xs text-slate-500">Randomizes AOV (&plusmn;$9 SD), COGS (&plusmn;3.5 pts), CAC (&plusmn;$7), repeat rate (&plusmn;0.2), and seasonality (&plusmn;15%) around your current sliders.</p>
+              </div>
+              <button type="button" id="rerunMcBtn" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-emerald-700 text-white hover:bg-emerald-800 transition shrink-0">Re-run 1,000 trials</button>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                <div class="text-[11px] font-medium text-slate-500">Risk Cash &lt; $0</div>
+                <div id="mcProbZero" class="text-lg font-bold text-slate-900 mt-0.5 tabular-nums">&mdash;</div>
+              </div>
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                <div class="text-[11px] font-medium text-slate-500">Risk Cash &lt; Stop-Loss</div>
+                <div id="mcProbStop" class="text-lg font-bold text-slate-900 mt-0.5 tabular-nums">&mdash;</div>
+              </div>
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                <div class="text-[11px] font-medium text-slate-500">M24 Below Start Capital</div>
+                <div id="mcProbBelowStart" class="text-lg font-bold text-slate-900 mt-0.5 tabular-nums">&mdash;</div>
+              </div>
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                <div class="text-[11px] font-medium text-slate-500">Year 2 Profitable</div>
+                <div id="mcProbY2Prof" class="text-lg font-bold text-emerald-700 mt-0.5 tabular-nums">&mdash;</div>
+              </div>
+            </div>
+
+            <div class="relative h-72 w-full">
+              <canvas id="mcChart"></canvas>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4 text-xs">
+              <div class="bg-slate-50 rounded-lg p-3 border border-slate-200 flex justify-between items-center">
+                <span class="text-slate-600 font-medium">Month 12 Cash (10th / 50th / 90th)</span>
+                <span id="mcM12Text" class="font-bold text-slate-900 tabular-nums">&mdash;</span>
+              </div>
+              <div class="bg-slate-50 rounded-lg p-3 border border-slate-200 flex justify-between items-center">
+                <span class="text-slate-600 font-medium">Month 24 Cash (10th / 50th / 90th)</span>
+                <span id="mcM24Text" class="font-bold text-slate-900 tabular-nums">&mdash;</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Ledger -->
+        <div id="panel-ledger" class="hidden">
+          <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 p-5 border-b border-slate-200">
+              <div>
+                <h2 class="text-base font-bold text-slate-900">24-Month Financial Ledger</h2>
+                <p class="text-xs text-slate-500">Every figure updates live with your slider settings.</p>
+              </div>
+              <button type="button" id="exportCsvBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition">Export CSV</button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left border-collapse">
+                <thead class="bg-slate-50 text-slate-600 uppercase tracking-wider border-b border-slate-200">
+                  <tr>
+                    <th class="py-2.5 px-3 font-semibold">Mo</th>
+                    <th class="py-2.5 px-3 font-semibold">Month</th>
+                    <th class="py-2.5 px-3 font-semibold text-right">Orders</th>
+                    <th class="py-2.5 px-3 font-semibold text-right">New / Rep</th>
+                    <th class="py-2.5 px-3 font-semibold text-right">Marketing</th>
+                    <th class="py-2.5 px-3 font-semibold text-right">Temp</th>
+                    <th class="py-2.5 px-3 font-semibold text-right">Draws</th>
+                    <th class="py-2.5 px-3 font-semibold text-right">Profit</th>
+                    <th class="py-2.5 px-3 font-semibold text-right">Cash</th>
+                  </tr>
+                </thead>
+                <tbody id="ledgerBody" class="divide-y divide-slate-100 tabular-nums"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: Valentine's Week -->
+        <div id="panel-valentines" class="hidden space-y-5">
+          <div class="bg-white border border-slate-200 rounded-2xl shadow-sm p-5">
+            <h2 class="text-base font-bold text-slate-900">Valentine&rsquo;s Week Ad Break-Even Calculator</h2>
+            <p class="text-xs text-slate-500 mt-1 mb-5">Using your live contribution margin of <span id="valContribNote" class="font-semibold text-slate-900">$46.98</span> per order, test how many daily orders cover Meta ad spend from Feb 8&ndash;13.</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                <div class="flex justify-between text-xs mb-1">
+                  <label for="valDailySpend" class="font-medium text-slate-700">Daily Ad Spend (Feb 8&ndash;13)</label>
+                  <span id="valDailySpendVal" class="font-bold text-slate-900 tabular-nums">$80 / day</span>
+                </div>
+                <input id="valDailySpend" type="range" min="30" max="200" step="10" value="80" class="w-full" />
+                <div class="mt-3 flex justify-between text-xs text-slate-600">
+                  <span>6-day window spend</span>
+                  <span id="valSixDayTotal" class="font-semibold text-slate-900 tabular-nums">$480</span>
+                </div>
+              </div>
+
+              <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 flex flex-col justify-center">
+                <div class="text-xs font-medium text-emerald-800">Orders Needed / Day to Cover Ads</div>
+                <div id="valOrdersPerDay" class="text-3xl font-bold text-emerald-900 mt-1 tabular-nums">1.7</div>
+                <div class="text-xs text-emerald-700 mt-1">Total across Feb 8&ndash;13: <span id="valOrdersTotal" class="font-semibold tabular-nums">10.2 orders</span></div>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left border-collapse">
+                <thead class="bg-slate-50 text-slate-600 uppercase tracking-wider border-b border-slate-200">
+                  <tr>
+                    <th class="py-2.5 px-3 font-semibold">Campaign Phase</th>
+                    <th class="py-2.5 px-3 font-semibold">Daily Budget</th>
+                    <th class="py-2.5 px-3 font-semibold text-right">Est. Total</th>
+                    <th class="py-2.5 px-3 font-semibold text-right">% of Working Cash</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 tabular-nums" id="valPhaseTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <footer class="mt-8 pt-4 border-t border-slate-200 text-xs text-slate-500 flex flex-col sm:flex-row sm:justify-between gap-2">
+      <span>Informational simulation for planning only &mdash; not financial, tax, or legal advice.</span>
+      <span>Model matches Northern Virginia florist baseline (4% monthly decay, seasonal CAC elasticity).</span>
+    </footer>
+  </div>
+
+  <script>
+    const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const SEASON_SHARE = [0.05, 0.16, 0.07, 0.07, 0.15, 0.07, 0.05, 0.05, 0.06, 0.06, 0.08, 0.13];
+    const MKT_SCALE = [1.5, 2.0, 1.0, 1.5, 2.0, 1.0, 0.75, 0.75, 1.0, 1.0, 1.5, 1.5];
+    const TEMP_HELP = [0, 1500, 0, 0, 1500, 0, 0, 0, 0, 0, 0, 800];
+    const CARD_PCT = 0.029;
+    const CARD_FLAT = 0.30;
+    const DECAY = 0.04;
+
+    const PRESETS = {
+      studio_base: { capital: 60000, mode: 'studio', partnerSalary: 0, stopLoss: 25000, aov: 75, cogsPct: 35, delivCharged: 10, delivApp: 9, baseMkt: 2000, baseCac: 32, organicPct: 25, repeatYr: 0.6, ordersMode: 'model', customOrdersAvg: 150, orderPattern: 'seasonal', adScaleMode: 'seasonal' },
+      shared_space: { capital: 60000, mode: 'shared', partnerSalary: 0, stopLoss: 25000, aov: 75, cogsPct: 35, delivCharged: 10, delivApp: 9, baseMkt: 2000, baseCac: 32, organicPct: 25, repeatYr: 0.6, ordersMode: 'model', customOrdersAvg: 150, orderPattern: 'seasonal', adScaleMode: 'seasonal' },
+      studio_7: { capital: 60000, mode: 'studio', partnerSalary: 0, stopLoss: 25000, aov: 75, cogsPct: 35, delivCharged: 10, delivApp: 7, baseMkt: 2000, baseCac: 32, organicPct: 25, repeatYr: 0.6, ordersMode: 'model', customOrdersAvg: 150, orderPattern: 'seasonal', adScaleMode: 'seasonal' },
+      studio_12: { capital: 60000, mode: 'studio', partnerSalary: 0, stopLoss: 25000, aov: 75, cogsPct: 35, delivCharged: 10, delivApp: 12, baseMkt: 2000, baseCac: 32, organicPct: 25, repeatYr: 0.6, ordersMode: 'model', customOrdersAvg: 150, orderPattern: 'seasonal', adScaleMode: 'seasonal' },
+      studio_salary: { capital: 60000, mode: 'studio', partnerSalary: 2000, stopLoss: 25000, aov: 75, cogsPct: 35, delivCharged: 10, delivApp: 9, baseMkt: 2000, baseCac: 32, organicPct: 25, repeatYr: 0.6, ordersMode: 'model', customOrdersAvg: 150, orderPattern: 'seasonal', adScaleMode: 'seasonal' }
+    };
+
+    const state = {
+      ...PRESETS.studio_base,
+      activePreset: 'studio_base',
+      activeTab: 'charts',
+      valDailySpend: 80
+    };
+
+    let cashChart = null;
+    let profitChart = null;
+    let mcChart = null;
+    let lastSimRows = [];
+
+    const fmtMoney = (n, showSign = false) => {
+      const abs = Math.abs(Math.round(n)).toLocaleString('en-US');
+      if (n < -0.5) return `-$${abs}`;
+      if (showSign && n > 0.5) return `+$${abs}`;
+      return `$${abs}`;
+    };
+
+    const fmtMoney2 = (n) => {
+      const abs = Math.abs(n).toFixed(2);
+      return n < 0 ? `-$${abs}` : `$${abs}`;
+    };
+
+    function getParams() {
+      const startup = state.mode === 'studio' ? 18500 : 13500;
+      const fixed = state.mode === 'studio' ? 3600 : 1400;
+      return { startup, fixed };
+    }
+
+    function simulate(p = state) {
+      const { startup, fixed } = getParams();
+      const cogs = p.cogsPct / 100;
+      const org = p.organicPct / 100;
+      const contrib = p.aov * (1 - cogs) + (p.delivCharged - p.delivApp) - (p.aov + p.delivCharged) * CARD_PCT - CARD_FLAT;
+      let cash = p.capital - startup;
+      let custBase = 0;
+      const rows = [];
+
+      for (let t = 0; t < 24; t++) {
+        const m = t % 12;
+        const mkt = p.adScaleMode === 'flat' ? p.baseMkt : p.baseMkt * MKT_SCALE[m];
+        let newCust = 0;
+        let repeatOrders = 0;
+        let orders = 0;
+
+        if (p.ordersMode === 'custom') {
+          orders = p.orderPattern === 'flat'
+            ? p.customOrdersAvg
+            : (p.customOrdersAvg * 12) * SEASON_SHARE[m];
+          newCust = orders;
+          repeatOrders = 0;
+        } else {
+          const demandRatio = SEASON_SHARE[m] / (1 / 12);
+          const cac = p.baseCac / Math.sqrt(demandRatio);
+          const paidNew = cac > 0 ? mkt / cac : 0;
+          newCust = (1 - org) > 0 ? paidNew / (1 - org) : paidNew;
+          repeatOrders = custBase * p.repeatYr * SEASON_SHARE[m];
+          orders = newCust + repeatOrders;
+          custBase = custBase * (1 - DECAY) + newCust;
+        }
+        const salary = (t + 1) >= 7 ? p.partnerSalary * 3 : 0;
+        const temp = TEMP_HELP[m];
+        const profit = orders * contrib - fixed - mkt - temp - salary;
+        cash += profit;
+
+        rows.push({
+          month: t + 1,
+          label: `${t + 1} ${MONTHS[m]}`,
+          shortLabel: MONTHS[m],
+          orders,
+          newCust,
+          repeatOrders,
+          mkt,
+          temp,
+          salary,
+          profit,
+          cash
+        });
+      }
+      return { rows, contrib, startup, fixed, workingCash: p.capital - startup };
+    }
+
+    function randn() {
+      let u = 0, v = 0;
+      while (u === 0) u = Math.random();
+      while (v === 0) v = Math.random();
+      return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+    }
+
+    function clamp(val, lo, hi) {
+      return Math.min(hi, Math.max(lo, val));
+    }
+
+    function percentile(sortedArr, p) {
+      const idx = (p / 100) * (sortedArr.length - 1);
+      const lo = Math.floor(idx);
+      const hi = Math.ceil(idx);
+      if (lo === hi) return sortedArr[lo];
+      return sortedArr[lo] + (sortedArr[hi] - sortedArr[lo]) * (idx - lo);
+    }
+
+    function runMonteCarlo(trials = 1000) {
+      const { startup, fixed } = getParams();
+      const org = state.organicPct / 100;
+      const cashByMonth = Array.from({ length: 24 }, () => []);
+      let belowZero = 0;
+      let belowStop = 0;
+      let m24BelowStart = 0;
+      let y2Profitable = 0;
+
+      for (let i = 0; i < trials; i++) {
+        const aov = clamp(state.aov + randn() * 9, 45, 160);
+        const cogs = clamp((state.cogsPct / 100) + randn() * 0.035, 0.20, 0.55);
+        const baseCac = clamp(state.baseCac + randn() * 7, 12, 85);
+        const repeatYr = clamp(state.repeatYr + randn() * 0.2, 0.05, 2.0);
+        const seasStr = clamp(1.0 + randn() * 0.15, 0.6, 1.4);
+
+        const contrib = aov * (1 - cogs) + (state.delivCharged - state.delivApp) - (aov + state.delivCharged) * CARD_PCT - CARD_FLAT;
+        let cash = state.capital - startup;
+        let minCash = cash;
+        let custBase = 0;
+        let y2Profit = 0;
+
+        for (let t = 0; t < 24; t++) {
+          const m = t % 12;
+          const sM = clamp((1 / 12) + (SEASON_SHARE[m] - 1 / 12) * seasStr, 0.01, 0.40);
+          const mkt = state.adScaleMode === 'flat' ? state.baseMkt : state.baseMkt * MKT_SCALE[m];
+          let orders = 0;
+          if (state.ordersMode === 'custom') {
+            const volNoise = clamp(1.0 + randn() * 0.12, 0.55, 1.5);
+            orders = state.orderPattern === 'flat'
+              ? state.customOrdersAvg * volNoise
+              : (state.customOrdersAvg * 12) * sM * volNoise;
+          } else {
+            const demandRatio = sM / (1 / 12);
+            const cacM = baseCac / Math.sqrt(demandRatio);
+            const paidNew = cacM > 0 ? mkt / cacM : 0;
+            const newCust = (1 - org) > 0 ? paidNew / (1 - org) : paidNew;
+            const repeatOrders = custBase * repeatYr * sM;
+            orders = newCust + repeatOrders;
+            custBase = custBase * (1 - DECAY) + newCust;
+          }
+          const salary = (t + 1) >= 7 ? state.partnerSalary * 3 : 0;
+          const profit = orders * contrib - fixed - mkt - TEMP_HELP[m] - salary;
+          cash += profit;
+          if (cash < minCash) minCash = cash;
+          if (t >= 12) y2Profit += profit;
+          cashByMonth[t].push(cash);
+        }
+
+        if (minCash < 0) belowZero++;
+        if (minCash < state.stopLoss) belowStop++;
+        if (cash < state.capital) m24BelowStart++;
+        if (y2Profit > 0) y2Profitable++;
+      }
+
+      const p10 = [], p50 = [], p90 = [];
+      for (let t = 0; t < 24; t++) {
+        cashByMonth[t].sort((a, b) => a - b);
+        p10.push(percentile(cashByMonth[t], 10));
+        p50.push(percentile(cashByMonth[t], 50));
+        p90.push(percentile(cashByMonth[t], 90));
+      }
+
+      return {
+        p10, p50, p90,
+        probZero: (belowZero / trials) * 100,
+        probStop: (belowStop / trials) * 100,
+        probBelowStart: (m24BelowStart / trials) * 100,
+        probY2Prof: (y2Profitable / trials) * 100
+      };
+    }
+
+    function updateCharts(rows, workingCash) {
+      const labels = rows.map(r => r.label);
+      const cashData = rows.map(r => Math.round(r.cash));
+      const profitData = rows.map(r => Math.round(r.profit));
+      const stopLine = rows.map(() => state.stopLoss);
+      const capLine = rows.map(() => state.capital);
+
+      if (!cashChart) {
+        cashChart = new Chart(document.getElementById('cashChart'), {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: 'Cash Balance',
+                data: cashData,
+                borderColor: '#059669',
+                backgroundColor: 'rgba(5, 150, 105, 0.12)',
+                borderWidth: 2.5,
+                fill: true,
+                tension: 0.25,
+                pointRadius: 2.5,
+                pointHoverRadius: 5
+              },
+              {
+                label: 'Starting Capital',
+                data: capLine,
+                borderColor: '#64748b',
+                borderWidth: 1.5,
+                borderDash: [4, 4],
+                pointRadius: 0,
+                fill: false
+              },
+              {
+                label: 'Stop-Loss Threshold',
+                data: stopLine,
+                borderColor: '#d97706',
+                borderWidth: 1.5,
+                borderDash: [6, 4],
+                pointRadius: 0,
+                fill: false
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => `${ctx.dataset.label}: ${fmtMoney(ctx.parsed.y)}`
+                }
+              }
+            },
+            scales: {
+              x: { ticks: { maxRotation: 45, minRotation: 0, font: { size: 10 } }, grid: { display: false } },
+              y: {
+                ticks: {
+                  font: { size: 10 },
+                  callback: (v) => fmtMoney(v)
+                },
+                grid: { color: '#f1f5f9' }
+              }
+            }
+          }
+        });
+      } else {
+        cashChart.data.datasets[0].data = cashData;
+        cashChart.data.datasets[1].data = capLine;
+        cashChart.data.datasets[2].data = stopLine;
+        cashChart.update();
+      }
+
+      const barColors = profitData.map(v => v >= 0 ? '#059669' : '#e11d48');
+      if (!profitChart) {
+        profitChart = new Chart(document.getElementById('profitChart'), {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [{
+              label: 'Monthly Profit',
+              data: profitData,
+              backgroundColor: barColors,
+              borderRadius: 4
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => `Profit: ${fmtMoney(ctx.parsed.y, true)}`
+                }
+              }
+            },
+            scales: {
+              x: { ticks: { maxRotation: 45, minRotation: 0, font: { size: 10 } }, grid: { display: false } },
+              y: {
+                ticks: {
+                  font: { size: 10 },
+                  callback: (v) => fmtMoney(v)
+                },
+                grid: { color: '#f1f5f9' }
+              }
+            }
+          }
+        });
+      } else {
+        profitChart.data.datasets[0].data = profitData;
+        profitChart.data.datasets[0].backgroundColor = barColors;
+        profitChart.update();
+      }
+
+      document.getElementById('chartStartCash').textContent = fmtMoney(workingCash);
+    }
+
+    function renderMonteCarlo() {
+      const mc = runMonteCarlo(1000);
+      const labels = Array.from({ length: 24 }, (_, t) => `${t + 1} ${MONTHS[t % 12]}`);
+
+      document.getElementById('mcProbZero').textContent = `${mc.probZero.toFixed(1)}%`;
+      document.getElementById('mcProbZero').className = `text-lg font-bold mt-0.5 tabular-nums ${mc.probZero > 10 ? 'text-rose-700' : 'text-slate-900'}`;
+      document.getElementById('mcProbStop').textContent = `${mc.probStop.toFixed(1)}%`;
+      document.getElementById('mcProbStop').className = `text-lg font-bold mt-0.5 tabular-nums ${mc.probStop > 20 ? 'text-amber-700' : 'text-slate-900'}`;
+      document.getElementById('mcProbBelowStart').textContent = `${mc.probBelowStart.toFixed(1)}%`;
+      document.getElementById('mcProbY2Prof').textContent = `${mc.probY2Prof.toFixed(1)}%`;
+      document.getElementById('mcM12Text').textContent = `${fmtMoney(mc.p10[11])} / ${fmtMoney(mc.p50[11])} / ${fmtMoney(mc.p90[11])}`;
+      document.getElementById('mcM24Text').textContent = `${fmtMoney(mc.p10[23])} / ${fmtMoney(mc.p50[23])} / ${fmtMoney(mc.p90[23])}`;
+
+      if (!mcChart) {
+        mcChart = new Chart(document.getElementById('mcChart'), {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [
+              { label: '90th Percentile', data: mc.p90, borderColor: '#059669', borderWidth: 1.5, borderDash: [3, 3], pointRadius: 0, fill: false },
+              { label: '50th (Median)', data: mc.p50, borderColor: '#065f46', backgroundColor: 'rgba(5,150,105,0.12)', borderWidth: 2.5, pointRadius: 0, fill: false },
+              { label: '10th Percentile', data: mc.p10, borderColor: '#e11d48', borderWidth: 1.5, borderDash: [4, 4], pointRadius: 0, fill: false },
+              { label: 'Stop-Loss', data: labels.map(() => state.stopLoss), borderColor: '#d97706', borderWidth: 1.2, borderDash: [6, 4], pointRadius: 0, fill: false }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => `${ctx.dataset.label}: ${fmtMoney(ctx.parsed.y)}`
+                }
+              }
+            },
+            scales: {
+              x: { ticks: { maxRotation: 45, minRotation: 0, font: { size: 10 } }, grid: { display: false } },
+              y: {
+                ticks: { font: { size: 10 }, callback: (v) => fmtMoney(v) },
+                grid: { color: '#f1f5f9' }
+              }
+            }
+          }
+        });
+      } else {
+        mcChart.data.datasets[0].data = mc.p90;
+        mcChart.data.datasets[1].data = mc.p50;
+        mcChart.data.datasets[2].data = mc.p10;
+        mcChart.data.datasets[3].data = labels.map(() => state.stopLoss);
+        mcChart.update();
+      }
+    }
+
+    function renderLedger(rows) {
+      const tbody = document.getElementById('ledgerBody');
+      tbody.innerHTML = rows.map(r => {
+        const profClass = r.profit >= 0 ? 'text-emerald-700 font-semibold' : 'text-rose-700 font-semibold';
+        const cashClass = r.cash < 0 ? 'text-rose-700 font-bold' : (r.cash < state.stopLoss ? 'text-amber-700 font-semibold' : 'text-slate-900 font-semibold');
+        return `<tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 text-slate-500">${r.month}</td>
+          <td class="py-2 px-3 font-medium text-slate-800">${r.shortLabel}</td>
+          <td class="py-2 px-3 text-right">${Math.round(r.orders)}</td>
+          <td class="py-2 px-3 text-right text-slate-600">${Math.round(r.newCust)} / ${Math.round(r.repeatOrders)}</td>
+          <td class="py-2 px-3 text-right">${fmtMoney(r.mkt)}</td>
+          <td class="py-2 px-3 text-right text-slate-600">${r.temp > 0 ? fmtMoney(r.temp) : '&mdash;'}</td>
+          <td class="py-2 px-3 text-right text-slate-600">${r.salary > 0 ? fmtMoney(r.salary) : '&mdash;'}</td>
+          <td class="py-2 px-3 text-right ${profClass}">${fmtMoney(r.profit, true)}</td>
+          <td class="py-2 px-3 text-right ${cashClass}">${fmtMoney(r.cash)}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    function renderValentines(contrib, workingCash) {
+      document.getElementById('valContribNote').textContent = fmtMoney2(contrib);
+      document.getElementById('valDailySpendVal').textContent = `$${state.valDailySpend} / day`;
+      const sixDayTotal = state.valDailySpend * 6;
+      document.getElementById('valSixDayTotal').textContent = fmtMoney(sixDayTotal);
+
+      if (contrib <= 0) {
+        document.getElementById('valOrdersPerDay').textContent = 'N/A';
+        document.getElementById('valOrdersTotal').textContent = 'Non-positive margin';
+      } else {
+        const perDay = state.valDailySpend / contrib;
+        document.getElementById('valOrdersPerDay').textContent = perDay.toFixed(1);
+        document.getElementById('valOrdersTotal').textContent = `${(sixDayTotal / contrib).toFixed(1)} orders`;
+      }
+
+      const phases = [
+        { name: 'Early Jan Test (10 days)', budget: '$10/day', total: 100 },
+        { name: 'Mid-Jan Winner + Retargeting (10 days)', budget: '$20–$30/day', total: 250 },
+        { name: 'Late Jan – Feb 7 Scaling (9 days)', budget: '$40–$60/day', total: 450 },
+        { name: 'Valentine’s Week Feb 8–13 (6 days)', budget: `$${state.valDailySpend}/day`, total: sixDayTotal }
+      ];
+      const grandTotal = phases.reduce((s, p) => s + p.total, 0);
+      const tbody = document.getElementById('valPhaseTable');
+      tbody.innerHTML = phases.map(p => `<tr>
+        <td class="py-2 px-3 font-medium text-slate-800">${p.name}</td>
+        <td class="py-2 px-3 text-slate-600">${p.budget}</td>
+        <td class="py-2 px-3 text-right">${fmtMoney(p.total)}</td>
+        <td class="py-2 px-3 text-right text-slate-600">${workingCash > 0 ? ((p.total / workingCash) * 100).toFixed(1) : '0.0'}%</td>
+      </tr>`).join('') + `<tr class="bg-slate-50 font-bold">
+        <td class="py-2 px-3 text-slate-900">Total Pre-Valentine’s Ad Spend</td>
+        <td class="py-2 px-3">&mdash;</td>
+        <td class="py-2 px-3 text-right text-slate-900">${fmtMoney(grandTotal)}</td>
+        <td class="py-2 px-3 text-right text-emerald-700">${workingCash > 0 ? ((grandTotal / workingCash) * 100).toFixed(1) : '0.0'}%</td>
+      </tr>`;
+    }
+
+    function syncControlLabels() {
+      document.getElementById('capitalVal').textContent = fmtMoney(state.capital);
+      document.getElementById('partnerSalaryVal').textContent = `${fmtMoney(state.partnerSalary)} / mo`;
+      document.getElementById('totalDrawNote').textContent = `${fmtMoney(state.partnerSalary * 3)}/mo`;
+      document.getElementById('stopLossVal').textContent = fmtMoney(state.stopLoss);
+      document.getElementById('aovVal').textContent = `$${state.aov}`;
+      document.getElementById('cogsPctVal').textContent = `${state.cogsPct}%`;
+      document.getElementById('delivChargedVal').textContent = `$${state.delivCharged}`;
+      document.getElementById('delivAppVal').textContent = `$${Number(state.delivApp).toFixed(state.delivApp % 1 === 0 ? 0 : 2)}`;
+      document.getElementById('baseMktVal').textContent = `${fmtMoney(state.baseMkt)} / mo`;
+      document.getElementById('baseCacVal').textContent = `$${state.baseCac}`;
+      document.getElementById('organicPctVal').textContent = `${state.organicPct}%`;
+      document.getElementById('repeatYrVal').textContent = Number(state.repeatYr).toFixed(2);
+      document.getElementById('customOrdersAvgVal').textContent = `${state.customOrdersAvg} / mo`;
+      document.getElementById('customOrdersYearNote').textContent = `${(state.customOrdersAvg * 12).toLocaleString()} orders`;
+
+      const adYearTotal = state.adScaleMode === 'flat'
+        ? state.baseMkt * 12
+        : MKT_SCALE.reduce((sum, s) => sum + state.baseMkt * s, 0);
+      const adPeak = state.adScaleMode === 'flat' ? state.baseMkt : state.baseMkt * 2.0;
+      document.getElementById('adYearTotalNote').textContent = fmtMoney(adYearTotal);
+      document.getElementById('adPeakNote').textContent = fmtMoney(adPeak);
+
+      const ordersModelBtn = document.getElementById('ordersModelBtn');
+      const ordersCustomBtn = document.getElementById('ordersCustomBtn');
+      const customOrdersWrap = document.getElementById('customOrdersWrap');
+      const cacGroupWrap = document.getElementById('cacGroupWrap');
+      const ordersBadge = document.getElementById('ordersModeBadge');
+
+      if (state.ordersMode === 'custom') {
+        ordersCustomBtn.className = 'py-1.5 px-2.5 rounded-lg text-xs font-semibold transition border bg-emerald-700 text-white border-emerald-700';
+        ordersModelBtn.className = 'py-1.5 px-2.5 rounded-lg text-xs font-semibold transition border bg-white text-slate-700 border-slate-300 hover:bg-slate-100';
+        customOrdersWrap.classList.remove('hidden');
+        cacGroupWrap.classList.add('opacity-40', 'pointer-events-none');
+        ordersBadge.textContent = 'Custom';
+        ordersBadge.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+      } else {
+        ordersModelBtn.className = 'py-1.5 px-2.5 rounded-lg text-xs font-semibold transition border bg-emerald-700 text-white border-emerald-700';
+        ordersCustomBtn.className = 'py-1.5 px-2.5 rounded-lg text-xs font-semibold transition border bg-white text-slate-700 border-slate-300 hover:bg-slate-100';
+        customOrdersWrap.classList.add('hidden');
+        cacGroupWrap.classList.remove('opacity-40', 'pointer-events-none');
+        ordersBadge.textContent = 'From Ads';
+        ordersBadge.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600';
+      }
+
+      const pSeas = document.getElementById('orderPatternSeasonalBtn');
+      const pFlat = document.getElementById('orderPatternFlatBtn');
+      pSeas.className = state.orderPattern === 'seasonal' ? 'px-2.5 py-1 font-semibold transition bg-emerald-700 text-white' : 'px-2.5 py-1 font-semibold transition text-slate-600 hover:bg-slate-100';
+      pFlat.className = state.orderPattern === 'flat' ? 'px-2.5 py-1 font-semibold transition bg-emerald-700 text-white' : 'px-2.5 py-1 font-semibold transition text-slate-600 hover:bg-slate-100';
+
+      const aSeas = document.getElementById('adScaleSeasonalBtn');
+      const aFlat = document.getElementById('adScaleFlatBtn');
+      aSeas.className = state.adScaleMode === 'seasonal' ? 'px-2 py-0.5 font-semibold transition bg-emerald-700 text-white' : 'px-2 py-0.5 font-semibold transition text-slate-600 hover:bg-slate-100';
+      aFlat.className = state.adScaleMode === 'flat' ? 'px-2 py-0.5 font-semibold transition bg-emerald-700 text-white' : 'px-2 py-0.5 font-semibold transition text-slate-600 hover:bg-slate-100';
+
+      const studioBtn = document.getElementById('modeStudioBtn');
+      const sharedBtn = document.getElementById('modeSharedBtn');
+      if (state.mode === 'studio') {
+        studioBtn.className = 'py-2 px-3 rounded-lg text-xs font-semibold transition border bg-emerald-700 text-white border-emerald-700';
+        sharedBtn.className = 'py-2 px-3 rounded-lg text-xs font-semibold transition border bg-white text-slate-700 border-slate-300 hover:bg-slate-100';
+      } else {
+        sharedBtn.className = 'py-2 px-3 rounded-lg text-xs font-semibold transition border bg-emerald-700 text-white border-emerald-700';
+        studioBtn.className = 'py-2 px-3 rounded-lg text-xs font-semibold transition border bg-white text-slate-700 border-slate-300 hover:bg-slate-100';
+      }
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        if (btn.dataset.preset === state.activePreset) {
+          btn.classList.add('preset-active');
+          btn.classList.remove('bg-white', 'text-slate-700', 'border-slate-300');
+        } else {
+          btn.classList.remove('preset-active');
+          btn.classList.add('bg-white', 'text-slate-700', 'border-slate-300');
+        }
+      });
+    }
+
+    function updateAll(rerunMc = false) {
+      syncControlLabels();
+      const { rows, contrib, fixed, workingCash } = simulate();
+      lastSimRows = rows;
+
+      const y1Profit = rows.slice(0, 12).reduce((s, r) => s + r.profit, 0);
+      const y2Profit = rows.slice(12, 24).reduce((s, r) => s + r.profit, 0);
+      const y1Orders = rows.slice(0, 12).reduce((s, r) => s + r.orders, 0);
+      const y2Orders = rows.slice(12, 24).reduce((s, r) => s + r.orders, 0);
+      const minRow = rows.reduce((m, r) => (r.cash < m.cash ? r : m), rows[0]);
+      const endCash = rows[23].cash;
+      const breakEven = contrib > 0 ? Math.ceil((fixed + state.baseMkt) / contrib) : null;
+
+      document.getElementById('kpiContrib').textContent = fmtMoney2(contrib);
+      document.getElementById('kpiBreakEven').textContent = breakEven ? `${breakEven} ord/mo break-even` : 'Unreachable margin';
+
+      const y1El = document.getElementById('kpiY1');
+      y1El.textContent = fmtMoney(y1Profit, true);
+      y1El.className = `text-xl font-bold mt-1 tabular-nums ${y1Profit >= 0 ? 'text-emerald-700' : 'text-rose-700'}`;
+      document.getElementById('kpiY1Orders').textContent = `${Math.round(y1Orders).toLocaleString()} total orders`;
+
+      const y2El = document.getElementById('kpiY2');
+      y2El.textContent = fmtMoney(y2Profit, true);
+      y2El.className = `text-xl font-bold mt-1 tabular-nums ${y2Profit >= 0 ? 'text-emerald-700' : 'text-rose-700'}`;
+      document.getElementById('kpiY2Orders').textContent = `${Math.round(y2Orders).toLocaleString()} total orders`;
+
+      const minEl = document.getElementById('kpiMinCash');
+      minEl.textContent = fmtMoney(minRow.cash);
+      minEl.className = `text-xl font-bold mt-1 tabular-nums ${minRow.cash < 0 ? 'text-rose-700' : (minRow.cash < state.stopLoss ? 'text-amber-700' : 'text-slate-900')}`;
+      document.getElementById('kpiMinMonth').textContent = `Month ${minRow.month} (${minRow.shortLabel})`;
+      document.getElementById('kpiEndCash').textContent = fmtMoney(endCash);
+
+      const banner = document.getElementById('alertBanner');
+      if (minRow.cash < 0) {
+        banner.className = 'rounded-xl border border-rose-200 bg-rose-50 text-rose-800 px-4 py-3 text-sm font-medium';
+        banner.textContent = `Cash runs negative (${fmtMoney(minRow.cash)}) in Month ${minRow.month} (${minRow.shortLabel}). Consider switching to Shared Space or reducing partner draws.`;
+      } else if (minRow.cash < state.stopLoss) {
+        banner.className = 'rounded-xl border border-amber-200 bg-amber-50 text-amber-800 px-4 py-3 text-sm font-medium';
+        banner.textContent = `Cash dips below your ${fmtMoney(state.stopLoss)} stop-loss (${fmtMoney(minRow.cash)} in Month ${minRow.month}). Partners should pause spending and review.`;
+      } else {
+        banner.className = 'hidden';
+      }
+
+      updateCharts(rows, workingCash);
+      renderLedger(rows);
+      renderValentines(contrib, workingCash);
+      if (state.activeTab === 'montecarlo' || rerunMc) {
+        renderMonteCarlo();
+      }
+    }
+
+    // Bind sliders
+    const sliderKeys = ['capital', 'partnerSalary', 'stopLoss', 'aov', 'cogsPct', 'delivCharged', 'delivApp', 'baseMkt', 'baseCac', 'organicPct', 'repeatYr', 'customOrdersAvg'];
+    sliderKeys.forEach(key => {
+      const el = document.getElementById(key);
+      el.addEventListener('input', () => {
+        state[key] = parseFloat(el.value);
+        state.activePreset = '';
+        updateAll(false);
+      });
+    });
+
+    document.getElementById('valDailySpend').addEventListener('input', (e) => {
+      state.valDailySpend = parseFloat(e.target.value);
+      const { contrib, workingCash } = simulate();
+      renderValentines(contrib, workingCash);
+    });
+
+    document.getElementById('modeStudioBtn').addEventListener('click', () => {
+      state.mode = 'studio';
+      state.activePreset = '';
+      updateAll(false);
+    });
+    document.getElementById('modeSharedBtn').addEventListener('click', () => {
+      state.mode = 'shared';
+      state.activePreset = '';
+      updateAll(false);
+    });
+    document.getElementById('ordersModelBtn').addEventListener('click', () => {
+      state.ordersMode = 'model';
+      state.activePreset = '';
+      updateAll(false);
+    });
+    document.getElementById('ordersCustomBtn').addEventListener('click', () => {
+      state.ordersMode = 'custom';
+      state.activePreset = '';
+      updateAll(false);
+    });
+    document.getElementById('orderPatternSeasonalBtn').addEventListener('click', () => {
+      state.orderPattern = 'seasonal';
+      updateAll(false);
+    });
+    document.getElementById('orderPatternFlatBtn').addEventListener('click', () => {
+      state.orderPattern = 'flat';
+      updateAll(false);
+    });
+    document.getElementById('adScaleSeasonalBtn').addEventListener('click', () => {
+      state.adScaleMode = 'seasonal';
+      state.activePreset = '';
+      updateAll(false);
+    });
+    document.getElementById('adScaleFlatBtn').addEventListener('click', () => {
+      state.adScaleMode = 'flat';
+      state.activePreset = '';
+      updateAll(false);
+    });
+
+    function applyPreset(name) {
+      const p = PRESETS[name];
+      if (!p) return;
+      Object.assign(state, p, { activePreset: name });
+      sliderKeys.forEach(key => {
+        document.getElementById(key).value = state[key];
+      });
+      updateAll(state.activeTab === 'montecarlo');
+    }
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+    });
+    document.getElementById('resetBtn').addEventListener('click', () => applyPreset('studio_base'));
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        state.activeTab = target;
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.className = b.dataset.tab === target
+            ? 'tab-btn tab-active px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition'
+            : 'tab-btn tab-inactive px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition';
+        });
+        ['charts', 'montecarlo', 'ledger', 'valentines'].forEach(panel => {
+          document.getElementById(`panel-${panel}`).classList.toggle('hidden', panel !== target);
+        });
+        if (target === 'montecarlo') {
+          renderMonteCarlo();
+        }
+      });
+    });
+
+    document.getElementById('rerunMcBtn').addEventListener('click', () => renderMonteCarlo());
+
+    document.getElementById('exportCsvBtn').addEventListener('click', () => {
+      const headers = ['Month', 'Label', 'Orders', 'New Customers', 'Repeat Orders', 'Marketing', 'Temp Help', 'Partner Draws', 'Profit', 'Cash Balance'];
+      const lines = [headers.join(',')];
+      lastSimRows.forEach(r => {
+        lines.push([
+          r.month,
+          r.shortLabel,
+          r.orders.toFixed(1),
+          r.newCust.toFixed(1),
+          r.repeatOrders.toFixed(1),
+          r.mkt.toFixed(2),
+          r.temp.toFixed(2),
+          r.salary.toFixed(2),
+          r.profit.toFixed(2),
+          r.cash.toFixed(2)
+        ].join(','));
+      });
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `florist_cash_flow_${state.mode}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    // Init
+    updateAll(false);
+  </script>
+</body>
+</html>
