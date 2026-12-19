@@ -1,0 +1,51 @@
+
+ :root{--saffron:#6f7d63;--deep-green:#1c1b19;--cream:#faf8f4;--ink:#1c1b19;--muted:#6e6a62;
+  --line:#e4dfd6;--yellow:#f7f3e7;--good:#4d6b3f;--bad:#a02c2c;--card:#fffefb;}
+ *{margin:0;padding:0;box-sizing:border-box}
+ body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.62;font-size:15px}
+ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.15}
+ .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+ header{position:sticky;top:0;z-index:50;background:rgba(250,248,244,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+ .head-row{display:flex;align-items:center;justify-content:space-between;height:66px;gap:14px;flex-wrap:wrap}
+ .brand{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:1.35rem;color:var(--deep-green)}
+ .brand small{display:block;font-family:'Inter',sans-serif;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+ .navbtns{display:flex;gap:8px;flex-wrap:wrap}
+ .btn{display:inline-block;background:var(--saffron);color:#fff;padding:8px 18px;border-radius:999px;border:none;font-weight:600;font-size:.83rem;text-decoration:none}
+ .btn.ghost{background:#fffefb;color:var(--deep-green);border:1.5px solid var(--line)}
+ main{padding:34px 0 90px}
+ h1{font-size:2.5rem;color:var(--deep-green);margin-bottom:8px}
+ .lede{color:var(--muted);max-width:860px;margin-bottom:24px}
+ .verdict{border-radius:16px;padding:26px 28px;margin-bottom:26px;background:#f6ece8;border:1px solid #e2c8c0}
+ .verdict h2{font-size:1.75rem;margin-bottom:12px;color:var(--deep-green)}
+ .verdict p{max-width:900px}
+ .vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:18px}
+ .vcell{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+ .vcell .l{font-size:.68rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:600}
+ .vcell .v{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:600;margin-top:2px;color:var(--deep-green)}
+ .vcell .v.neg{color:var(--bad)} .vcell .v.pos{color:var(--good)}
+ .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;margin-bottom:26px}
+ .panel h2{font-size:1.6rem;color:var(--deep-green)}
+ .panel h3{color:var(--deep-green);font-size:1.4rem;margin-bottom:14px}
+ .panel h4{font-family:'Inter',sans-serif;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:22px 0 8px;font-weight:700}
+ table{width:100%;border-collapse:collapse;font-size:.87rem}
+ th{text-align:left;padding:9px 10px;border-bottom:2px solid var(--line);color:var(--muted);font-size:.71rem;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+ td{padding:8px 10px;border-bottom:1px solid var(--line)}
+ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+ tr.neg td{color:var(--bad)} tr.pos td{color:var(--good)}
+ .table-scroll{overflow-x:auto}
+ .mini{font-size:.67rem;color:var(--muted);letter-spacing:0;text-transform:none;display:block}
+ td .mini{margin-top:-2px}
+ img.chart{width:100%;border-radius:12px;border:1px solid var(--line);background:#fff}
+ .note{font-size:.86rem;color:var(--muted);margin-top:12px;max-width:900px}
+ ul.act{list-style:none;margin:8px 0 0}
+ ul.act li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px dashed var(--line)}
+ ul.act input[type=checkbox]{width:19px;height:19px;margin-top:3px;accent-color:var(--saffron);flex:none;cursor:pointer}
+ ul.act b{color:var(--deep-green)}
+ .tag{display:inline-block;font-size:.65rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 9px;border-radius:999px;margin-left:6px;vertical-align:2px}
+ .tag.must{background:#f2dede;color:var(--bad)} .tag.strong{background:var(--yellow);color:#7a5f17}
+ .warn{background:var(--yellow);border:1px solid var(--line);border-radius:12px;padding:16px 20px;font-size:.88rem;color:#5c5342;margin-bottom:26px;max-width:960px}
+ .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+ ol.five{margin:14px 0 0 22px;line-height:1.85;max-width:940px}
+ ol.five b{color:var(--deep-green)} ol.five i{color:var(--muted)}
+ .howto{font-size:.83rem;color:var(--muted);line-height:1.7}
+ @media print{header{position:static}.panel{break-inside:avoid}}
